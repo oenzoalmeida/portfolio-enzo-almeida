@@ -202,7 +202,8 @@ p {
 }
 
 .nav {
-  min-height: 76px;
+  min-height: 70px;
+  padding: 6px 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2065,21 +2066,31 @@ p {
 }
 
 @media (min-width: 768px) and (max-width: 960px) {
+  .top .wrap {
+    width: min(calc(100% - 28px), var(--max));
+  }
+  .brand {
+    font-size: 20px;
+  }
   .nav {
-    gap: 10px;
+    gap: 8px;
   }
   .navlinks {
-    gap: 11px;
+    gap: 9px;
   }
   .navlinks a {
     white-space: nowrap;
-    font-size: 12px;
+    font-size: 11.5px;
+  }
+  .language-switch {
+    padding: 3px 7px !important;
   }
   .navlinks .outline {
-    padding: 7px 9px;
+    padding: 6px 8px;
   }
   .cmdk-trigger {
-    padding: 6px 8px;
+    padding: 5px 7px;
+    min-height: 32px;
   }
   .cmdk-trigger-label,
   .cmdk-kbd {

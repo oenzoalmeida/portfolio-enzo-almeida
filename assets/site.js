@@ -1004,42 +1004,40 @@ function initVisualEffects() {
     });
   };
 
-  if (fine.matches) {
-    document.addEventListener(
-      'pointermove',
-      (e) => {
-        if (!fine.matches || e.pointerType === 'touch') return;
-        last = e;
-        if (!raf) raf = requestAnimationFrame(apply);
-      },
-      { passive: true }
-    );
+  document.addEventListener(
+    'pointermove',
+    (e) => {
+      if (!fine.matches || e.pointerType === 'touch') return;
+      last = e;
+      if (!raf) raf = requestAnimationFrame(apply);
+    },
+    { passive: true }
+  );
 
-    document.addEventListener(
-      'pointerout',
-      (e) => {
-        const target = e.target;
-        if (!target || !target.closest || (e.relatedTarget && target.contains(e.relatedTarget))) return;
-        const cover = target.closest('.project-cover-link');
-        if (cover && !(e.relatedTarget && cover.contains(e.relatedTarget))) {
-          const media = cover.querySelector('.uniform-cover-media');
-          if (media) {
-            media.style.removeProperty('--rx');
-            media.style.removeProperty('--ry');
-          }
+  document.addEventListener(
+    'pointerout',
+    (e) => {
+      const target = e.target;
+      if (!target || !target.closest || (e.relatedTarget && target.contains(e.relatedTarget))) return;
+      const cover = target.closest('.project-cover-link');
+      if (cover && !(e.relatedTarget && cover.contains(e.relatedTarget))) {
+        const media = cover.querySelector('.uniform-cover-media');
+        if (media) {
+          media.style.removeProperty('--rx');
+          media.style.removeProperty('--ry');
         }
-      },
-      { passive: true }
-    );
+      }
+    },
+    { passive: true }
+  );
 
-    document.addEventListener(
-      'pointerleave',
-      () => {
-        magnets.forEach(reset);
-      },
-      { passive: true }
-    );
-  }
+  document.addEventListener(
+    'pointerleave',
+    () => {
+      magnets.forEach(reset);
+    },
+    { passive: true }
+  );
 
   const timeline = document.querySelector('.timeline');
   let tick = 0;
