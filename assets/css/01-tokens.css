@@ -1,22 +1,85 @@
-/* 01-tokens.css: Design tokens globais do portfólio */
+/* 01-tokens.css: Design tokens semanticos do portfolio */
 :root {
+  /* Superficies */
   --bg: #0b101b;
   --bg-elevated: #0e1725;
   --panel: #141d2b;
   --panel-2: #151f30;
   --panel-subtle: #121b29;
+  --surface-interactive: #1a2639;
+  --surface-interactive-hover: #253752;
+  --surface-tonal: #17283a;
+  --surface-input: #0e1624;
+  --surface-chip: #131e2d;
+  --surface-tag: #1b2a3c;
+  --surface-pill-mint: #13292a;
+  --surface-evidence: #142334;
+  --surface-media: #0b1220;
+  --overlay-backdrop: #050912d6;
+
+  /* Texto */
   --text: #f0f3fa;
+  --text-soft: #d2dbee;
+  --text-body-case: #b9c7d8;
+  --text-nav: #cad5e4;
   --muted: #aab6c9;
+  --muted-placeholder: #8ea0b8;
+  --ink-dark: #0a152c;
+
+  /* Bordas */
   --line: #2a3850;
+  --line-subtle: #243248;
+  --line-card: #34445b;
+  --line-interactive: #3b506a;
   --line-strong: #476081;
+  --line-btn: #52627e;
+  --line-contact: #536e89;
+
+  /* Acentos */
   --blue: #9fb5ff;
   --blue-bright: #c5d0ff;
+  --blue-link: #bbccff;
   --mint: #9de7d3;
-  --ink-dark: #0a152c;
+  --mint-soft: #93d9c8;
+
+  /* Tipografia */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-base: 16px;
+  --text-lead: 19px;
+  --leading-tight: 1.12;
+  --leading-body: 1.65;
+
+  /* Escala de espacamento */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Layout e raios */
   --max: 1120px;
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 12px;
   --radius-xl: 20px;
   --radius-pill: 999px;
+
+  /* Elevacao e sombras */
+  --shadow-sm: 0 4px 14px #00000038;
+  --shadow-md: 0 8px 28px #00000055, 0 0 20px #9fb5ff15;
+  --shadow-lg: 0 18px 60px #00000077, 0 0 38px #9fb5ff20;
+  --shadow-focus: 0 0 0 3px #9fb5ff66;
+
+  /* Camadas (z-index) e movimento */
+  --z-sticky: 40;
+  --z-skip: 200;
+  --z-modal: 300;
+  --dur-fast: 0.18s;
+  --dur-base: 0.25s;
 }
