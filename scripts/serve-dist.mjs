@@ -1,5 +1,5 @@
 import http from 'node:http';
-import { readFileSync, statSync, existsSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 
 const root = resolve('dist');
@@ -17,22 +17,43 @@ const mime = {
   '.json': 'application/json; charset=utf-8'
 };
 
-http.createServer((req, res) => {
-  const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
-  let filePath = join(root, urlPath);
-  if (!filePath.startsWith(root)) {
-    res.writeHead(403);
-    res.end('Forbidden');
-    return;
-  }
-  if (existsSync(filePath) && statSync(filePath).isDirectory()) {
-    filePath = join(filePath, 'index.html');
-  }
-  if (!existsSync(filePath)) {
-    res.writeHead(404);
-    res.end('Not found');
-    return;
-  }
-  res.writeHead(200, { 'Content-Type': mime[extname(filePath)] || 'application/octet-stream' });
-  res.end(readFileSync(filePath));
-}).listen(port, '127.0.0.1');
+const securityHeaders = {
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+  'Cross-Origin-Opener-Policy': 'same-origin',
+  'Content-Security-Policy':
+    "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+};
+
+http
+  .createServer((req, res) => {
+    const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
+    let filePath = join(root, urlPath);
+    if (!filePath.startsWith(root)) {
+      res.writeHead(403, securityHeaders);
+      res.end('Forbidden');
+      return;
+    }
+    if (existsSync(filePath) && statSync(filePath).isDirectory()) {
+      filePath = join(filePath, 'index.html');
+    }
+    if (!existsSync(filePath)) {
+      const notFoundPath = join(root, '404.html');
+      if (existsSync(notFoundPath)) {
+        res.writeHead(404, { ...securityHeaders, 'Content-Type': 'text/html; charset=utf-8' });
+        res.end(readFileSync(notFoundPath));
+        return;
+      }
+      res.writeHead(404, securityHeaders);
+      res.end('Not found');
+      return;
+    }
+    res.writeHead(200, {
+      ...securityHeaders,
+      'Content-Type': mime[extname(filePath)] || 'application/octet-stream'
+    });
+    res.end(readFileSync(filePath));
+  })
+  .listen(port, '127.0.0.1');

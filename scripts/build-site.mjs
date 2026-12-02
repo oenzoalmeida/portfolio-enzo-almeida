@@ -1,42 +1,213 @@
-import { cpSync, mkdirSync, readdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+// Pipeline de build estatico deterministico:
+// 1. Valida schema e paridade PT-BR/EN da fonte unica de verdade (content/).
+// 2. Consolida CSS (assets/css/* -> assets/site.css) e JS (assets/js/* -> assets/site.js).
+// 3. Gera paginas HTML (/, /en/, 28 estudos de caso, 404.html, /style-guide/) e feeds (sitemap.xml, robots.txt, llms.txt, llms-full.txt, search-index.json).
+// 4. Monta dist/ somente com artefatos necessarios de publicacao e gera 14 OG PNGs + 28 capas 1200x630.
+
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
-const ids=["queueflow","pratoja","conferevision","autociclo","eventpass","pentefino","taskflow","consumo-energia","sistema-estoque","calculadora-python","mountrack","devjourney","dona-joana","cofre"];
-const cssModules=readdirSync(join('assets','css')).filter(f=>f.endsWith('.css')).sort();
-const bundledCss=cssModules.map(f=>readFileSync(join('assets','css',f),'utf8').trim()).join('\n\n')+'\n';
-writeFileSync(join('assets','site.css'),bundledCss);
-const output='dist';
-rmSync(output,{recursive:true,force:true});
-mkdirSync(output,{recursive:true});
-for(const path of ['index.html','en','assets','projetos','acesso','robots.txt','sitemap.xml','og-image.png']) cpSync(path,join(output,path),{recursive:true});
-const enriched=(await import('./enrich-cases.mjs')).applyEnrichment(output);
-console.log('Estudos de caso enriquecidos:',enriched);
-for(const id of ids){
- const svg=readFileSync(join('assets','og',id+'.svg'),'utf8');
- const renderer=new Resvg(svg,{fitTo:{mode:'width',value:1200},font:{loadSystemFonts:true,defaultFontFamily:'DejaVu Sans'}});
- const png=renderer.render();
- if(png.width!==1200||png.height!==630) throw Error('Dimensão OG inválida: '+id);
- writeFileSync(join(output,'assets','og',id+'.png'),png.asPng());
-}
-console.log('Build estático: 30 páginas e 14 imagens OG de 1200 × 630.');
+import { projects } from '../content/projects.mjs';
+import { experienceSteps, siteConfig, skillGroups, translations } from '../content/site.mjs';
+import { validateProjectsData, validateSiteData } from '../content/schema.mjs';
+import { renderHomePage } from './templates/home.mjs';
+import { renderCaseStudyPage } from './templates/case-study.mjs';
+import { renderNotFoundPage } from './templates/not-found.mjs';
+import { renderStyleGuidePage } from './templates/style-guide.mjs';
+import {
+  generateLlmsFullTxt,
+  generateLlmsTxt,
+  generateRobotsTxt,
+  generateSearchIndexJson,
+  generateSitemapXml
+} from './templates/feeds.mjs';
+import { coverSvg, renderCovers } from './covers.mjs';
 
-
-// Generate lightweight card thumbnails without altering the original evidence images.
-const coverSources=[["pentefino","assets/projects/pentefino/interface.png"],["queueflow","assets/projects/queueflow/02-dashboard.png"],["conferevision","assets/projects/conferevision/entrada.png"],["eventpass","assets/projects/eventpass/area-publica.png"],["pratoja","assets/projects/pratoja/inicio.png"],["autociclo","assets/projects/autociclo/inicio.png"],["mountrack","assets/projects/mountrack/interface.png"],["dona-joana","assets/projects/dona-joana/interface.png"],["taskflow","assets/projects/taskflow/login.png"],["sistema-estoque","assets/projects/sistema-estoque/painel.png"],["consumo-energia","assets/projects/consumo-energia/simulador.png"],["calculadora-python","assets/projects/calculadora-python/calculadora-web.png"]];
-for(const [id,source] of coverSources){
- const original=readFileSync(source);
- if(original.subarray(0,8).toString('hex')!=='89504e470d0a1a0a')throw Error('Invalid screenshot: '+id);
- const w=original.readUInt32BE(16),h=original.readUInt32BE(20);
- if(!w||!h)throw Error('Invalid dimensions: '+id);
- const scale=Math.min(1,720/w,480/h),tw=Math.max(1,Math.round(w*scale)),th=Math.max(1,Math.round(h*scale));
- const svg='<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+tw+'" height="'+th+'"><image width="'+tw+'" height="'+th+'" xlink:href="data:image/png;base64,'+original.toString('base64')+'"/></svg>';
- const resized=new Resvg(svg).render().asPng();
- const useOriginal=scale===1&&original.length<=resized.length;
- const result=useOriginal?original:resized;
- if(result.readUInt32BE(16)>720||result.readUInt32BE(20)>480)throw Error('Thumbnail oversized: '+id);
- writeFileSync(join(output,'assets','projects',id,'cover-optimized.png'),result);
- console.log('Thumbnail',id,original.length,'->',result.length,'bytes');
+function stripModuleSyntax(code) {
+  return code
+    .replace(/^\s*import\s+[\s\S]*?;\s*$/gm, '')
+    .replace(/^\s*export\s+(?=(?:async\s+)?function|const|let|var)/gm, '')
+    .trim();
 }
 
-const covers=await import('./covers.mjs');
-console.log('Capas renderizadas:',covers.renderCovers(output),'arquivos; cartões ligados:',covers.wireCovers(output));
+function minifyCss(css) {
+  return css
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\s*\n\s*/g, ' ')
+    .replace(/\s*([{};:,>])\s*/g, '$1')
+    .replace(/;}/g, '}')
+    .replace(/\s{2,}/g, ' ')
+    .trim() + '\n';
+}
+
+function bundleCss() {
+  const cssModules = readdirSync(join('assets', 'css'))
+    .filter((f) => f.endsWith('.css'))
+    .sort();
+  const bundled =
+    cssModules.map((f) => readFileSync(join('assets', 'css', f), 'utf8').trim()).join('\n\n') + '\n';
+  writeFileSync(join('assets', 'site.css'), bundled);
+  const minified = minifyCss(bundled);
+  return { count: cssModules.length, bytes: Buffer.byteLength(minified), minified };
+}
+
+function compactJs(js) {
+  return (
+    js
+      .split('\n')
+      .map((line) => line.trim())
+      .filter((line) => line && !line.startsWith('//'))
+      .join('\n') + '\n'
+  );
+}
+
+function bundleJs() {
+  const coreFiles = ['filter-engine.mjs', 'search-rank.mjs'].map((f) =>
+    stripModuleSyntax(readFileSync(join('assets', 'js', 'core', f), 'utf8'))
+  );
+  const modFiles = readdirSync(join('assets', 'js', 'modules'))
+    .filter((f) => f.endsWith('.js'))
+    .sort()
+    .map((f) => readFileSync(join('assets', 'js', 'modules', f), 'utf8').trim());
+
+  const projectIdsJson = JSON.stringify(projects.map((p) => p.id));
+  const bundled = [
+    '// Bundle gerado automaticamente por scripts/build-site.mjs a partir de assets/js/.',
+    '// Nao edite diretamente; altere os modulos em assets/js/core/ ou assets/js/modules/.',
+    '(function () {',
+    "  'use strict';",
+    `  const PORTFOLIO_PROJECT_IDS = ${projectIdsJson};`,
+    '',
+    ...coreFiles,
+    '',
+    ...modFiles,
+    '',
+    '  const boot = () => {',
+    '    initNavigation(PORTFOLIO_PROJECT_IDS);',
+    '    initProjectFilters();',
+    '    initCommandPalette();',
+    '    initLightbox();',
+    '    initVisualEffects();',
+    '  };',
+    '',
+    "  if (document.readyState === 'loading') {",
+    "    document.addEventListener('DOMContentLoaded', boot);",
+    '  } else {',
+    '    boot();',
+    '  }',
+    '})();',
+    ''
+  ].join('\n');
+
+  writeFileSync(join('assets', 'site.js'), bundled);
+  const compacted = compactJs(bundled);
+  return { count: coreFiles.length + modFiles.length, bytes: Buffer.byteLength(compacted), compacted };
+}
+
+function writePage(baseDir, relPath, content) {
+  const full = join(baseDir, relPath);
+  const dir = full.slice(0, Math.max(full.lastIndexOf('/'), full.lastIndexOf('\\')));
+  if (dir) mkdirSync(dir, { recursive: true });
+  writeFileSync(full, content);
+}
+
+// 1. Validacao de dados antes de gerar qualquer artefato
+const dataErrors = [
+  ...validateProjectsData(projects),
+  ...validateSiteData(siteConfig, translations, experienceSteps, skillGroups)
+];
+if (dataErrors.length > 0) {
+  console.error('Erros de validacao nos dados centralizados:\n- ' + dataErrors.join('\n- '));
+  process.exit(1);
+}
+
+// 2. Bundle de CSS e JS
+const cssStats = bundleCss();
+const jsStats = bundleJs();
+
+// 3. Geracao de paginas HTML e feeds (mantidos sincronizados na raiz e copiados para dist/)
+writePage('.', 'index.html', renderHomePage(projects, 'pt'));
+writePage('.', join('en', 'index.html'), renderHomePage(projects, 'en'));
+
+for (const project of projects) {
+  writePage('.', join('projetos', project.id, 'index.html'), renderCaseStudyPage(project, projects, 'pt'));
+  writePage(
+    '.',
+    join('en', 'projetos', project.id, 'index.html'),
+    renderCaseStudyPage(project, projects, 'en')
+  );
+}
+
+writePage('.', '404.html', renderNotFoundPage(projects));
+writePage('.', join('style-guide', 'index.html'), renderStyleGuidePage(projects));
+writeFileSync('sitemap.xml', generateSitemapXml(projects, siteConfig));
+writeFileSync('robots.txt', generateRobotsTxt(siteConfig));
+writeFileSync('llms.txt', generateLlmsTxt(projects, siteConfig, experienceSteps));
+writeFileSync('llms-full.txt', generateLlmsFullTxt(projects, siteConfig, experienceSteps, skillGroups));
+writeFileSync(
+  join('assets', 'search-index.json'),
+  generateSearchIndexJson(projects, experienceSteps, skillGroups)
+);
+
+// 4. Montagem limpa de dist/ (sem fragmentos fonte assets/css/, assets/js/ nem thumbnails obsoletos)
+const output = 'dist';
+rmSync(output, { recursive: true, force: true });
+mkdirSync(output, { recursive: true });
+
+for (const path of [
+  'index.html',
+  '404.html',
+  'en',
+  'projetos',
+  'acesso',
+  'style-guide',
+  'robots.txt',
+  'sitemap.xml',
+  'llms.txt',
+  'llms-full.txt',
+  'og-image.png'
+]) {
+  cpSync(path, join(output, path), { recursive: true });
+}
+
+mkdirSync(join(output, 'assets'), { recursive: true });
+for (const assetPath of [
+  'acesso.css',
+  'style-guide.css',
+  'search-index.json',
+  'curriculo-enzo-almeida.pdf',
+  'curriculo-enzo-almeida-en.pdf',
+  'perfil-profissional-enzo-almeida.pdf',
+  'professional-profile-enzo-almeida.pdf',
+  'profile',
+  'projects'
+]) {
+  cpSync(join('assets', assetPath), join(output, 'assets', assetPath), { recursive: true });
+}
+writeFileSync(join(output, 'assets', 'site.css'), cssStats.minified);
+writeFileSync(join(output, 'assets', 'site.js'), jsStats.compacted);
+
+// 5. Renderizacao das 14 imagens Open Graph (1200x630) em PNG
+mkdirSync(join(output, 'assets', 'og'), { recursive: true });
+for (const project of projects) {
+  const customSvgPath = join('assets', 'og', project.id + '.svg');
+  const svg = existsSync(customSvgPath)
+    ? readFileSync(customSvgPath, 'utf8')
+    : coverSvg(project, 'pt');
+  const renderer = new Resvg(svg, {
+    fitTo: { mode: 'width', value: 1200 },
+    font: { loadSystemFonts: true, defaultFontFamily: 'DejaVu Sans' }
+  });
+  const png = renderer.render();
+  if (png.width !== 1200 || png.height !== 630) {
+    throw Error('Dimensão OG inválida: ' + project.id);
+  }
+  writeFileSync(join(output, 'assets', 'og', project.id + '.png'), png.asPng());
+}
+
+// 6. Renderizacao das 28 capas padronizadas 1200x630 (PT-BR e EN)
+const renderedCovers = renderCovers(output, projects);
+
+console.log(
+  `Build estático concluído: ${projects.length * 2 + 2} páginas principais, 12 páginas de acesso, 404, Style Guide, ${projects.length} imagens OG, ${renderedCovers} capas, CSS (${cssStats.count} módulos, ${cssStats.bytes} B) e JS (${jsStats.count} módulos, ${jsStats.bytes} B).`
+);

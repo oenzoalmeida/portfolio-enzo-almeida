@@ -1,0 +1,37 @@
+# Enzo Almeida
+
+> Desenvolvedor de Software Júnior na Zé Registra e estudante de Ciência da Computação (UNIP). Portfólio bilíngue (PT-BR e EN) com 14 estudos de caso de projetos pessoais e acadêmicos em desenvolvimento Full Stack, backend e IA aplicada.
+
+## Páginas principais
+- [Portfólio (PT-BR)](https://portfolio-enzo-almeida.vercel.app/): Página inicial com os 14 projetos, trajetória profissional, competências técnicas e contato.
+- [Portfolio (EN)](https://portfolio-enzo-almeida.vercel.app/en/): English version with all 14 case studies, career summary, technical skills and contact.
+- [Currículo profissional (PT-BR PDF)](https://portfolio-enzo-almeida.vercel.app/assets/curriculo-enzo-almeida.pdf)
+- [Professional Resume (EN PDF)](https://portfolio-enzo-almeida.vercel.app/assets/curriculo-enzo-almeida-en.pdf)
+- [Versão completa para leitura técnica (llms-full.txt)](https://portfolio-enzo-almeida.vercel.app/llms-full.txt)
+
+## Trajetória profissional
+- Desenvolvedor de Software Júnior · Zé Registra (ATUALMENTE): Desenvolvimento e manutenção de sistemas internos, novas funcionalidades, correção de bugs, testes e melhorias de usabilidade. Tecnologias que fazem parte da minha atuação incluem Java, Spring Boot, JavaScript, React e PostgreSQL.
+- Projetos freelancer (DESDE 2025): Experiência em desenvolvimento de aplicações web em projetos independentes, iniciada em 2025.
+- Ciência da Computação · UNIP (DESDE 2024): Graduação em andamento.
+- Tecnologia na operação de um negócio familiar (INÍCIO DA TRAJETÓRIA): Uso de ferramentas digitais para organizar atividades e resolver problemas operacionais no setor alimentício.
+
+## Estudos de caso (14 projetos)
+- [PenteFino](https://portfolio-enzo-almeida.vercel.app/projetos/pentefino/) ([EN](https://portfolio-enzo-almeida.vercel.app/en/projetos/pentefino/)): Ferramenta em desenvolvimento para identificar inconsistências em PDFs com análise assistida por IA. (Java, Spring Boot, React, Gemini; projeto privado, apenas informações técnicas autorizadas)
+- [QueueFlow](https://portfolio-enzo-almeida.vercel.app/projetos/queueflow/) ([EN](https://portfolio-enzo-almeida.vercel.app/en/projetos/queueflow/)): Sistema de filas e guichês com atualização instantânea entre atendimento, totem e display público. (Java, Spring Boot, WebSocket, React, PostgreSQL; código-fonte público)
+- [ConfereVision](https://portfolio-enzo-almeida.vercel.app/projetos/conferevision/) ([EN](https://portfolio-enzo-almeida.vercel.app/en/projetos/conferevision/)): Conferência de kits por imagem e vídeo, comparando objetos detectados com quantidades esperadas. (Python, Django, OpenCV, YOLOX, PostgreSQL; código-fonte público)
+- [EventPass](https://portfolio-enzo-almeida.vercel.app/projetos/eventpass/) ([EN](https://portfolio-enzo-almeida.vercel.app/en/projetos/eventpass/)): Inscrições em eventos, ingressos com QR Code, check-in e pontuação após presença validada. (React, TypeScript, Node.js, QR Code; código-fonte público)
+- [PratoJá](https://portfolio-enzo-almeida.vercel.app/projetos/pratoja/) ([EN](https://portfolio-enzo-almeida.vercel.app/en/projetos/pratoja/)): Cardápio digital com personalização de pedidos, checkout e painéis de gestão para diferentes restaurantes. (Java, Spring Boot, Thymeleaf, Flyway, PostgreSQL; código-fonte público)
+- [AutoCiclo](https://portfolio-enzo-almeida.vercel.app/projetos/autociclo/) ([EN](https://portfolio-enzo-almeida.vercel.app/en/projetos/autociclo/)): Prontuário digital de veículos, com revisões, despesas, documentos e alertas de manutenção. (Next.js, TypeScript, Supabase, PostgreSQL; código-fonte público)
+- [MounTrack](https://portfolio-enzo-almeida.vercel.app/projetos/mountrack/) ([EN](https://portfolio-enzo-almeida.vercel.app/en/projetos/mountrack/)): Aplicação de registro pessoal de medidas, sintomas e evolução, sem orientação clínica. (JavaScript, Node.js, PostgreSQL, PWA; projeto privado, apenas informações técnicas autorizadas)
+- [Dona Joana Marmitaria](https://portfolio-enzo-almeida.vercel.app/projetos/dona-joana/) ([EN](https://portfolio-enzo-almeida.vercel.app/en/projetos/dona-joana/)): Estudo de caso de uma aplicação de pedidos para um negócio familiar do setor alimentício. (React Native, Expo, FastAPI, MongoDB; projeto privado, apenas informações técnicas autorizadas)
+- [Cofre](https://portfolio-enzo-almeida.vercel.app/projetos/cofre/) ([EN](https://portfolio-enzo-almeida.vercel.app/en/projetos/cofre/)): Estudo de caso de um gerenciador de credenciais com criptografia e controle de acesso. (React, TypeScript, PostgreSQL, AES-GCM; projeto privado, apenas informações técnicas autorizadas)
+- [TaskFlow](https://portfolio-enzo-almeida.vercel.app/projetos/taskflow/) ([EN](https://portfolio-enzo-almeida.vercel.app/en/projetos/taskflow/)): Gerenciador de tarefas com autenticação, isolamento de dados por usuário e indicadores de progresso. (JavaScript, Node.js, Express, PostgreSQL; código-fonte público)
+- [DevJourney](https://portfolio-enzo-almeida.vercel.app/projetos/devjourney/) ([EN](https://portfolio-enzo-almeida.vercel.app/en/projetos/devjourney/)): Protótipo educacional com missões, desafios e terminal simulado. (HTML, CSS, JavaScript; projeto privado, apenas informações técnicas autorizadas)
+- [Sistema de Estoque](https://portfolio-enzo-almeida.vercel.app/projetos/sistema-estoque/) ([EN](https://portfolio-enzo-almeida.vercel.app/en/projetos/sistema-estoque/)): Projeto acadêmico em Python evoluído para uma versão web com histórico de movimentações. (Python, JavaScript, Firestore; código-fonte público)
+- [Consumo de Energia](https://portfolio-enzo-almeida.vercel.app/projetos/consumo-energia/) ([EN](https://portfolio-enzo-almeida.vercel.app/en/projetos/consumo-energia/)): Simulador de consumo elétrico, custos e comparação de aparelhos. (JavaScript, Node.js, Express, PostgreSQL; código-fonte público)
+- [Calculadora Python](https://portfolio-enzo-almeida.vercel.app/projetos/calculadora-python/) ([EN](https://portfolio-enzo-almeida.vercel.app/en/projetos/calculadora-python/)): Calculadora desktop em Tkinter com versão web e testes de regras aritméticas. (Python, Tkinter, JavaScript; código-fonte público)
+
+## Contato e perfis públicos
+- GitHub: https://github.com/oenzoalmeida
+- LinkedIn: https://www.linkedin.com/in/enzolara/
+- E-mail: enzoalmeida.dev@gmail.com
