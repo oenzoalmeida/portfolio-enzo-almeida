@@ -3,12 +3,15 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: '0 8 * * 1'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   validate:
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -16,8 +19,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: npm
       - run: npm install --no-audit --no-fund
       - run: npm audit --omit=dev --audit-level=high
+      - run: npm run lint
+      - run: npm run test:unit
       - run: npm run build
       - run: npm run validate
       - run: npx playwright install --with-deps chromium
@@ -34,6 +40,7 @@ jobs:
           path: dist/
   demo-links:
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,6 +50,7 @@ jobs:
           node-version: '22'
       - run: node scripts/check-demos.mjs
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: demo-link-report
           path: demo-report.json

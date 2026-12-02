@@ -1,33 +1,60 @@
 # Portfólio de Enzo Almeida
 
-Site de apresentação profissional de Enzo Almeida, desenvolvedor de software júnior na Zé Registra e estudante de Ciência da Computação. Contém 14 estudos de caso de projetos pessoais, páginas em português e inglês, CSS e JavaScript compartilhados, capturas locais e currículos nos dois idiomas.
-
-## Desenvolvimento
-
-Requer Node.js 22 e Python para os testes de navegador.
-
-```sh
-npm install
-npm run build
-npm run validate
-python -m http.server 8000 --directory dist
-```
-
-Acesse http://localhost:8000. O build gera as 14 imagens Open Graph em PNG a partir das fontes SVG em `assets/og/` e copia o site para `dist/`. O site entregue ao navegador continua sem dependências JavaScript externas.
-
-Testes: `npx playwright install chromium` e `npm test`. O CI testa desktop e mobile, acessibilidade, rotas, imagens, currículo e orçamento de transferência. A verificação de demonstrações externas gera `demo-report.json` separadamente; uma indisponibilidade externa não reprova o portfólio.
-
-## Publicação
+Site de apresentação profissional de Enzo Almeida, desenvolvedor de software júnior na Zé Registra e estudante de Ciência da Computação (UNIP). Reúne 14 estudos de caso de projetos pessoais e acadêmicos em português (`pt-BR`) e inglês (`en`), 12 páginas compactas de acesso (`/acesso/`), currículos nos dois idiomas e arquitetura estática sem frameworks de runtime.
 
 Produção: https://portfolio-enzo-almeida.vercel.app/
 
-A configuração versionada da Vercel aponta para `dist/`. A versão anterior foi publicada manualmente; confira a integração e as permissões de preview antes de publicar. Links antigos `/#estudo-<projeto>` encaminham para páginas individuais quando JavaScript está disponível.
+## Arquitetura e fonte única de verdade
 
-PenteFino é privado e sua capa é ilustrativa, não uma captura do sistema.
+O projeto preserva HTML, CSS e JavaScript estáticos no navegador (zero dependências de runtime) com geração determinística em Node.js ESM:
 
-## Diretriz editorial
+- `content/projects.mjs`: fonte única de verdade dos 14 projetos (metadados, links, stack, estudos de caso PT-BR e EN, capturas e fronteiras de privacidade).
+- `content/site.mjs`: identidade profissional, experiência, competências técnicas com evidências práticas e dicionário de traduções PT-BR/EN.
+- `content/schema.mjs`: validação automatizada de schema, paridade bilíngue, regras editoriais e privacidade.
+- `scripts/templates/`: templates reutilizáveis para home (`/` e `/en/`), estudos de caso (28 páginas), página `404.html`, Style Guide interno (`/style-guide/`, `noindex`) e feeds (`sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, `assets/search-index.json`).
+- `assets/css/` (`01-tokens.css` a `08-responsive.css`) e `assets/acesso.css`: design system modular consolidado em `assets/site.css` no build.
+- `assets/js/core/` e `assets/js/modules/`: lógica pura testável (filtros, busca global e projetos relacionados) separada da camada de DOM (navegação, Command Palette `Ctrl+K`, Lightbox de capturas e efeitos visuais `#221`), consolidada em `assets/site.js`.
 
-O portfólio documenta a atuação profissional atual, a formação e os projetos pessoais do autor. Em ambos os idiomas, preserve o vínculo atual com a Zé Registra, diferencie projetos pessoais e experiências independentes da atividade na empresa e evite linguagem que sinalize busca de emprego, disponibilidade para contratação ou intenção de mudança profissional. Os canais de contato servem à apresentação profissional e à troca de experiências. Preserve fatos verificáveis, sem exagerar senioridade ou atribuir projetos pessoais à empresa.
+## Desenvolvimento
 
+Requer Node.js 22.
 
-Os estudos complementares usam capturas públicas revisadas quando disponíveis e capas ilustrativas identificadas como tais nos demais casos. Projetos privados não apontam para o repositório nem para ambientes internos. O Passaporte Área 51 permanece fora desta expansão até autorização específica de divulgação.
+```sh
+npm install
+npm run lint
+npm run test:unit
+npm run build
+npm run validate
+node scripts/serve-dist.mjs
+```
+
+Acesse http://127.0.0.1:8000 (ou http://127.0.0.1:8000/style-guide/ para o catálogo interno de componentes).
+
+### Principais comandos
+
+- `npm run build`: valida dados, gera bundles CSS/JS, gera as páginas HTML, `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, `search-index.json`, 14 imagens OG e 28 capas 1200x630 em `dist/`.
+- `npm run validate`: valida schema, paridade PT/EN, semântica HTML, CSS, links internos, SEO/JSON-LD, CSP estrita, privacidade, 404, Style Guide, PDFs e páginas `/acesso/`.
+- `npm run lint`: executa ESLint nos módulos de conteúdo, scripts, JavaScript e testes.
+- `npm run format:check`: verifica formatação com Prettier.
+- `npm run test:unit`: executa testes unitários nativos (`node --test`) da lógica pura.
+- `npm test`: executa a suíte Playwright em desktop e mobile (funcional, teclado, Command Palette, Lightbox, 404, sem JavaScript, redução de movimento e acessibilidade WCAG 2.1 AA com `axe-core`).
+- `npm run resumes`: regenera os quatro PDFs profissionais a partir de `scripts/resume-data.mjs`.
+- `npm run check:demos`: verifica disponibilidade das demonstrações externas (gera `demo-report.json` separadamente sem reprovar o build do portfólio).
+
+## Documentação técnica
+
+- [Arquitetura](docs/architecture.md) e [Registros ADR](docs/adr/)
+- [Design System](docs/design-system.md)
+- [Guia de desenvolvimento](docs/development.md)
+- [Inclusão de novos projetos](docs/adding-projects.md)
+- [Internacionalização (PT-BR e EN)](docs/i18n.md)
+- [Guia de testes](docs/testing.md)
+- [Publicação, SEO e monitoramento](docs/deployment.md)
+- [Skills especializadas](docs/skills.md)
+- [Histórico de mudanças](CHANGELOG.md) e [Contribuição](CONTRIBUTING.md)
+
+## Diretriz editorial e privacidade
+
+O portfólio documenta a atuação profissional atual na Zé Registra, a formação na UNIP e os projetos pessoais e acadêmicos do autor. Em ambos os idiomas, diferencia os projetos pessoais da atuação na empresa e evita linguagem que sinalize busca de emprego ou disponibilidade para contratação.
+
+Projetos privados (`pentefino`, `mountrack`, `dona-joana`, `cofre`, `devjourney`) não apontam para repositórios privados nem ambientes internos. O PenteFino mantém apenas informações técnicas autorizadas. O Passaporte Área 51 permanece fora do portfólio até autorização específica de divulgação.
