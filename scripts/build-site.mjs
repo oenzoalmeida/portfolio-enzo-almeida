@@ -1,7 +1,10 @@
-import { cpSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { cpSync, mkdirSync, readdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
 const ids=["queueflow","pratoja","conferevision","autociclo","eventpass","pentefino","taskflow","consumo-energia","sistema-estoque","calculadora-python","mountrack","devjourney","dona-joana","cofre"];
+const cssModules=readdirSync(join('assets','css')).filter(f=>f.endsWith('.css')).sort();
+const bundledCss=cssModules.map(f=>readFileSync(join('assets','css',f),'utf8').trim()).join('\n\n')+'\n';
+writeFileSync(join('assets','site.css'),bundledCss);
 const output='dist';
 rmSync(output,{recursive:true,force:true});
 mkdirSync(output,{recursive:true});

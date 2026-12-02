@@ -1,0 +1,236 @@
+/* 06-effects.css: Efeitos visuais nativos (#221), acessibilidade de movimento e alto contraste */
+@property --beam-a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes portfolio-aurora {
+  from {
+    background-position: 0% 20%;
+  }
+  to {
+    background-position: 100% 80%;
+  }
+}
+
+@keyframes portfolio-shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+@keyframes portfolio-beam {
+  to {
+    --beam-a: 360deg;
+  }
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 75% 30%, #5369b42b, transparent 58%),
+    radial-gradient(ellipse at 18% 70%, #3d9d8b19, transparent 55%);
+  background-size: 140% 140%;
+  animation: portfolio-aurora 12s ease-in-out infinite alternate;
+  -webkit-mask-image: radial-gradient(ellipse at 55% 45%, #000 35%, transparent 78%);
+  mask-image: radial-gradient(ellipse at 55% 45%, #000 35%, transparent 78%);
+}
+
+.hero .role {
+  background: linear-gradient(105deg, #b8c7ff, #9de7d3, #b8c7ff);
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: portfolio-shine 8s linear infinite;
+}
+
+.hero-photo,
+.contact,
+.hero .btn.main {
+  position: relative;
+}
+
+.hero-photo::after,
+.contact::after,
+.hero .btn.main::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: conic-gradient(from var(--beam-a), transparent 0 78%, #9de7d3 90%, #c5d0ff 98%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: portfolio-beam 7s linear infinite;
+}
+
+.tile,
+.skill {
+  position: relative;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.tile:focus-within,
+.skill:focus-within {
+  border-color: var(--blue);
+  box-shadow: 0 0 24px #9fb5ff18;
+}
+
+.tile::after,
+.skill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), #9fb5ff1f, transparent 70%);
+}
+
+.contact {
+  overflow: hidden;
+  isolation: isolate;
+  background-image:
+    radial-gradient(ellipse at 95% 0, #34567a55, transparent 65%),
+    linear-gradient(#9fb5ff09 1px, transparent 1px),
+    linear-gradient(90deg, #9fb5ff09 1px, transparent 1px);
+  background-size: auto, 24px 24px, 24px 24px;
+}
+
+.contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background-image:
+    linear-gradient(#9fb5ff3d 1px, transparent 1px),
+    linear-gradient(90deg, #9fb5ff3d 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%), #000, transparent);
+  mask-image: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%), #000, transparent);
+}
+
+.timeline {
+  position: relative;
+  border-left-color: var(--line);
+  border-image: linear-gradient(var(--mint), #3f536f) 1;
+}
+
+.timeline::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: 0;
+  width: 3px;
+  border-radius: 3px;
+  height: calc(var(--p, 0) * 100%);
+  background: linear-gradient(#9de7d3, #9fb5ff);
+  box-shadow: 0 0 14px #9de7d3aa;
+  pointer-events: none;
+}
+
+.btn,
+.tilelinks a,
+.navlinks a {
+  transition: transform 0.2s, background 0.2s, box-shadow 0.25s, color 0.2s;
+}
+
+.btn.main {
+  translate: var(--tx, 0) var(--ty, 0);
+  transition: transform 0.2s, background 0.2s, box-shadow 0.25s, translate 0.22s ease-out;
+}
+
+.btn:focus-visible,
+.tilelinks a:focus-visible {
+  box-shadow: 0 0 0 3px #9fb5ff66;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover,
+  .skill:hover {
+    border-color: #8398d4;
+    box-shadow: 0 8px 28px #0005, 0 0 20px #9fb5ff15;
+  }
+  .tile:hover::after,
+  .skill:hover::after,
+  .contact:hover::before {
+    opacity: 1;
+  }
+  .project-cover-link {
+    perspective: 900px;
+  }
+  .project-cover-link .uniform-cover-media {
+    transition: transform 0.3s ease;
+  }
+  .project-cover-link:hover .uniform-cover-media {
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.03);
+    transition: transform 0.12s ease-out;
+  }
+  .btn.main:hover {
+    box-shadow: 0 0 24px #9fb5ff40;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .hero-photo::after,
+  .contact::after,
+  .hero .btn.main::after {
+    background: none;
+    -webkit-mask: none;
+    mask: none;
+    border: 1px solid #9de7d355;
+    padding: 0;
+  }
+  .timeline::after {
+    height: 100%;
+  }
+  .btn.main {
+    translate: none;
+  }
+  .project-cover-link:hover .uniform-cover-media,
+  .btn:hover {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .hero .role {
+    background: none;
+    color: CanvasText;
+  }
+  .hero-photo::after,
+  .contact::after,
+  .hero .btn.main::after,
+  .timeline::after,
+  .tile::after,
+  .skill::after,
+  .contact::before {
+    display: none;
+  }
+}

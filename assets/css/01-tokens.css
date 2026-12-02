@@ -1,0 +1,22 @@
+/* 01-tokens.css: Design tokens globais do portfólio */
+:root {
+  --bg: #0b101b;
+  --bg-elevated: #0e1725;
+  --panel: #141d2b;
+  --panel-2: #151f30;
+  --panel-subtle: #121b29;
+  --text: #f0f3fa;
+  --muted: #aab6c9;
+  --line: #2a3850;
+  --line-strong: #476081;
+  --blue: #9fb5ff;
+  --blue-bright: #c5d0ff;
+  --mint: #9de7d3;
+  --ink-dark: #0a152c;
+  --max: 1120px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+}

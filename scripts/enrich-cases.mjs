@@ -34,14 +34,74 @@ export function block(id, lang) {
  return '<!--extra-->' + '<h2>' + l.h[0] + '</h2>' + av + '<h2>' + l.h[1] + '</h2><p>' + esc(c.ctx) + '</p><h2>' + l.h[2] + '</h2>' + flow + '<h2>' + l.h[3] + '</h2>' + ul(c.rules) + '<h2>' + l.h[4] + '</h2>' + ch + '<h2>' + l.h[5] + '</h2>' + ul(c.security) + '<h2>' + l.h[6] + '</h2>' + ul(c.tests) + '<h2>' + l.h[7] + '</h2>' + ul(c.learn) + '<h2>' + l.h[8] + '</h2><p>' + esc(c.status) + '</p><!--/extra-->';
 }
 export function applyEnrichment(root = '.') {
+ const order = ['pentefino','queueflow','conferevision','eventpass','pratoja','autociclo','mountrack','dona-joana','cofre','taskflow','devjourney','sistema-estoque','consumo-energia','calculadora-python'];
+ const titles = {
+  pentefino: 'PenteFino', queueflow: 'QueueFlow', conferevision: 'ConfereVision', eventpass: 'EventPass',
+  pratoja: 'PratoJá', autociclo: 'AutoCiclo', mountrack: 'MounTrack', 'dona-joana': 'Dona Joana Marmitaria',
+  cofre: 'Cofre', taskflow: 'TaskFlow', devjourney: 'DevJourney', 'sistema-estoque': 'Sistema de Estoque',
+  'consumo-energia': 'Consumo de Energia', 'calculadora-python': 'Calculadora Python'
+ };
+ const slugify = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
  for (const id of Object.keys(cases)) for (const lang of ['pt', 'en']) {
   const f = root + '/' + L[lang].dir + '/' + id + '/index.html';
   let s = readFileSync(f, 'utf8');
   s = s.replace(/<!--extra-->[\s\S]*?<!--\/extra-->/, '');
+  s = s.replace(/<!--case-toc-->[\s\S]*?<!--\/case-toc-->/, '');
+  s = s.replace(/<!--case-pager-->[\s\S]*?<!--\/case-pager-->/, '');
+  s = s.replace(/<!--case-ld-->[\s\S]*?<!--\/case-ld-->/, '');
   const a = '<h2>' + L[lang].anchor + '</h2>';
   if (!s.includes(a)) throw Error('âncora ausente: ' + f);
   s = s.replace(a, block(id, lang) + a);
   s = fixAlts(s, lang === 'pt' ? 0 : 1);
+
+  // Índice de seções (TOC) com âncoras válidas nos h2 do artigo.
+  const headings = [];
+  const usedIds = new Set();
+  s = s.replace(/(<article>)([\s\S]*?)(<\/article>)/, (_, open, body, close) => {
+   const updatedBody = body.replace(/<h2(?:\s+id="[^"]*")?>([^<]+)<\/h2>/g, (__, text) => {
+    let hid = 'sec-' + slugify(text);
+    let n = 2;
+    while (usedIds.has(hid)) { hid = 'sec-' + slugify(text) + '-' + n; n += 1; }
+    usedIds.add(hid);
+    headings.push({ id: hid, text });
+    return '<h2 id="' + hid + '">' + text + '</h2>';
+   });
+   const tocLabel = lang === 'en' ? 'Case study sections' : 'Seções do estudo de caso';
+   const tocTitle = lang === 'en' ? 'On this page' : 'Neste estudo de caso';
+   const toc = headings.length >= 4
+    ? '<!--case-toc--><nav class="case-toc" aria-label="' + tocLabel + '"><p class="case-toc-title">' + tocTitle + '</p><ol>' + headings.map((h) => '<li><a href="#' + h.id + '">' + h.text + '</a></li>').join('') + '</ol></nav><!--/case-toc-->'
+    : '';
+
+   // Navegação sequencial entre estudos de caso.
+   const idx = order.indexOf(id);
+   const prevId = order[(idx - 1 + order.length) % order.length];
+   const nextId = order[(idx + 1) % order.length];
+   const base = lang === 'en' ? '/en/projetos/' : '/projetos/';
+   const pagerLabel = lang === 'en' ? 'Navigate between case studies' : 'Navegação entre estudos de caso';
+   const prevLab = lang === 'en' ? '← Previous case study' : '← Estudo anterior';
+   const nextLab = lang === 'en' ? 'Next case study →' : 'Próximo estudo →';
+   const pager = '<!--case-pager--><nav class="case-pager" aria-label="' + pagerLabel + '"><a href="' + base + prevId + '/"><small>' + prevLab + '</small><strong>' + esc(titles[prevId]) + '</strong></a><a class="pager-next" href="' + base + nextId + '/"><small>' + nextLab + '</small><strong>' + esc(titles[nextId]) + '</strong></a></nav><!--/case-pager-->';
+
+   return open + toc + updatedBody + pager + close;
+  });
+
+  // Dados estruturados verificáveis do projeto (CreativeWork / SoftwareSourceCode).
+  const descMatch = s.match(/<meta content="([^"]+)" name="description"/);
+  const canonicalMatch = s.match(/rel="canonical" href="([^"]+)"/);
+  const tags = [...s.matchAll(/<div class="case-intro">[\s\S]*?<\/div>\s*<\/div>/g)].flatMap((m) => [...m[0].matchAll(/<span>([^<]+)<\/span>/g)].map((x) => x[1]));
+  const ld = {
+   '@context': 'https://schema.org',
+   '@type': 'SoftwareApplication',
+   name: titles[id] || id,
+   description: descMatch ? descMatch[1] : '',
+   url: canonicalMatch ? canonicalMatch[1] : '',
+   applicationCategory: 'DeveloperApplication',
+   operatingSystem: 'Web',
+   author: { '@type': 'Person', name: 'Enzo Almeida' },
+   keywords: tags.join(', ')
+  };
+  s = s.replace('</head>', '<!--case-ld--><script type="application/ld+json">' + JSON.stringify(ld) + '</script><!--/case-ld--></head>');
+
   writeFileSync(f, s);
  }
  return Object.keys(cases).length * 2;

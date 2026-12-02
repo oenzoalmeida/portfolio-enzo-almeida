@@ -1,0 +1,269 @@
+/* 05-case-study.css: Páginas individuais de estudos de caso, TOC e navegação sequencial */
+.case-hero {
+  padding: 64px 0 28px;
+}
+
+.case .back {
+  display: inline-block;
+  margin-top: 32px;
+  color: #a5d9cb;
+  font-size: 13px;
+}
+
+.case .eyebrow {
+  margin-top: 0 !important;
+}
+
+.case-hero h1 {
+  margin: 23px 0 14px;
+  font-size: clamp(48px, 6vw, 76px);
+  overflow-wrap: anywhere;
+}
+
+.case-hero .lead {
+  max-width: 830px;
+}
+
+.case-intro {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+.case-intro .tags {
+  margin: 0;
+}
+
+.case-layout {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 36px;
+  padding-bottom: 90px;
+}
+
+.case h2 {
+  font-size: 29px;
+  margin: 40px 0 14px;
+  scroll-margin-top: 96px;
+}
+
+.case h3 {
+  font-size: 19px;
+  margin-top: 24px;
+}
+
+.case article p,
+.case article li {
+  font-size: 16px;
+  color: #b9c7d8;
+}
+
+.case article li {
+  padding-bottom: 8px;
+}
+
+.case aside {
+  align-self: start;
+  position: sticky;
+  top: 105px;
+  border: 1px solid #34465b;
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  background: #131e2d;
+}
+
+.case aside h3 {
+  font-size: 18px;
+  margin-top: 0;
+}
+
+.case aside .btn {
+  width: 100%;
+  margin: 5px 0;
+}
+
+/* Índice de seções (TOC) */
+.case-toc {
+  margin: 0 0 28px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+}
+
+.case-toc-title {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--mint);
+  margin: 0 0 10px;
+}
+
+.case-toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.case-toc li {
+  padding: 0 !important;
+  font-size: 13px !important;
+}
+
+.case-toc a {
+  color: #cad5e4;
+  text-decoration: underline;
+  text-decoration-color: #3f536f;
+  text-underline-offset: 3px;
+}
+
+.case-toc a:hover {
+  color: #fff;
+  text-decoration-color: var(--mint);
+}
+
+/* Fluxo de arquitetura */
+.architecture-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.architecture-flow li {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px !important;
+  background: var(--panel);
+  font-size: 14px !important;
+}
+
+.architecture-flow li:not(:last-child)::after {
+  content: ' →';
+  color: var(--mint);
+}
+
+/* Grade de disponibilidade e desafios */
+.availability {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 8px;
+}
+
+.availability div {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  padding: 12px 14px;
+}
+
+.availability dt {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mint);
+  font-weight: 800;
+}
+
+.availability dd {
+  margin: 4px 0 0;
+  color: var(--text);
+  font-size: 15px;
+}
+
+.challenges li {
+  padding-bottom: 12px;
+}
+
+.challenges strong {
+  color: var(--text);
+}
+
+/* Evidências e capturas */
+.evidence {
+  border-left: 3px solid var(--mint);
+  padding: 10px 18px;
+  background: #142334;
+}
+
+.screenshot {
+  margin: 24px 0 16px;
+  border: 1px solid #3a5067;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #172536;
+}
+
+.screenshot[hidden] {
+  display: none;
+}
+
+.screenshot img {
+  width: 100%;
+  height: auto;
+  max-height: 550px;
+  object-fit: contain;
+  object-position: top;
+}
+
+.screenshot figcaption {
+  color: #aebbcf;
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 10px 14px;
+  border-top: 1px solid #3a5067;
+}
+
+/* Navegação anterior / próximo entre estudos de caso */
+.case-pager {
+  margin-top: 44px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.case-pager a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.case-pager a:hover {
+  border-color: var(--blue);
+  background: #182336;
+}
+
+.case-pager .pager-next {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.case-pager small {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--mint);
+  font-weight: 800;
+}
+
+.case-pager strong {
+  font-size: 16px;
+  color: var(--text);
+}
