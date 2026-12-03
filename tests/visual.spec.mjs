@@ -22,8 +22,9 @@ async function settle(page) {
   await page.waitForTimeout(300);
 }
 
-const shot = (page, name) =>
-  expect(page).toHaveScreenshot(name, { fullPage: true, animations: 'disabled', maxDiffPixelRatio: 0.002 });
+// Paginas inteiras longas (home no celular) precisam de mais que os 5 s padrao para estabilizar fontes e capturar.
+const screenshotOptions = { animations: 'disabled', maxDiffPixelRatio: 0.002, timeout: 30000 };
+const shot = (page, name) => expect(page).toHaveScreenshot(name, { ...screenshotOptions, fullPage: true });
 
 for (const prefix of ['', '/en']) {
   test(`home ${prefix || 'pt'}`, async ({ page }) => {
@@ -46,10 +47,7 @@ test('home com busca global aberta', async ({ page }) => {
   await page.keyboard.press('Control+k');
   await page.fill('#cmdk-input', 'Queue');
   await expect(page.locator('#cmdk-results [role="option"]').first()).toBeVisible();
-  await expect(page).toHaveScreenshot('home-busca-global.png', {
-    animations: 'disabled',
-    maxDiffPixelRatio: 0.002
-  });
+  await expect(page).toHaveScreenshot('home-busca-global.png', screenshotOptions);
   await page.keyboard.press('Escape');
 });
 
@@ -81,8 +79,5 @@ test('galeria com lightbox', async ({ page }) => {
   await expect
     .poll(() => page.locator('[data-lb-img]').evaluate((i) => i.complete && i.naturalWidth > 0))
     .toBe(true);
-  await expect(page).toHaveScreenshot('lightbox-pratoja.png', {
-    animations: 'disabled',
-    maxDiffPixelRatio: 0.002
-  });
+  await expect(page).toHaveScreenshot('lightbox-pratoja.png', screenshotOptions);
 });

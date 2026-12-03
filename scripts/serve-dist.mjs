@@ -28,7 +28,7 @@ const securityHeaders = {
     "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
 };
 
-http
+const server = http
   .createServer((req, res) => {
     const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
     let filePath = join(root, urlPath);
@@ -58,3 +58,9 @@ http
     res.end(readFileSync(filePath));
   })
   .listen(port, '127.0.0.1');
+
+// O Firefox reusa conexoes keep-alive: se o servidor as encerra enquanto o navegador as reusa
+// (timeout padrao de 5 s), uma requisicao fica presa e o evento "load" nunca chega no CI.
+// Mantem as conexoes ociosas abertas por mais tempo que qualquer pausa entre testes.
+server.keepAliveTimeout = 120000;
+server.headersTimeout = 125000;
