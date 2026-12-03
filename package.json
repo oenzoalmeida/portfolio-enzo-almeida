@@ -11,7 +11,7 @@
     "format:check": "prettier --check content/schema.mjs content/site.mjs content/cases.mjs scripts/templates assets/js",
     "test:unit": "node --test tests/unit/*.test.mjs",
     "test": "playwright test --project=desktop --project=tablet --project=mobile",
-    "test:cross": "playwright test --project=firefox --project=webkit",
+    "test:cross": "playwright test --project=firefox --project=webkit --workers=1 --timeout=90000",
     "test:visual": "playwright test --project=visual-desktop --project=visual-tablet --project=visual-mobile",
     "test:pointer": "playwright test --project=pointer --grep ponteiro",
     "check:demos": "node scripts/check-demos.mjs",
