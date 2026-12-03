@@ -1,6 +1,6 @@
-/* 06-effects.css: Efeitos visuais nativos (#221), acessibilidade de movimento e alto contraste */
+/* 07-effects.css: Efeitos visuais nativos (#221), reducao de movimento e alto contraste */
 @property --beam-a {
-  syntax: "<angle>";
+  syntax: '<angle>';
   inherits: false;
   initial-value: 0deg;
 }
@@ -32,7 +32,7 @@
 }
 
 .hero::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -64,7 +64,7 @@
 .hero-photo::after,
 .contact::after,
 .hero .btn.main::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
@@ -80,7 +80,7 @@
 .tile,
 .skill {
   position: relative;
-  transition: border-color 0.25s, box-shadow 0.25s;
+  transition: border-color var(--dur-base), box-shadow var(--dur-base);
 }
 
 .tile:focus-within,
@@ -91,7 +91,7 @@
 
 .tile::after,
 .skill::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
@@ -112,7 +112,7 @@
 }
 
 .contact::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -134,7 +134,7 @@
 }
 
 .timeline::after {
-  content: "";
+  content: '';
   position: absolute;
   left: -2px;
   top: 0;
@@ -149,24 +149,24 @@
 .btn,
 .tilelinks a,
 .navlinks a {
-  transition: transform 0.2s, background 0.2s, box-shadow 0.25s, color 0.2s;
+  transition: transform 0.2s, background 0.2s, box-shadow var(--dur-base), color 0.2s;
 }
 
 .btn.main {
   translate: var(--tx, 0) var(--ty, 0);
-  transition: transform 0.2s, background 0.2s, box-shadow 0.25s, translate 0.22s ease-out;
+  transition: transform 0.2s, background 0.2s, box-shadow var(--dur-base), translate 0.22s ease-out;
 }
 
 .btn:focus-visible,
 .tilelinks a:focus-visible {
-  box-shadow: 0 0 0 3px #9fb5ff66;
+  box-shadow: var(--shadow-focus);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .tile:hover,
   .skill:hover {
     border-color: #8398d4;
-    box-shadow: 0 8px 28px #0005, 0 0 20px #9fb5ff15;
+    box-shadow: var(--shadow-md);
   }
   .tile:hover::after,
   .skill:hover::after,
@@ -232,5 +232,9 @@
   .skill::after,
   .contact::before {
     display: none;
+  }
+  .cmdk-panel,
+  .lightbox-panel {
+    border: 2px solid CanvasText;
   }
 }

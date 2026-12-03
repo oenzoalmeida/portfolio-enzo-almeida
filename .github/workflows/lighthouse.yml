@@ -7,6 +7,9 @@ on:
       - 'en/**'
       - 'projetos/**'
       - 'assets/**'
+      - 'content/**'
+      - 'scripts/**'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -20,7 +23,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: npm
       - run: npm install --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run test:unit
       - run: npm run build
       - run: npm run validate
       - run: npx playwright install --with-deps chromium
@@ -37,11 +43,13 @@ jobs:
         shell: bash
         run: |
           mkdir -p lighthouse-reports
-          python3 -m http.server 8765 --bind 127.0.0.1 --directory dist > /tmp/portfolio-http.log 2>&1 &
+          node scripts/serve-dist.mjs &
           server=$!
           trap 'kill "$server" || true' EXIT
-          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
-          export CHROME_PATH="$(command -v google-chrome || command -v chromium)"
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
+          # A imagem atual do runner nao inclui mais google-chrome: usa o Chromium instalado pelo Playwright.
+          export CHROME_PATH="$(node -e "import('playwright').then(m => console.log(m.chromium.executablePath()))")"
+          test -x "$CHROME_PATH" || { echo "Chromium do Playwright nao encontrado: $CHROME_PATH"; exit 1; }
           npm install --prefix /tmp/lighthouse-audit --no-audit --no-fund lighthouse@12.8.2
           for lang in pt en; do
             prefix=""
@@ -52,7 +60,7 @@ jobs:
               for device in mobile desktop; do
                 args=()
                 if [ "$device" = desktop ]; then args+=(--preset=desktop); fi
-                /tmp/lighthouse-audit/node_modules/.bin/lighthouse "http://127.0.0.1:8765/$path" "${args[@]}" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output=html --output-path="lighthouse-reports/$lang-$page-$device" --quiet
+                /tmp/lighthouse-audit/node_modules/.bin/lighthouse "http://127.0.0.1:8000/$path" "${args[@]}" --chrome-flags="--headless=new --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="lighthouse-reports/$lang-$page-$device.json" --quiet
               done
             done
           done

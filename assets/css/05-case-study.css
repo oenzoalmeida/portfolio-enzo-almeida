@@ -1,21 +1,94 @@
-/* 05-case-study.css: Páginas individuais de estudos de caso, TOC e navegação sequencial */
-.case-hero {
-  padding: 64px 0 28px;
+/* 05-case-study.css: Breadcrumbs, estudos de caso, TOC, galeria, relacionados e paginacao */
+.case-nav-bar {
+  margin-top: var(--space-5);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.breadcrumb ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.breadcrumb li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.breadcrumb li:not(:last-child)::after {
+  content: '/';
+  color: var(--line-strong);
+}
+
+.breadcrumb a {
+  color: var(--text-nav);
+}
+
+.breadcrumb a:hover {
+  color: var(--mint);
+  text-decoration: underline;
+}
+
+.breadcrumb [aria-current='page'] {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.case-back-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
 }
 
 .case .back {
-  display: inline-block;
-  margin-top: 32px;
-  color: #a5d9cb;
-  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--mint-soft);
+  font-size: var(--text-sm);
+  font-weight: 700;
 }
 
-.case .eyebrow {
-  margin-top: 0 !important;
+.case .back:hover {
+  color: var(--mint);
+  text-decoration: underline;
+}
+
+.case .back-category {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1px solid var(--line-interactive);
+  border-radius: var(--radius-pill);
+  background: var(--surface-chip);
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.case .back-category:hover {
+  border-color: var(--blue);
+  color: #fff;
+}
+
+.case-hero {
+  padding: 40px 0 28px;
 }
 
 .case-hero h1 {
-  margin: 23px 0 14px;
+  margin: 18px 0 14px;
   font-size: clamp(48px, 6vw, 76px);
   overflow-wrap: anywhere;
 }
@@ -43,6 +116,10 @@
   padding-bottom: 90px;
 }
 
+.case-layout > * {
+  min-width: 0;
+}
+
 .case h2 {
   font-size: 29px;
   margin: 40px 0 14px;
@@ -51,27 +128,27 @@
 
 .case h3 {
   font-size: 19px;
-  margin-top: 24px;
+  margin-top: var(--space-5);
 }
 
 .case article p,
 .case article li {
-  font-size: 16px;
-  color: #b9c7d8;
+  font-size: var(--text-base);
+  color: var(--text-body-case);
 }
 
 .case article li {
-  padding-bottom: 8px;
+  padding-bottom: var(--space-2);
 }
 
 .case aside {
   align-self: start;
   position: sticky;
   top: 105px;
-  border: 1px solid #34465b;
+  border: 1px solid var(--line-card);
   border-radius: var(--radius-lg);
-  padding: 24px;
-  background: #131e2d;
+  padding: var(--space-5);
+  background: var(--surface-chip);
 }
 
 .case aside h3 {
@@ -84,10 +161,23 @@
   margin: 5px 0;
 }
 
-/* Índice de seções (TOC) */
+.aside-cover {
+  margin: 14px 0 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--surface-media);
+}
+
+.aside-cover img {
+  width: 100%;
+  height: auto;
+}
+
+/* Indice de secoes (TOC) */
 .case-toc {
   margin: 0 0 28px;
-  padding: 16px 18px;
+  padding: var(--space-4) 18px;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--panel);
@@ -113,13 +203,13 @@
 
 .case-toc li {
   padding: 0 !important;
-  font-size: 13px !important;
+  font-size: var(--text-sm) !important;
 }
 
 .case-toc a {
-  color: #cad5e4;
+  color: var(--text-nav);
   text-decoration: underline;
-  text-decoration-color: #3f536f;
+  text-decoration-color: var(--line-strong);
   text-underline-offset: 3px;
 }
 
@@ -157,18 +247,18 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
-  margin: 0 0 8px;
+  margin: 0 0 var(--space-2);
 }
 
 .availability div {
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--panel);
-  padding: 12px 14px;
+  padding: var(--space-3) 14px;
 }
 
 .availability dt {
-  font-size: 11px;
+  font-size: var(--text-xs);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--mint);
@@ -176,39 +266,50 @@
 }
 
 .availability dd {
-  margin: 4px 0 0;
+  margin: var(--space-1) 0 0;
   color: var(--text);
   font-size: 15px;
 }
 
 .challenges li {
-  padding-bottom: 12px;
+  padding-bottom: var(--space-3);
 }
 
 .challenges strong {
   color: var(--text);
 }
 
-/* Evidências e capturas */
+/* Evidencias e capturas com gatilho de Lightbox */
 .evidence {
   border-left: 3px solid var(--mint);
   padding: 10px 18px;
-  background: #142334;
+  background: var(--surface-evidence);
 }
 
 .screenshot {
-  margin: 24px 0 16px;
-  border: 1px solid #3a5067;
+  margin: var(--space-5) 0 var(--space-4);
+  border: 1px solid var(--line-interactive);
   border-radius: 14px;
   overflow: hidden;
-  background: #172536;
+  background: var(--surface-interactive);
 }
 
 .screenshot[hidden] {
   display: none;
 }
 
-.screenshot img {
+.screenshot-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: zoom-in;
+}
+
+.screenshot-trigger img {
   width: 100%;
   height: auto;
   max-height: 550px;
@@ -216,18 +317,113 @@
   object-position: top;
 }
 
+.screenshot-zoom-hint {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong);
+  background: #0b101be0;
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.screenshot-trigger:hover .screenshot-zoom-hint,
+.screenshot-trigger:focus-visible .screenshot-zoom-hint {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+
 .screenshot figcaption {
-  color: #aebbcf;
+  color: var(--muted);
   font-size: 12px;
   line-height: 1.5;
   padding: 10px 14px;
-  border-top: 1px solid #3a5067;
+  border-top: 1px solid var(--line-interactive);
 }
 
-/* Navegação anterior / próximo entre estudos de caso */
-.case-pager {
+/* Projetos relacionados */
+.related-projects {
   margin-top: 44px;
-  padding-top: 24px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.related-projects h2 {
+  margin: 0 0 6px;
+  font-size: 24px;
+}
+
+.related-intro {
+  font-size: 14px !important;
+  margin-bottom: var(--space-4);
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.related-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  transition: border-color var(--dur-fast), background var(--dur-fast);
+}
+
+.related-card:hover {
+  border-color: var(--blue);
+  background: var(--surface-interactive);
+}
+
+.related-tagline {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mint-soft);
+  font-weight: 800;
+}
+
+.related-card strong {
+  font-size: 17px;
+  color: var(--text);
+}
+
+.related-summary {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.related-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.related-tags span {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-interactive);
+  background: var(--surface-tag);
+  color: var(--text-nav);
+}
+
+/* Navegacao anterior / proximo entre estudos de caso */
+.case-pager {
+  margin-top: 36px;
+  padding-top: var(--space-5);
   border-top: 1px solid var(--line);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -237,17 +433,17 @@
 .case-pager a {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 14px 16px;
+  gap: var(--space-1);
+  padding: 14px var(--space-4);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--panel);
-  transition: border-color 0.2s, background 0.2s;
+  transition: border-color var(--dur-fast), background var(--dur-fast);
 }
 
 .case-pager a:hover {
   border-color: var(--blue);
-  background: #182336;
+  background: var(--surface-interactive);
 }
 
 .case-pager .pager-next {
@@ -256,7 +452,7 @@
 }
 
 .case-pager small {
-  font-size: 11px;
+  font-size: var(--text-xs);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--mint);

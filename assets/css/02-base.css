@@ -1,4 +1,4 @@
-/* 02-base.css: Reset leve, tipografia e utilitários de acessibilidade */
+/* 02-base.css: Reset leve, tipografia base, foco visivel e utilitarios de acessibilidade */
 * {
   box-sizing: border-box;
 }
@@ -10,9 +10,13 @@ html {
 
 body {
   margin: 0;
-  font: 16px/1.65 system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+  font: var(--text-base) / var(--leading-body) var(--font-sans);
   color: var(--text);
   background: var(--bg);
+}
+
+body.modal-open {
+  overflow: hidden;
 }
 
 a {
@@ -38,6 +42,11 @@ img {
   max-width: 100%;
 }
 
+code,
+kbd {
+  font-family: var(--font-mono);
+}
+
 h1,
 h2,
 h3,
@@ -49,11 +58,15 @@ h1,
 h2,
 h3 {
   letter-spacing: -0.047em;
-  line-height: 1.12;
+  line-height: var(--leading-tight);
 }
 
 p {
   color: var(--muted);
+}
+
+.accent-dot {
+  color: var(--mint);
 }
 
 :focus-visible {
@@ -73,12 +86,14 @@ p {
 .skip {
   position: absolute;
   top: 0;
-  left: 16px;
+  left: var(--space-4);
   transform: translateY(-200%);
   background: #fff;
   color: #111;
-  padding: 12px;
-  z-index: 200;
+  padding: var(--space-3);
+  z-index: var(--z-skip);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
 }
 
 .skip:focus {

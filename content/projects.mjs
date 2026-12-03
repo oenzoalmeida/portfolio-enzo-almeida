@@ -1,0 +1,4036 @@
+// Fonte unica de verdade dos 14 projetos do portfolio (PT-BR e EN).
+// A partir deste modulo, o build gera:
+// - os cartoes da pagina inicial (/ e /en/);
+// - as 28 paginas individuais de estudos de caso (/projetos/<id>/ e /en/projetos/<id>/);
+// - as capas padronizadas 1200x630 e imagens Open Graph;
+// - o indice da busca global (Command Palette), projetos relacionados, sitemap.xml e llms.txt.
+//
+// Regras obrigatorias:
+// - Projetos privados (isPrivate: true) nunca devem expor links de repositorio ou ambientes internos.
+// - PenteFino deve manter somente informacoes tecnicas autorizadas.
+// - Nao usar travessoes como pontuacao autoral nem inventar metricas, certificacoes ou resultados.
+
+export const projects = [
+  {
+    "id": "pentefino",
+    "name": "PenteFino",
+    "group": "featured",
+    "category": "ia",
+    "applicationCategory": "BusinessApplication",
+    "accent": "#a78bfa",
+    "isPrivate": true,
+    "hasCompactAccess": true,
+    "coverSource": "pentefino/interface.png",
+    "appAccess": false,
+    "links": {
+      "repo": null,
+      "live": null,
+      "liveLabel": null
+    },
+    "cardTags": [
+      "Java",
+      "Spring Boot",
+      "React",
+      "Gemini"
+    ],
+    "tags": [
+      "Java",
+      "Spring Boot",
+      "React",
+      "Gemini"
+    ],
+    "pt": {
+      "coverSubtitle": "PDF e IA",
+      "status": "Em desenvolvimento · projeto privado",
+      "tagline": "Revisão assistida de PDFs",
+      "summary": "Ferramenta em desenvolvimento para identificar inconsistências em PDFs com análise assistida por IA.",
+      "metaDesc": "Ferramenta em desenvolvimento para identificar inconsistências em PDFs com análise assistida por IA.",
+      "ogDesc": "Projeto pessoal para apoiar a identificação de inconsistências em documentos usando processamento e IA.",
+      "eyebrow": "IA & documentos · ESTUDO DE CASO",
+      "lead": "Projeto pessoal para apoiar a identificação de inconsistências em documentos usando processamento e IA.",
+      "sections": [
+        {
+          "heading": "O desafio",
+          "paragraphs": [
+            "Reduzir conferências repetitivas em PDFs complexos sem perder a revisão humana."
+          ]
+        },
+        {
+          "heading": "A solução",
+          "paragraphs": [
+            "Fluxo em desenvolvimento para envio e validação de PDFs, processamento em segundo plano por fila persistida no banco e análise assistida por Gemini, com revisão humana dos resultados."
+          ]
+        },
+        {
+          "heading": "Arquitetura",
+          "paragraphs": [
+            "Backend Java/Spring Boot, frontend React e PostgreSQL, com autenticação, validação de PDFs, processamento assíncrono, tratamento de falhas e validação estruturada das respostas da IA. Código-fonte privado."
+          ],
+          "flow": [
+            "PDF",
+            "Fila",
+            "IA"
+          ]
+        },
+        {
+          "heading": "Principais funcionalidades",
+          "items": [
+            "Validação de PDFs com texto nativo, antes do armazenamento.",
+            "Fila persistida para processamento assíncrono, com tratamento de falhas e recuperação de tarefas interrompidas.",
+            "Resultados estruturados por página, categoria, severidade e recomendação, sujeitos à revisão humana.",
+            "Histórico individual, consulta de status, cancelamento e exclusão."
+          ]
+        },
+        {
+          "heading": "Decisões técnicas e limitações",
+          "items": [
+            "A fila em PostgreSQL mantém a infraestrutura simples sem exigir um broker dedicado.",
+            "A validação das respostas do Gemini reduz a persistência de resultados fora do formato esperado.",
+            "O MVP não processa documentos que dependam de OCR. A IA não substitui a revisão humana."
+          ]
+        }
+      ],
+      "evidence": {
+        "paragraphs": [
+          "A documentação registra testes de backend com JUnit/MockMvc e de frontend com Vitest, incluindo concorrência, sessões e validação de respostas. Não há demonstração pública autorizada."
+        ]
+      },
+      "screenshots": [
+        {
+          "src": "/assets/projects/pentefino/interface.png",
+          "alt": "Página inicial do PenteFino, sem documentos ou dados de usuários.",
+          "caption": "Página inicial do PenteFino, sem documentos ou dados de usuários."
+        }
+      ],
+      "asideBlocks": [
+        {
+          "type": "note",
+          "text": "Projeto privado, em desenvolvimento."
+        }
+      ],
+      "hasAsideCover": false,
+      "caseStudy": {
+        "ctx": "Conferir PDFs longos à mão significa repetir as mesmas verificações página por página. O PenteFino automatiza a primeira passada e deixa o julgamento final com uma pessoa.",
+        "flow": [
+          "Cadastro e e-mail verificado",
+          "Upload e validação do PDF",
+          "Job na fila (PostgreSQL)",
+          "Análise pelo Gemini",
+          "Validação dos achados",
+          "Consulta pelo dono"
+        ],
+        "rules": [
+          "Conta individual, com e-mail verificado antes de qualquer upload.",
+          "Apenas PDF com texto nativo, até 20 MB e 200 páginas. A assinatura do arquivo é verificada, não só o tipo declarado.",
+          "Estados permitidos: CREATED, QUEUED, PROCESSING e COMPLETED ou FAILED. Cancelamento só antes do processamento.",
+          "Severidades: INFO, LOW, MEDIUM, HIGH e CRITICAL. Cada achado traz página, evidência, recomendação e confiança.",
+          "O documento original expira em 30 dias. Metadados e resultado permanecem."
+        ],
+        "challenges": [
+          [
+            "Processar em segundo plano sem um broker de mensagens.",
+            "Fila em tabela do PostgreSQL com SELECT ... FOR UPDATE SKIP LOCKED, que impede dois workers de pegarem o mesmo job."
+          ],
+          [
+            "Jobs abandonados quando o processo reinicia.",
+            "Heartbeat por job e varredura periódica que marca como FAILED o que parou de responder."
+          ],
+          [
+            "Respostas da IA fora do formato esperado.",
+            "Validador estrutural descarta achados inválidos, limita confiança e página e aceita no máximo 100 por auditoria."
+          ]
+        ],
+        "security": [
+          "Cada consulta valida o dono. Recurso de outro usuário responde 404, sem revelar que existe.",
+          "CSRF de ponta a ponta, rotação de sessão no login e revogação das sessões após troca de senha.",
+          "Limite de requisições por IP e por conta em autenticação e criação de auditoria.",
+          "Prompt com defesa contra injeção: o texto do documento é tratado como dado. A chave da IA fica fora do repositório e dos logs."
+        ],
+        "tests": [
+          "Backend com JUnit e MockMvc, incluindo concorrência do worker e o adapter do Gemini contra um servidor HTTP local. Frontend com Vitest e Testing Library, com um fluxo completo pela interface.",
+          "Números do README: 91 testes de backend (1 ignorado) e 25 de frontend. Nenhum teste chama a API real do Gemini."
+        ],
+        "learn": [
+          "Uma fila em banco atende bem um MVP e permite escalar para mais instâncias sem trocar de mecanismo.",
+          "Resposta de IA é entrada não confiável: precisa de validação antes de ser gravada."
+        ],
+        "status": "MVP funcional de ponta a ponta, em desenvolvimento. O código é privado e não há demonstração pública autorizada. Não processa PDFs sem texto nativo (sem OCR), e o Gemini real ainda precisa de ajuste fino de parsing no uso contínuo.",
+        "avail": [
+          "Privado",
+          "Não divulgada",
+          "Disponível",
+          "Em desenvolvimento"
+        ]
+      }
+    },
+    "en": {
+      "coverSubtitle": "PDF and AI",
+      "status": "In development · private project",
+      "tagline": "AI-assisted PDF review",
+      "summary": "A tool in development to identify inconsistencies in PDFs using AI-assisted analysis.",
+      "metaDesc": "A tool in development to identify inconsistencies in PDFs using AI-assisted analysis.",
+      "ogDesc": "Personal project for identifying document inconsistencies through processing and AI.",
+      "eyebrow": "AI & documents · CASE STUDY",
+      "lead": "Personal project for identifying document inconsistencies through processing and AI.",
+      "sections": [
+        {
+          "heading": "The challenge",
+          "paragraphs": [
+            "Reduce repetitive checks in complex PDFs while retaining human review."
+          ]
+        },
+        {
+          "heading": "The solution",
+          "paragraphs": [
+            "Workflow in development for PDF upload and validation, background processing through a persisted database queue and Gemini-assisted analysis with human review."
+          ]
+        },
+        {
+          "heading": "Architecture",
+          "paragraphs": [
+            "Java/Spring Boot backend, React frontend and PostgreSQL, with authentication, PDF validation, asynchronous processing, failure handling and structured AI response validation. Private source code."
+          ],
+          "flow": [
+            "PDF",
+            "Queue",
+            "AI"
+          ]
+        },
+        {
+          "heading": "Main features",
+          "items": [
+            "Validation of PDFs containing native text before storage.",
+            "Persistent queue for asynchronous processing, failure handling and recovery of interrupted jobs.",
+            "Structured findings by page, category, severity and recommendation, subject to human review.",
+            "Individual history, status tracking, cancellation and deletion."
+          ]
+        },
+        {
+          "heading": "Technical decisions and limitations",
+          "items": [
+            "A PostgreSQL queue keeps the infrastructure simple without requiring a dedicated broker.",
+            "Gemini response validation reduces the persistence of findings outside the expected format.",
+            "The MVP does not process documents requiring OCR. AI does not replace human review."
+          ]
+        }
+      ],
+      "evidence": {
+        "paragraphs": [
+          "Documentation records backend tests with JUnit/MockMvc and frontend tests with Vitest, including concurrency, sessions and response validation. There is no authorized public demonstration."
+        ]
+      },
+      "screenshots": [
+        {
+          "src": "/assets/projects/pentefino/interface.png",
+          "alt": "PenteFino landing page, without documents or user data.",
+          "caption": "PenteFino landing page, without documents or user data."
+        }
+      ],
+      "asideBlocks": [
+        {
+          "type": "note",
+          "text": "Private project in development."
+        }
+      ],
+      "hasAsideCover": false,
+      "caseStudy": {
+        "ctx": "Checking long PDFs by hand means repeating the same checks page after page. PenteFino automates the first pass and leaves the final judgment to a person.",
+        "flow": [
+          "Sign-up and verified e-mail",
+          "PDF upload and validation",
+          "Queued job (PostgreSQL)",
+          "Gemini analysis",
+          "Findings validation",
+          "Owner review"
+        ],
+        "rules": [
+          "Individual accounts, with a verified e-mail before any upload.",
+          "Native-text PDFs only, up to 20 MB and 200 pages. The file signature is checked, not just the declared type.",
+          "Allowed states: CREATED, QUEUED, PROCESSING, then COMPLETED or FAILED. Cancellation is possible only before processing.",
+          "Severities: INFO, LOW, MEDIUM, HIGH and CRITICAL. Each finding carries page, evidence, recommendation and confidence.",
+          "The original document expires after 30 days. Metadata and results remain."
+        ],
+        "challenges": [
+          [
+            "Background processing without a message broker.",
+            "A PostgreSQL table used as a queue, with SELECT ... FOR UPDATE SKIP LOCKED so two workers never take the same job."
+          ],
+          [
+            "Jobs abandoned when the process restarts.",
+            "A heartbeat per job and a periodic sweep that marks unresponsive jobs as FAILED."
+          ],
+          [
+            "AI responses outside the expected format.",
+            "A structural validator discards invalid findings, bounds confidence and page, and accepts at most 100 per audit."
+          ]
+        ],
+        "security": [
+          "Every query checks ownership. Another user's resource returns 404, without revealing that it exists.",
+          "End-to-end CSRF, session rotation on login and session revocation after a password change.",
+          "Per-IP and per-account rate limits on authentication and audit creation.",
+          "The prompt defends against injection by treating document text as data. The AI key stays out of the repository and logs."
+        ],
+        "tests": [
+          "Backend with JUnit and MockMvc, including worker concurrency and the Gemini adapter against a local HTTP server. Frontend with Vitest and Testing Library, including a full flow through the UI.",
+          "README figures: 91 backend tests (1 skipped) and 25 frontend tests. No test calls the real Gemini API."
+        ],
+        "learn": [
+          "A database-backed queue serves an MVP well and scales to more instances without changing the mechanism.",
+          "AI output is untrusted input and needs validation before it is stored."
+        ],
+        "status": "Working end-to-end MVP, still in development. The code is private and no public demo is authorized. It does not process PDFs without native text (no OCR), and the live Gemini integration may still need parsing adjustments.",
+        "avail": [
+          "Private",
+          "Not published",
+          "Available",
+          "In development"
+        ]
+      }
+    }
+  },
+  {
+    "id": "queueflow",
+    "name": "QueueFlow",
+    "group": "featured",
+    "category": "backend",
+    "applicationCategory": "BusinessApplication",
+    "accent": "#34d399",
+    "isPrivate": false,
+    "hasCompactAccess": true,
+    "coverSource": "queueflow/02-dashboard.png",
+    "appAccess": true,
+    "links": {
+      "repo": "https://github.com/oenzoalmeida/queueflow",
+      "live": "https://queueflow-backend-oe.azurewebsites.net",
+      "liveLabel": {
+        "pt": "Acessar aplicação",
+        "en": "Open application"
+      }
+    },
+    "cardTags": [
+      "Java",
+      "Spring Boot",
+      "WebSocket",
+      "React"
+    ],
+    "tags": [
+      "Java",
+      "Spring Boot",
+      "WebSocket",
+      "React",
+      "PostgreSQL"
+    ],
+    "pt": {
+      "coverSubtitle": "Atendimento em tempo real",
+      "status": null,
+      "tagline": "Atendimento em tempo real",
+      "summary": "Sistema de filas e guichês com atualização instantânea entre atendimento, totem e display público.",
+      "metaDesc": "Sistema de filas e guichês com atualização instantânea entre atendimento, totem e display público.",
+      "ogDesc": "Sistema de filas e guichês com atualização instantânea entre atendimento, totem e display público.",
+      "eyebrow": "Backend & sistemas · ESTUDO DE CASO",
+      "lead": "Sistema de filas e guichês com atualização instantânea entre atendimento, totem e display público.",
+      "sections": [
+        {
+          "heading": "O desafio",
+          "paragraphs": [
+            "Sincronizar a chamada de senhas entre diferentes telas sem exigir recarregamento e sem misturar permissões de operadores."
+          ]
+        },
+        {
+          "heading": "A solução",
+          "paragraphs": [
+            "API Java/Spring Boot, comunicação WebSocket com STOMP/SockJS e interface React. O sistema separa áreas administrativas, operação e pontos públicos."
+          ]
+        },
+        {
+          "heading": "Principais funcionalidades",
+          "items": [
+            "Guichês, emissão de senhas no totem e chamada na tela do atendente.",
+            "Painel administrativo com indicadores e configuração da operação.",
+            "Display público atualizado por eventos WebSocket."
+          ]
+        },
+        {
+          "heading": "Arquitetura",
+          "paragraphs": [
+            "Frontend React e TypeScript; backend Java 21 e Spring Boot; persistência em PostgreSQL com Flyway; autenticação JWT; comunicação WebSocket."
+          ],
+          "flow": [
+            "React / totem / display",
+            "REST + WebSocket",
+            "Spring Boot",
+            "PostgreSQL"
+          ]
+        },
+        {
+          "heading": "Decisões e aprendizados",
+          "items": [
+            "Eventos WebSocket mantêm os painéis atualizados enquanto REST organiza os fluxos tradicionais.",
+            "Papéis distintos controlam o acesso a configuração, atendimento e páginas públicas.",
+            "Migrações de banco e testes E2E ajudam a tornar o sistema reproduzível."
+          ]
+        },
+        {
+          "heading": "Escopo e limitações",
+          "paragraphs": [
+            "A interface e a API são servidas na mesma origem. Totem e display não coletam dados pessoais dos clientes atendidos."
+          ]
+        }
+      ],
+      "evidence": {
+        "items": [
+          "Capturas documentadas geradas pela suíte E2E",
+          "Migrações Flyway e autenticação por papel",
+          "Demonstração com conta de atendente descrita no README"
+        ]
+      },
+      "screenshots": [
+        {
+          "src": "/assets/projects/queueflow/02-dashboard.png",
+          "alt": "Painel do QueueFlow com indicadores de atendimento e a tabela das últimas senhas",
+          "caption": "Captura da interface do QueueFlow."
+        },
+        {
+          "src": "/assets/projects/queueflow/03-totem.png",
+          "alt": "Totem do QueueFlow com a escolha entre Atendimento Geral e Financeiro",
+          "caption": "Captura da interface do QueueFlow."
+        },
+        {
+          "src": "/assets/projects/queueflow/04-totem-senha.png",
+          "alt": "Totem do QueueFlow exibindo a senha emitida A001 e o botão para emitir outra",
+          "caption": "Captura da interface do QueueFlow."
+        }
+      ],
+      "asideBlocks": [
+        {
+          "type": "link",
+          "variant": "main",
+          "href": "https://queueflow-backend-oe.azurewebsites.net",
+          "label": "Acessar aplicação"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
+          "href": "https://github.com/oenzoalmeida/queueflow",
+          "label": "Código no GitHub"
+        }
+      ],
+      "hasAsideCover": false,
+      "caseStudy": {
+        "ctx": "Em balcões de atendimento, o cliente espera sem saber quando será chamado e o atendente chama senhas em telas separadas. O QueueFlow reúne totem, guichê, painel e display numa fila que todos veem atualizada ao mesmo tempo.",
+        "flow": [
+          "Totem emite a senha",
+          "API grava a senha na fila",
+          "Atendente chama no guichê",
+          "Evento STOMP por WebSocket",
+          "Display público atualiza"
+        ],
+        "rules": [
+          "Três perfis: ADMIN configura a operação, ATTENDANT atende e as rotas de totem e display são públicas.",
+          "A conta administrativa nasce por bootstrap interno do backend, sem credencial pública.",
+          "A política de chamada de senhas é coberta por testes de backend."
+        ],
+        "challenges": [
+          [
+            "Manter várias telas sincronizadas sem recarregar.",
+            "WebSocket com STOMP e SockJS para os eventos, e REST para os fluxos convencionais."
+          ],
+          [
+            "Não misturar permissões de operador, administrador e público.",
+            "Autorização por papel com JWT no backend e rotas públicas restritas a totem e display."
+          ],
+          [
+            "Publicar interface e API de forma simples e consistente.",
+            "Segundo o README, interface e API são servidas pela mesma origem no Azure App Service."
+          ]
+        ],
+        "security": [
+          "Senhas guardadas apenas como hash e JWT com segredo obrigatório no perfil de produção.",
+          "Totem e display são públicos por desenho e não coletam dados pessoais de quem é atendido.",
+          "Termos de Uso e Política de Privacidade acessíveis a partir do login."
+        ],
+        "tests": [
+          "Backend com testes de integração e da política de chamada, rodando com ./mvnw test no CI a cada push.",
+          "Frontend com Vitest e Testing Library (erros da API, rótulos de status e login). As capturas de tela do repositório saem da suíte E2E."
+        ],
+        "learn": [
+          "Tempo real pede um desenho de eventos, não só endpoints: definir quais telas ouvem quais eventos simplificou o resto.",
+          "Migrações Flyway e E2E tornam a demonstração reproduzível."
+        ],
+        "status": "Segundo o README (hospedagem não revalidada): publicada no Azure App Service com PostgreSQL gerenciado (Aiven). Os dados da demonstração podem ser redefinidos. O endereço antigo no Firebase Hosting apenas redireciona.",
+        "avail": [
+          "Público",
+          "Acesso com login",
+          "Disponível",
+          "Publicado"
+        ]
+      }
+    },
+    "en": {
+      "coverSubtitle": "Real-time service",
+      "status": null,
+      "tagline": "Real-time service queues",
+      "summary": "Queue and service desk system with instant updates across service stations, kiosks and public displays.",
+      "metaDesc": "Queue and service desk system with instant updates across service stations, kiosks and public displays.",
+      "ogDesc": "Queue and service desk system with instant updates across service stations, kiosks and public displays.",
+      "eyebrow": "Backend & systems · CASE STUDY",
+      "lead": "Queue and service desk system with instant updates across service stations, kiosks and public displays.",
+      "sections": [
+        {
+          "heading": "The challenge",
+          "paragraphs": [
+            "Synchronize ticket calls across screens without requiring reloads or mixing operator permissions."
+          ]
+        },
+        {
+          "heading": "The solution",
+          "paragraphs": [
+            "Java/Spring Boot API, WebSocket communication with STOMP/SockJS and a React interface. Administrative, operational and public areas are separated."
+          ]
+        },
+        {
+          "heading": "Main features",
+          "items": [
+            "Service counters, ticket issuance at kiosks and calls on attendant screens.",
+            "Administration dashboard with operational metrics and configuration.",
+            "Public display updated through WebSocket events."
+          ]
+        },
+        {
+          "heading": "Architecture",
+          "paragraphs": [
+            "React and TypeScript frontend, Java 21 and Spring Boot backend, PostgreSQL persistence with Flyway, JWT authentication and WebSocket communication."
+          ],
+          "flow": [
+            "React / kiosk / display",
+            "REST + WebSocket",
+            "Spring Boot",
+            "PostgreSQL"
+          ]
+        },
+        {
+          "heading": "Decisions and lessons learned",
+          "items": [
+            "WebSocket events keep displays updated, while REST handles conventional workflows.",
+            "Distinct roles govern access to configuration, service operations and public pages.",
+            "Database migrations and end-to-end tests improve reproducibility."
+          ]
+        },
+        {
+          "heading": "Scope and limitations",
+          "paragraphs": [
+            "The interface and API share the same origin. Kiosks and displays do not collect customers' personal data."
+          ]
+        }
+      ],
+      "evidence": {
+        "items": [
+          "Documented screenshots generated by the E2E suite",
+          "Flyway migrations and role-based authentication",
+          "Service operator demo account documented in the README"
+        ]
+      },
+      "screenshots": [
+        {
+          "src": "/assets/projects/queueflow/02-dashboard.png",
+          "alt": "QueueFlow dashboard with service indicators and a table of the latest tickets",
+          "caption": "Interface screenshot from QueueFlow."
+        },
+        {
+          "src": "/assets/projects/queueflow/03-totem.png",
+          "alt": "QueueFlow kiosk with a choice between General Service and Financial",
+          "caption": "Interface screenshot from QueueFlow."
+        },
+        {
+          "src": "/assets/projects/queueflow/04-totem-senha.png",
+          "alt": "QueueFlow kiosk showing issued ticket A001 and a button to issue another",
+          "caption": "Interface screenshot from QueueFlow."
+        }
+      ],
+      "asideBlocks": [
+        {
+          "type": "link",
+          "variant": "main",
+          "href": "https://queueflow-backend-oe.azurewebsites.net",
+          "label": "Open application"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
+          "href": "https://github.com/oenzoalmeida/queueflow",
+          "label": "Source on GitHub"
+        }
+      ],
+      "hasAsideCover": false,
+      "caseStudy": {
+        "ctx": "At service counters, customers wait without knowing when they will be called, and attendants call tickets from separate screens. QueueFlow joins kiosk, counter, dashboard and display into one queue that everyone sees updated at the same time.",
+        "flow": [
+          "Kiosk issues the ticket",
+          "API stores it in the queue",
+          "Attendant calls it at the counter",
+          "STOMP event over WebSocket",
+          "Public display updates"
+        ],
+        "rules": [
+          "Three profiles: ADMIN configures operations, ATTENDANT serves, and kiosk and display routes are public.",
+          "The administrator account is created by an internal backend bootstrap, with no public credential.",
+          "The ticket-calling policy is covered by backend tests."
+        ],
+        "challenges": [
+          [
+            "Keeping several screens in sync without reloading.",
+            "WebSocket with STOMP and SockJS for events, and REST for conventional flows."
+          ],
+          [
+            "Not mixing operator, administrator and public permissions.",
+            "Role-based authorization with JWT on the backend and public routes limited to kiosk and display."
+          ],
+          [
+            "Publishing interface and API in a simple, consistent way.",
+            "Per the README, interface and API are served from the same origin on Azure App Service."
+          ]
+        ],
+        "security": [
+          "Passwords stored only as hashes, and a mandatory JWT secret in the production profile.",
+          "Kiosk and display are public by design and collect no personal data from people being served.",
+          "Terms of Use and Privacy Policy are reachable from the login page."
+        ],
+        "tests": [
+          "Backend integration tests and ticket-calling policy tests, run with ./mvnw test in CI on every push.",
+          "Frontend tests with Vitest and Testing Library (API errors, status labels and login). The repository screenshots come from the E2E suite."
+        ],
+        "learn": [
+          "Real time calls for an event design, not just endpoints: deciding which screens listen to which events simplified the rest.",
+          "Flyway migrations and E2E tests make the demo reproducible."
+        ],
+        "status": "Per the README (hosting not re-verified): published on Azure App Service with managed PostgreSQL (Aiven). Demo data may be reset. The old Firebase Hosting address only redirects.",
+        "avail": [
+          "Public",
+          "Sign-in required",
+          "Available",
+          "Published"
+        ]
+      }
+    }
+  },
+  {
+    "id": "conferevision",
+    "name": "ConfereVision",
+    "group": "featured",
+    "category": "ia",
+    "applicationCategory": "UtilitiesApplication",
+    "accent": "#22d3ee",
+    "isPrivate": false,
+    "hasCompactAccess": true,
+    "coverSource": "conferevision/entrada.png",
+    "appAccess": true,
+    "links": {
+      "repo": "https://github.com/oenzoalmeida/ConfereVision",
+      "live": "https://conferevision.vercel.app",
+      "liveLabel": {
+        "pt": "Acessar aplicação",
+        "en": "Open application"
+      }
+    },
+    "cardTags": [
+      "Python",
+      "Django",
+      "OpenCV",
+      "YOLOX"
+    ],
+    "tags": [
+      "Python",
+      "Django",
+      "OpenCV",
+      "YOLOX",
+      "PostgreSQL"
+    ],
+    "pt": {
+      "coverSubtitle": "Conferência visual",
+      "status": null,
+      "tagline": "Visão computacional aplicada",
+      "summary": "Conferência de kits por imagem e vídeo, comparando objetos detectados com quantidades esperadas.",
+      "metaDesc": "Conferência de kits por imagem e vídeo, comparando objetos detectados com quantidades esperadas.",
+      "ogDesc": "Conferência de kits por imagem e vídeo, comparando objetos detectados com quantidades esperadas.",
+      "eyebrow": "IA & visão computacional · ESTUDO DE CASO",
+      "lead": "Conferência de kits por imagem e vídeo, comparando objetos detectados com quantidades esperadas.",
+      "sections": [
+        {
+          "heading": "O desafio",
+          "paragraphs": [
+            "Ajudar a identificar faltas e excedentes em conferências visuais que costumam exigir revisão manual."
+          ]
+        },
+        {
+          "heading": "A solução",
+          "paragraphs": [
+            "O usuário configura a composição esperada de um kit, envia mídia e recebe uma comparação das detecções com os itens previstos."
+          ]
+        },
+        {
+          "heading": "Principais funcionalidades",
+          "items": [
+            "Cadastro da composição esperada de kits.",
+            "Análise de imagens e amostras de vídeo no servidor.",
+            "Comparação de quantidades, histórico individual e exportação."
+          ]
+        },
+        {
+          "heading": "Arquitetura",
+          "paragraphs": [
+            "Python e Django com PostgreSQL; inferência no servidor usando OpenCV DNN e YOLOX-s ONNX em CPU."
+          ],
+          "flow": [
+            "Envio de imagem ou vídeo",
+            "Django",
+            "OpenCV + YOLOX",
+            "Comparação e revisão"
+          ]
+        },
+        {
+          "heading": "Decisões e aprendizados",
+          "items": [
+            "A inferência roda no servidor, sem depender de uma API de IA paga.",
+            "Resultados exigem interpretação humana porque a detecção está sujeita a falsos positivos e negativos.",
+            "Históricos e imagens anotadas têm isolamento por usuário."
+          ]
+        },
+        {
+          "heading": "Escopo e limitações",
+          "paragraphs": [
+            "A análise depende das categorias reconhecidas pelo modelo. Os resultados exigem revisão humana."
+          ]
+        }
+      ],
+      "evidence": {
+        "items": [
+          "Modelo YOLOX-s documentado",
+          "Fluxo de análise de imagem e vídeo",
+          "Testes de visão disponíveis no repositório"
+        ]
+      },
+      "screenshots": [
+        {
+          "src": "/assets/projects/conferevision/entrada.png",
+          "alt": "Tela de entrada do ConfereVision com campos de usuário e senha",
+          "caption": "Captura da interface do ConfereVision."
+        }
+      ],
+      "asideBlocks": [
+        {
+          "type": "link",
+          "variant": "main",
+          "href": "https://conferevision.vercel.app",
+          "label": "Acessar aplicação"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
+          "href": "https://github.com/oenzoalmeida/ConfereVision",
+          "label": "Código no GitHub"
+        }
+      ],
+      "hasAsideCover": false,
+      "caseStudy": {
+        "ctx": "Conferir à mão se um kit tem todos os itens leva tempo e falha por esquecimento. O ConfereVision compara o que a foto ou o vídeo mostra com a composição esperada do kit.",
+        "flow": [
+          "Cadastro do kit (item e quantidade)",
+          "Envio de foto ou vídeo",
+          "Detecção com YOLOX-s (OpenCV)",
+          "Comparação com o esperado",
+          "Faltas, excessos e histórico"
+        ],
+        "rules": [
+          "Foto JPEG ou PNG até 16 MP e 30 MB, com correção de orientação EXIF.",
+          "Vídeo até 30 MB, só os primeiros 15 segundos, com uma amostra por segundo. A aprovação exige as três últimas amostras compatíveis.",
+          "Detecção com limiar de confiança 0,45 e 26 categorias disponíveis para compor um kit.",
+          "Limite de análises por usuário e de tentativas de login."
+        ],
+        "challenges": [
+          [
+            "Detectar objetos sem serviço de IA pago.",
+            "Modelo YOLOX-s ONNX do OpenCV Zoo rodando em CPU no servidor, baixado com verificação de SHA-256."
+          ],
+          [
+            "Rodar inferência em hospedagem serverless.",
+            "Segundo o README, função Python na Vercel com o modelo embarcado e PostgreSQL persistente no Neon."
+          ],
+          [
+            "Não prometer mais do que o modelo entrega.",
+            "Faltas e excessos são tratados como indício para revisão. O README documenta um caso em que a colher não foi detectada e outro sem nenhuma detecção."
+          ]
+        ],
+        "security": [
+          "Cada usuário só vê seus kits, análises e imagens anotadas, com verificação de titularidade no servidor.",
+          "Cadastro público cria apenas usuários comuns. Recuperação de senha por código secreto rotativo.",
+          "Segundo o README, a aplicação não inicia em produção sem SECRET_KEY e DATABASE_URL."
+        ],
+        "tests": [
+          "16 testes de aplicação e segurança (python manage.py test core) e testes de visão com fluxo geométrico, segundo o README.",
+          "Os exemplos do repositório são pontuais e não representam uma medida de precisão."
+        ],
+        "learn": [
+          "A parte difícil de visão computacional em produto é comunicar a incerteza ao usuário.",
+          "Separar o pipeline de detecção (vision.py, detector.py) da camada Django facilitou testar cada parte."
+        ],
+        "status": "Aplicação publicada e com endpoint de saúde. Não há validação de precisão para uso comercial. A detecção depende das classes reconhecidas pelo modelo.",
+        "avail": [
+          "Público",
+          "Acesso com login",
+          "Disponível",
+          "Publicado"
+        ]
+      }
+    },
+    "en": {
+      "coverSubtitle": "Visual inspection",
+      "status": null,
+      "tagline": "Applied computer vision",
+      "summary": "Kit verification from images and video, comparing detected objects with expected quantities.",
+      "metaDesc": "Kit verification from images and video, comparing detected objects with expected quantities.",
+      "ogDesc": "Kit verification from images and video, comparing detected objects with expected quantities.",
+      "eyebrow": "AI & computer vision · CASE STUDY",
+      "lead": "Kit verification from images and video, comparing detected objects with expected quantities.",
+      "sections": [
+        {
+          "heading": "The challenge",
+          "paragraphs": [
+            "Help identify missing and extra items in visual checks that usually require manual review."
+          ]
+        },
+        {
+          "heading": "The solution",
+          "paragraphs": [
+            "Users configure the expected kit contents, upload media and compare detections against expected items."
+          ]
+        },
+        {
+          "heading": "Main features",
+          "items": [
+            "Expected kit composition configuration.",
+            "Server-side image and video sample analysis.",
+            "Quantity comparison, individual history and export."
+          ]
+        },
+        {
+          "heading": "Architecture",
+          "paragraphs": [
+            "Python and Django with PostgreSQL; server-side inference using OpenCV DNN and YOLOX-s ONNX on CPU."
+          ],
+          "flow": [
+            "Image or video upload",
+            "Django",
+            "OpenCV + YOLOX",
+            "Comparison and review"
+          ]
+        },
+        {
+          "heading": "Decisions and lessons learned",
+          "items": [
+            "Inference runs on the server without requiring a paid AI API.",
+            "Results require human interpretation because detection can produce false positives and negatives.",
+            "History and annotated images are isolated by user."
+          ]
+        },
+        {
+          "heading": "Scope and limitations",
+          "paragraphs": [
+            "Analysis depends on the categories recognized by the model. Results require human review."
+          ]
+        }
+      ],
+      "evidence": {
+        "items": [
+          "Documented YOLOX-s model",
+          "Image and video analysis workflow",
+          "Computer vision tests available in the repository"
+        ]
+      },
+      "screenshots": [
+        {
+          "src": "/assets/projects/conferevision/entrada.png",
+          "alt": "ConfereVision sign-in screen with username and password fields",
+          "caption": "Interface screenshot from ConfereVision."
+        }
+      ],
+      "asideBlocks": [
+        {
+          "type": "link",
+          "variant": "main",
+          "href": "https://conferevision.vercel.app",
+          "label": "Open application"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
+          "href": "https://github.com/oenzoalmeida/ConfereVision",
+          "label": "Source on GitHub"
+        }
+      ],
+      "hasAsideCover": false,
+      "caseStudy": {
+        "ctx": "Checking by hand whether a kit has every item takes time and fails through oversight. ConfereVision compares what a photo or video shows with the kit's expected composition.",
+        "flow": [
+          "Kit setup (item and quantity)",
+          "Photo or video upload",
+          "Detection with YOLOX-s (OpenCV)",
+          "Comparison with expected",
+          "Missing and extra items, history"
+        ],
+        "rules": [
+          "JPEG or PNG photos up to 16 MP and 30 MB, with EXIF orientation fix.",
+          "Video up to 30 MB, first 15 seconds only, one sample per second. Approval requires the last three samples to match.",
+          "Detection with a 0.45 confidence threshold and 26 categories available to compose a kit.",
+          "Per-user analysis limit and login attempt limit."
+        ],
+        "challenges": [
+          [
+            "Detecting objects without a paid AI service.",
+            "A YOLOX-s ONNX model from OpenCV Zoo running on CPU on the server, downloaded with SHA-256 verification."
+          ],
+          [
+            "Running inference on serverless hosting.",
+            "Per the README, a Python function on Vercel with the embedded model and persistent PostgreSQL on Neon."
+          ],
+          [
+            "Not promising more than the model delivers.",
+            "Missing and extra items are treated as hints for review. The README documents a case where the spoon was not detected and another with no detection at all."
+          ]
+        ],
+        "security": [
+          "Each user sees only their own kits, analyses and annotated images, with ownership checks on the server.",
+          "Public sign-up creates regular users only. Password recovery uses a rotating secret code.",
+          "Per the README, the app refuses to start in production without SECRET_KEY and DATABASE_URL."
+        ],
+        "tests": [
+          "16 application and security tests (python manage.py test core) and vision tests with a geometric flow, per the README.",
+          "The repository examples are spot checks and do not measure accuracy."
+        ],
+        "learn": [
+          "The hard part of computer vision in a product is communicating uncertainty to the user.",
+          "Separating the detection pipeline (vision.py, detector.py) from the Django layer made each part easier to test."
+        ],
+        "status": "Published, with a health endpoint. Accuracy has not been validated for commercial use. Detection depends on the classes the model recognizes.",
+        "avail": [
+          "Public",
+          "Sign-in required",
+          "Available",
+          "Published"
+        ]
+      }
+    }
+  },
+  {
+    "id": "eventpass",
+    "name": "EventPass",
+    "group": "featured",
+    "category": "web",
+    "applicationCategory": "BusinessApplication",
+    "accent": "#8b5cf6",
+    "isPrivate": false,
+    "hasCompactAccess": true,
+    "coverSource": "eventpass/area-publica.png",
+    "appAccess": false,
+    "links": {
+      "repo": "https://github.com/oenzoalmeida/eventpass",
+      "live": "https://eventpass.3.149.24.102.sslip.io/demo",
+      "liveLabel": {
+        "pt": "Demonstração",
+        "en": "Demo"
+      }
+    },
+    "cardTags": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "QR Code"
+    ],
+    "tags": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "QR Code"
+    ],
+    "pt": {
+      "coverSubtitle": "Inscrições e presença",
+      "status": null,
+      "tagline": "Inscrição, QR Code e presença",
+      "summary": "Inscrições em eventos, ingressos com QR Code, check-in e pontuação após presença validada.",
+      "metaDesc": "Inscrições em eventos, ingressos com QR Code, check-in e pontuação após presença validada.",
+      "ogDesc": "Inscrições em eventos, ingressos com QR Code, check-in e pontuação após presença validada.",
+      "eyebrow": "Eventos & experiência · ESTUDO DE CASO",
+      "lead": "Inscrições em eventos, ingressos com QR Code, check-in e pontuação após presença validada.",
+      "sections": [
+        {
+          "heading": "O desafio",
+          "paragraphs": [
+            "Organizar inscrições e controlar a presença dos participantes, reduzindo etapas manuais para os organizadores."
+          ]
+        },
+        {
+          "heading": "A solução",
+          "paragraphs": [
+            "Área pública de eventos, inscrições e ranking, com painel protegido, check-in por QR Code e relatórios."
+          ]
+        },
+        {
+          "heading": "Principais funcionalidades",
+          "items": [
+            "Publicação de eventos, controle de vagas e emissão de ingressos.",
+            "Check-in por QR Code ou código do ingresso, com aviso de leitura repetida.",
+            "Ranking, relatórios de presença e exportação CSV."
+          ]
+        },
+        {
+          "heading": "Arquitetura",
+          "paragraphs": [
+            "React e TypeScript no frontend, Node.js na API, testes e verificações automatizadas no CI."
+          ],
+          "flow": [
+            "React",
+            "API Node.js",
+            "Inscrição + check-in",
+            "Validação da presença"
+          ]
+        },
+        {
+          "heading": "Decisões e aprendizados",
+          "items": [
+            "A pontuação é concedida somente após check-in válido.",
+            "A página /demo simula o fluxo com dados fictícios sem alterar a produção.",
+            "Ingressos são acessados pelo link emitido, sem recuperação automática por e-mail."
+          ]
+        },
+        {
+          "heading": "Escopo e limitações",
+          "paragraphs": [
+            "A demonstração simula o fluxo com dados fictícios. Ingressos reais dependem do link emitido, sem recuperação automática por e-mail."
+          ]
+        }
+      ],
+      "evidence": {
+        "items": [
+          "Demonstração pública do fluxo em /demo",
+          "CI com lint, testes, typecheck e build",
+          "Capturas documentadas"
+        ]
+      },
+      "screenshots": [
+        {
+          "src": "/assets/projects/eventpass/area-publica.png",
+          "alt": "Área pública do EventPass com a lista de próximos eventos, vazia na captura",
+          "caption": "Captura da interface do EventPass."
+        },
+        {
+          "src": "/assets/projects/eventpass/entrada-painel.png",
+          "alt": "Tela de entrada no painel do organizador do EventPass",
+          "caption": "Captura da interface do EventPass."
+        }
+      ],
+      "asideBlocks": [
+        {
+          "type": "link",
+          "variant": "main",
+          "href": "https://eventpass.3.149.24.102.sslip.io/demo",
+          "label": "Demonstração externa"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
+          "href": "https://github.com/oenzoalmeida/eventpass",
+          "label": "Código no GitHub"
+        }
+      ],
+      "hasAsideCover": false,
+      "caseStudy": {
+        "ctx": "Organizadores de eventos pequenos controlam inscrições e presença em planilhas e listas de papel. O EventPass cobre o caminho completo: publicar o evento, inscrever, emitir ingresso com QR Code e validar a presença no celular.",
+        "flow": [
+          "Organizador publica o evento",
+          "Participante se inscreve",
+          "Ingresso com QR Code",
+          "Check-in pela câmera",
+          "Pontos e ranking"
+        ],
+        "rules": [
+          "Uma inscrição por participante em cada evento, com controle de vagas.",
+          "Um check-in por inscrição e um lançamento de pontos por check-in. Pontos só existem após check-in válido.",
+          "Evento passa por rascunho, publicado e encerrado. Só rascunho sem inscrições pode ser excluído.",
+          "Cancelamento libera a vaga, mas só antes do check-in."
+        ],
+        "challenges": [
+          [
+            "Vagas e check-ins simultâneos sem corrida.",
+            "Inscrição e check-in rodam em transação BEGIN IMMEDIATE, e as regras críticas também são constraints do banco (UNIQUE por evento e participante)."
+          ],
+          [
+            "Validar no cliente e no servidor sem duplicar regras.",
+            "Schemas Zod num pacote compartilhado usados pelo formulário e pela API."
+          ],
+          [
+            "Ingresso sem e-mail.",
+            "O link do ingresso é a única forma de acesso, e a página orienta guardá-lo. A recuperação por e-mail ficou como etapa futura."
+          ]
+        ],
+        "security": [
+          "Painel administrativo com sessão segura, senhas com scrypt e limite de 10 tentativas por 15 minutos por IP.",
+          "Ranking com nomes abreviados e limite de requisições na inscrição.",
+          "Segundo o README, a câmera do check-in exige HTTPS e o cookie de sessão é Secure em produção."
+        ],
+        "tests": [
+          "Vitest na API e no frontend, incluindo teste de concorrência. O CI roda typecheck, lint com regras de acessibilidade (jsx-a11y), testes e build em cada pull request."
+        ],
+        "learn": [
+          "Constraints no banco são a última linha de defesa das regras de negócio.",
+          "Uma página de demonstração com dados fictícios no navegador mostra o fluxo mesmo sem eventos abertos."
+        ],
+        "status": "Segundo o README (hospedagem não revalidada): publicado em servidor próprio com SQLite. Há uma variante em homologação com PostgreSQL (Neon) e Netlify Functions, documentada à parte e fora desta página. Ingressos por e-mail não existem.",
+        "avail": [
+          "Público",
+          "Disponível",
+          "Disponível",
+          "Publicado"
+        ]
+      }
+    },
+    "en": {
+      "coverSubtitle": "Registration and attendance",
+      "status": null,
+      "tagline": "Registration, QR codes and attendance",
+      "summary": "Event registration, QR-code tickets, check-in and points awarded after attendance is verified.",
+      "metaDesc": "Event registration, QR-code tickets, check-in and points awarded after attendance is verified.",
+      "ogDesc": "Event registration, QR-code tickets, check-in and points awarded after attendance is verified.",
+      "eyebrow": "Events & experience · CASE STUDY",
+      "lead": "Event registration, QR-code tickets, check-in and points awarded after attendance is verified.",
+      "sections": [
+        {
+          "heading": "The challenge",
+          "paragraphs": [
+            "Organize registrations and track attendance while reducing manual steps for organizers."
+          ]
+        },
+        {
+          "heading": "The solution",
+          "paragraphs": [
+            "Public event listings, registration and rankings, with a protected dashboard, QR-code check-in and reports."
+          ]
+        },
+        {
+          "heading": "Main features",
+          "items": [
+            "Event publishing, capacity control and ticket issuance.",
+            "QR code or ticket code check-in with duplicate-scan warnings.",
+            "Rankings, attendance reports and CSV export."
+          ]
+        },
+        {
+          "heading": "Architecture",
+          "paragraphs": [
+            "React and TypeScript frontend, Node.js API, automated tests and CI checks."
+          ],
+          "flow": [
+            "React",
+            "Node.js API",
+            "Registration + check-in",
+            "Attendance verification"
+          ]
+        },
+        {
+          "heading": "Decisions and lessons learned",
+          "items": [
+            "Points are awarded only after a valid check-in.",
+            "The /demo page simulates the workflow using fictional data without modifying production.",
+            "Tickets are accessed through their issued link, without automatic email recovery."
+          ]
+        },
+        {
+          "heading": "Scope and limitations",
+          "paragraphs": [
+            "The demo simulates the flow using fictional data. Real tickets rely on the issued link, without automatic email recovery."
+          ]
+        }
+      ],
+      "evidence": {
+        "items": [
+          "Public workflow demo at /demo",
+          "CI with linting, tests, type checking and build",
+          "Documented screenshots"
+        ]
+      },
+      "screenshots": [
+        {
+          "src": "/assets/projects/eventpass/area-publica.png",
+          "alt": "EventPass public area with the upcoming events list, empty in this capture",
+          "caption": "Interface screenshot from EventPass."
+        },
+        {
+          "src": "/assets/projects/eventpass/entrada-painel.png",
+          "alt": "EventPass organizer panel sign-in screen",
+          "caption": "Interface screenshot from EventPass."
+        }
+      ],
+      "asideBlocks": [
+        {
+          "type": "link",
+          "variant": "main",
+          "href": "https://eventpass.3.149.24.102.sslip.io/demo",
+          "label": "External demo"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
+          "href": "https://github.com/oenzoalmeida/eventpass",
+          "label": "Source on GitHub"
+        }
+      ],
+      "hasAsideCover": false,
+      "caseStudy": {
+        "ctx": "Small event organizers track sign-ups and attendance on spreadsheets and paper lists. EventPass covers the whole path: publish the event, register people, issue a QR ticket and validate attendance on a phone.",
+        "flow": [
+          "Organizer publishes the event",
+          "Attendee registers",
+          "Ticket with QR code",
+          "Camera check-in",
+          "Points and ranking"
+        ],
+        "rules": [
+          "One registration per attendee per event, with seat limits.",
+          "One check-in per registration and one points entry per check-in. Points exist only after a valid check-in.",
+          "Events move through draft, published and closed. Only a draft with no registrations can be deleted.",
+          "Cancelling frees the seat, but only before check-in."
+        ],
+        "challenges": [
+          [
+            "Simultaneous registrations and check-ins without races.",
+            "Registration and check-in run in BEGIN IMMEDIATE transactions, and critical rules are also database constraints (UNIQUE per event and attendee)."
+          ],
+          [
+            "Validating on client and server without duplicating rules.",
+            "Zod schemas in a shared package used by both the form and the API."
+          ],
+          [
+            "Tickets without e-mail.",
+            "The ticket link is the only way in, and the page tells people to keep it. E-mail recovery was left as a future step."
+          ]
+        ],
+        "security": [
+          "Admin panel with secure sessions, scrypt passwords and a limit of 10 attempts per 15 minutes per IP.",
+          "Leaderboard with abbreviated names and rate limiting on registration.",
+          "Per the README, the check-in camera requires HTTPS and the session cookie is Secure in production."
+        ],
+        "tests": [
+          "Vitest on the API and frontend, including a concurrency test. CI runs typecheck, lint with accessibility rules (jsx-a11y), tests and build on every pull request."
+        ],
+        "learn": [
+          "Database constraints are the last line of defense for business rules.",
+          "A demo page with fictitious in-browser data shows the flow even when no events are open."
+        ],
+        "status": "Per the README (hosting not re-verified): published on a dedicated server with SQLite. A PostgreSQL (Neon) and Netlify Functions variant is in staging, documented separately and out of scope here. E-mailed tickets do not exist.",
+        "avail": [
+          "Public",
+          "Available",
+          "Available",
+          "Published"
+        ]
+      }
+    }
+  },
+  {
+    "id": "pratoja",
+    "name": "PratoJá",
+    "group": "featured",
+    "category": "backend",
+    "applicationCategory": "BusinessApplication",
+    "accent": "#fb923c",
+    "isPrivate": false,
+    "hasCompactAccess": true,
+    "coverSource": "pratoja/inicio.png",
+    "appAccess": false,
+    "links": {
+      "repo": "https://github.com/oenzoalmeida/pratoja",
+      "live": "https://18.220.70.13.sslip.io",
+      "liveLabel": {
+        "pt": "Demonstração",
+        "en": "Demo"
+      }
+    },
+    "cardTags": [
+      "Java",
+      "Spring Boot",
+      "Thymeleaf",
+      "Flyway"
+    ],
+    "tags": [
+      "Java",
+      "Spring Boot",
+      "Thymeleaf",
+      "Flyway",
+      "PostgreSQL"
+    ],
+    "pt": {
+      "coverSubtitle": "Pedidos multiloja",
+      "status": null,
+      "tagline": "Pedidos e operação multiloja",
+      "summary": "Cardápio digital com personalização de pedidos, checkout e painéis de gestão para diferentes restaurantes.",
+      "metaDesc": "Cardápio digital com personalização de pedidos, checkout e painéis de gestão para diferentes restaurantes.",
+      "ogDesc": "Cardápio digital com personalização de pedidos, checkout e painéis de gestão para diferentes restaurantes.",
+      "eyebrow": "Backend & produto · ESTUDO DE CASO",
+      "lead": "Cardápio digital com personalização de pedidos, checkout e painéis de gestão para diferentes restaurantes.",
+      "sections": [
+        {
+          "heading": "O desafio",
+          "paragraphs": [
+            "Atender diferentes restaurantes na mesma aplicação preservando configurações, dados e permissões separados."
+          ]
+        },
+        {
+          "heading": "A solução",
+          "paragraphs": [
+            "Fluxo completo de cardápio, personalização, sacola, pedidos e administração, com separação por loja nas consultas e entidades."
+          ]
+        },
+        {
+          "heading": "Principais funcionalidades",
+          "items": [
+            "Cardápio com categorias, montagem de pratos e adicionais.",
+            "Sacola, entrega ou retirada, acompanhamento e histórico de pedidos.",
+            "Painéis de loja e plataforma para configurações, produtos e relatórios."
+          ]
+        },
+        {
+          "heading": "Arquitetura",
+          "paragraphs": [
+            "Monólito Java/Spring Boot MVC com Thymeleaf, PostgreSQL, Flyway e controles de acesso para clientes, administradores de loja e plataforma."
+          ],
+          "flow": [
+            "Cliente / administrador",
+            "Spring MVC + Thymeleaf",
+            "Regras por loja",
+            "PostgreSQL"
+          ]
+        },
+        {
+          "heading": "Decisões e aprendizados",
+          "items": [
+            "O identificador da loja é usado para isolar consultas e entidades operacionais.",
+            "Migrações versionadas apoiam a evolução dos dados.",
+            "Pagamentos são simulados na demonstração, sem cobrança real."
+          ]
+        },
+        {
+          "heading": "Escopo e limitações",
+          "paragraphs": [
+            "O isolamento entre lojas é lógico e não implica bancos físicos separados. Os pagamentos da demonstração são simulados."
+          ]
+        }
+      ],
+      "evidence": {
+        "items": [
+          "Testes de fluxo automatizados no CI",
+          "Capturas reais documentadas no repositório",
+          "Cadastro de avaliação previsto na demonstração"
+        ]
+      },
+      "screenshots": [
+        {
+          "src": "/assets/projects/pratoja/inicio.png",
+          "alt": "Página inicial do PratoJá com a chamada \"Seu cardápio, do seu jeito\" e foto de prato",
+          "caption": "Captura da interface do PratoJá."
+        },
+        {
+          "src": "/assets/projects/pratoja/cardapio.png",
+          "alt": "Cardápio do PratoJá com três pratos, preços e botões de personalizar e adicionar",
+          "caption": "Captura da interface do PratoJá."
+        },
+        {
+          "src": "/assets/projects/pratoja/monte-seu-prato.png",
+          "alt": "Tela \"Monte seu prato\" do PratoJá com escolha de base, proteína e acompanhamentos",
+          "caption": "Captura da interface do PratoJá."
+        }
+      ],
+      "asideBlocks": [
+        {
+          "type": "link",
+          "variant": "main",
+          "href": "https://18.220.70.13.sslip.io",
+          "label": "Demonstração externa"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
+          "href": "https://github.com/oenzoalmeida/pratoja",
+          "label": "Código no GitHub"
+        }
+      ],
+      "hasAsideCover": false,
+      "caseStudy": {
+        "ctx": "Restaurantes pequenos dependem de apps de entrega que cobram comissão e escondem a identidade da loja. O PratoJá é uma base de cardápio digital e pedidos em que cada loja configura a própria marca, horários e taxa de entrega.",
+        "flow": [
+          "Cardápio da loja",
+          "Monte seu prato",
+          "Sacola com taxa de entrega",
+          "Checkout (entrega ou retirada)",
+          "Acompanhamento do status",
+          "Painel da loja"
+        ],
+        "rules": [
+          "Cada loja vive em /loja/{slug}. Operação (categorias, produtos, grupos de opções, pedidos) carrega store_id.",
+          "Três perfis: CUSTOMER, STORE_ADMIN e PLATFORM_ADMIN, este último com painel /platform para criar lojas e administradores.",
+          "Pagamentos PIX, cartão e dinheiro são simulados. Não há cobrança real."
+        ],
+        "challenges": [
+          [
+            "Várias lojas no mesmo sistema sem vazar dados.",
+            "Toda consulta é escopada por loja (findByIdAndStore_Id). Objeto de outra loja responde 404."
+          ],
+          [
+            "Pratos com opções e adicionais.",
+            "Grupos de opções por produto e uma tela \"Monte seu prato\" que alimenta a sacola."
+          ],
+          [
+            "Mudar identidade da loja sem deploy.",
+            "Configuração visual e operacional guardada no banco e editada no painel."
+          ]
+        ],
+        "security": [
+          "Isolamento lógico por store_id, não banco separado por loja.",
+          "Exclusão de conta pela interface: dados pessoais apagados e histórico anonimizado.",
+          "Segundo o README, modo demo desligado por padrão, inclusive em produção."
+        ],
+        "tests": [
+          "Testes de fluxo automatizados executados pelo GitHub Actions a cada push."
+        ],
+        "learn": [
+          "Multitenancy lógico exige disciplina em todas as consultas. Um teste por fluxo evita esquecer um escopo.",
+          "Monólito com Thymeleaf entrega rápido o que o projeto precisa, sem separar frontend."
+        ],
+        "status": "Segundo o README (hospedagem não revalidada): demonstração publicada em servidor na AWS (Lightsail). As imagens de pratos da demo foram geradas por IA e servem só como ilustração. Os pagamentos são simulados.",
+        "avail": [
+          "Público",
+          "Disponível",
+          "Disponível",
+          "Publicado"
+        ]
+      }
+    },
+    "en": {
+      "coverSubtitle": "Multi-store ordering",
+      "status": null,
+      "tagline": "Orders and multi-store operations",
+      "summary": "Digital menus with order customization, checkout and management dashboards for multiple restaurants.",
+      "metaDesc": "Digital menus with order customization, checkout and management dashboards for multiple restaurants.",
+      "ogDesc": "Digital menus with order customization, checkout and management dashboards for multiple restaurants.",
+      "eyebrow": "Backend & product · CASE STUDY",
+      "lead": "Digital menus with order customization, checkout and management dashboards for multiple restaurants.",
+      "sections": [
+        {
+          "heading": "The challenge",
+          "paragraphs": [
+            "Support multiple restaurants in one application while keeping settings, data and permissions separate."
+          ]
+        },
+        {
+          "heading": "The solution",
+          "paragraphs": [
+            "Complete menu, customization, cart, ordering and administration workflow, with store-level separation in queries and entities."
+          ]
+        },
+        {
+          "heading": "Main features",
+          "items": [
+            "Menu categories, meal customization and add-ons.",
+            "Cart, delivery or pickup, order tracking and history.",
+            "Store and platform dashboards for settings, products and reports."
+          ]
+        },
+        {
+          "heading": "Architecture",
+          "paragraphs": [
+            "Java/Spring Boot MVC monolith with Thymeleaf, PostgreSQL, Flyway and access controls for customers, store administrators and platform administrators."
+          ],
+          "flow": [
+            "Customer / administrator",
+            "Spring MVC + Thymeleaf",
+            "Store-level rules",
+            "PostgreSQL"
+          ]
+        },
+        {
+          "heading": "Decisions and lessons learned",
+          "items": [
+            "Store identifiers isolate queries and operational entities.",
+            "Versioned migrations support database evolution.",
+            "Payments are simulated in the demo; no real charges are made."
+          ]
+        },
+        {
+          "heading": "Scope and limitations",
+          "paragraphs": [
+            "Store isolation is logical rather than based on separate physical databases. Demo payments are simulated."
+          ]
+        }
+      ],
+      "evidence": {
+        "items": [
+          "Automated workflow tests in CI",
+          "Actual screenshots documented in the repository",
+          "Trial registration available in the demo"
+        ]
+      },
+      "screenshots": [
+        {
+          "src": "/assets/projects/pratoja/inicio.png",
+          "alt": "PratoJá home page with the headline \"Seu cardápio, do seu jeito\" and a dish photo",
+          "caption": "Interface screenshot from PratoJá."
+        },
+        {
+          "src": "/assets/projects/pratoja/cardapio.png",
+          "alt": "PratoJá menu with three dishes, prices and customize and add buttons",
+          "caption": "Interface screenshot from PratoJá."
+        },
+        {
+          "src": "/assets/projects/pratoja/monte-seu-prato.png",
+          "alt": "PratoJá \"Monte seu prato\" screen with base, protein and side choices",
+          "caption": "Interface screenshot from PratoJá."
+        }
+      ],
+      "asideBlocks": [
+        {
+          "type": "link",
+          "variant": "main",
+          "href": "https://18.220.70.13.sslip.io",
+          "label": "External demo"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
+          "href": "https://github.com/oenzoalmeida/pratoja",
+          "label": "Source on GitHub"
+        }
+      ],
+      "hasAsideCover": false,
+      "caseStudy": {
+        "ctx": "Small restaurants rely on delivery apps that charge commission and hide the store's identity. PratoJá is a digital menu and ordering base where each store configures its own brand, hours and delivery fee.",
+        "flow": [
+          "Store menu",
+          "Build your dish",
+          "Cart with delivery fee",
+          "Checkout (delivery or pickup)",
+          "Status tracking",
+          "Store dashboard"
+        ],
+        "rules": [
+          "Each store lives at /loja/{slug}. Operational data (categories, products, option groups, orders) carries store_id.",
+          "Three profiles: CUSTOMER, STORE_ADMIN and PLATFORM_ADMIN, the last with a /platform panel to create stores and administrators.",
+          "PIX, card and cash payments are simulated. There are no real charges."
+        ],
+        "challenges": [
+          [
+            "Several stores in one system without leaking data.",
+            "Every query is scoped by store (findByIdAndStore_Id). An object from another store returns 404."
+          ],
+          [
+            "Dishes with options and extras.",
+            "Option groups per product and a \"Build your dish\" screen that feeds the cart."
+          ],
+          [
+            "Changing a store's identity without a deploy.",
+            "Visual and operational settings stored in the database and edited in the dashboard."
+          ]
+        ],
+        "security": [
+          "Logical isolation by store_id, not a separate database per store.",
+          "Account deletion from the UI: personal data erased and history anonymized.",
+          "Per the README, demo mode is off by default, including in production."
+        ],
+        "tests": [
+          "Automated flow tests run by GitHub Actions on every push."
+        ],
+        "learn": [
+          "Logical multitenancy demands discipline in every query. One test per flow keeps a scope from being forgotten.",
+          "A Thymeleaf monolith delivers what the project needs quickly, without a separate frontend."
+        ],
+        "status": "Per the README (hosting not re-verified): demo published on an AWS server (Lightsail). The dish images in the demo were AI-generated and are illustrative only. Payments are simulated.",
+        "avail": [
+          "Public",
+          "Available",
+          "Available",
+          "Published"
+        ]
+      }
+    }
+  },
+  {
+    "id": "autociclo",
+    "name": "AutoCiclo",
+    "group": "featured",
+    "category": "web",
+    "applicationCategory": "LifestyleApplication",
+    "accent": "#f97316",
+    "isPrivate": false,
+    "hasCompactAccess": true,
+    "coverSource": "autociclo/inicio.png",
+    "appAccess": true,
+    "links": {
+      "repo": "https://github.com/oenzoalmeida/autociclo",
+      "live": "https://autociclo.vercel.app",
+      "liveLabel": {
+        "pt": "Conhecer o projeto",
+        "en": "Explore the project"
+      }
+    },
+    "cardTags": [
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL"
+    ],
+    "tags": [
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL"
+    ],
+    "pt": {
+      "coverSubtitle": "Histórico veicular",
+      "status": null,
+      "tagline": "Histórico de manutenção veicular",
+      "summary": "Prontuário digital de veículos, com revisões, despesas, documentos e alertas de manutenção.",
+      "metaDesc": "Prontuário digital de veículos, com revisões, despesas, documentos e alertas de manutenção.",
+      "ogDesc": "Prontuário digital de veículos, com revisões, despesas, documentos e alertas de manutenção.",
+      "eyebrow": "Aplicação web · ESTUDO DE CASO",
+      "lead": "Prontuário digital de veículos, com revisões, despesas, documentos e alertas de manutenção.",
+      "sections": [
+        {
+          "heading": "O desafio",
+          "paragraphs": [
+            "Organizar a manutenção de vários veículos em um histórico fácil de consultar e atualizar."
+          ]
+        },
+        {
+          "heading": "A solução",
+          "paragraphs": [
+            "Garagem com múltiplos veículos, linha do tempo, gastos por categoria, documentos privados e relatórios imprimíveis."
+          ]
+        },
+        {
+          "heading": "Principais funcionalidades",
+          "items": [
+            "Garagem com múltiplos veículos e histórico de quilometragem.",
+            "Manutenções, alertas, despesas por categoria e documentos privados.",
+            "Relatório imprimível, linha do tempo e indicador de organização dos registros."
+          ]
+        },
+        {
+          "heading": "Arquitetura",
+          "paragraphs": [
+            "Next.js e TypeScript, Supabase com PostgreSQL, autenticação, storage e Row Level Security."
+          ],
+          "flow": [
+            "Next.js",
+            "Supabase Auth",
+            "PostgreSQL + RLS",
+            "Storage privado"
+          ]
+        },
+        {
+          "heading": "Decisões e aprendizados",
+          "items": [
+            "Políticas RLS fazem parte do controle de acesso aos registros por conta.",
+            "PWA instalável, mas os dados ainda precisam de conexão.",
+            "O AutoCiclo Score representa organização dos registros, não avaliação mecânica."
+          ]
+        },
+        {
+          "heading": "Escopo e limitações",
+          "paragraphs": [
+            "A PWA requer conexão para acessar os dados. O indicador de organização não representa avaliação mecânica."
+          ]
+        }
+      ],
+      "evidence": {
+        "items": [
+          "Migrações e políticas RLS no repositório",
+          "Testes unitários com Vitest",
+          "Capturas reais de página inicial e recursos"
+        ]
+      },
+      "screenshots": [
+        {
+          "src": "/assets/projects/autociclo/inicio.png",
+          "alt": "Página inicial do AutoCiclo com a chamada \"Seu carro em dia, sempre\" e indicadores",
+          "caption": "Captura da interface do AutoCiclo."
+        },
+        {
+          "src": "/assets/projects/autociclo/recursos.png",
+          "alt": "Seção de recursos do AutoCiclo: manutenções, revisões, quilometragem, gastos, documentos, alertas e histórico",
+          "caption": "Captura da interface do AutoCiclo."
+        }
+      ],
+      "asideBlocks": [
+        {
+          "type": "link",
+          "variant": "main",
+          "href": "https://autociclo.vercel.app",
+          "label": "Conhecer o projeto"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
+          "href": "https://github.com/oenzoalmeida/autociclo",
+          "label": "Código no GitHub"
+        }
+      ],
+      "hasAsideCover": false,
+      "caseStudy": {
+        "ctx": "Manutenção de veículo costuma viver em notas soltas e na memória. O AutoCiclo organiza revisões, quilometragem, gastos e documentos como um prontuário por veículo.",
+        "flow": [
+          "Cadastro do veículo",
+          "Quilometragem e manutenções",
+          "Alertas de vencimento",
+          "Histórico e gastos",
+          "Relatório imprimível"
+        ],
+        "rules": [
+          "Vários veículos por conta, com arquivar e excluir.",
+          "Redução de quilometragem pede confirmação e fica no histórico.",
+          "Vencimento mensal preserva o ajuste de calendário do JavaScript: 31/01 mais um mês cai em março quando fevereiro não tem o dia.",
+          "O AutoCiclo Score (0 a 100) mede organização das manutenções cadastradas. Não é diagnóstico mecânico.",
+          "Manutenções antigas sem vínculo ficam separadas do total, sem apagar nem vincular automaticamente."
+        ],
+        "challenges": [
+          [
+            "Isolar dados de cada usuário.",
+            "Row Level Security no PostgreSQL do Supabase e políticas próprias no Storage."
+          ],
+          [
+            "Gasto contado duas vezes quando manutenção e despesa se sobrepunham.",
+            "Correção que mantém manutenções antigas fora do total, sem perder registros."
+          ],
+          [
+            "Exportar o histórico completo de forma consistente.",
+            "Ajuste da exportação para incluir todos os itens do histórico."
+          ]
+        ],
+        "security": [
+          "RLS no banco, perfis cliente e admin e arquivos em storage privado.",
+          "A service role key nunca é usada no frontend.",
+          "O painel administrativo é de uso interno do autor."
+        ],
+        "tests": [
+          "Testes unitários com Vitest executados no CI. Os dados do aplicativo exigem conexão: não há modo offline."
+        ],
+        "learn": [
+          "Política de acesso no banco reduz o que o frontend precisa acertar.",
+          "Cálculo de datas tem casos de borda que merecem teste próprio."
+        ],
+        "status": "Segundo o README (hospedagem não revalidada): publicado em planos gratuitos (Vercel e Supabase). O primeiro acesso pode ser lento e os dados de demonstração podem ser removidos. PWA instalável.",
+        "avail": [
+          "Público",
+          "Página de apresentação",
+          "Disponível",
+          "Publicado"
+        ]
+      }
+    },
+    "en": {
+      "coverSubtitle": "Vehicle history",
+      "status": null,
+      "tagline": "Vehicle maintenance history",
+      "summary": "Digital vehicle records with service history, expenses, documents and maintenance reminders.",
+      "metaDesc": "Digital vehicle records with service history, expenses, documents and maintenance reminders.",
+      "ogDesc": "Digital vehicle records with service history, expenses, documents and maintenance reminders.",
+      "eyebrow": "Web application · CASE STUDY",
+      "lead": "Digital vehicle records with service history, expenses, documents and maintenance reminders.",
+      "sections": [
+        {
+          "heading": "The challenge",
+          "paragraphs": [
+            "Organize maintenance for multiple vehicles in a history that is easy to consult and update."
+          ]
+        },
+        {
+          "heading": "The solution",
+          "paragraphs": [
+            "Multi-vehicle garage, timeline, expenses by category, private documents and printable reports."
+          ]
+        },
+        {
+          "heading": "Main features",
+          "items": [
+            "Multi-vehicle garage and mileage history.",
+            "Maintenance, alerts, categorized expenses and private documents.",
+            "Printable report, timeline and record organization indicator."
+          ]
+        },
+        {
+          "heading": "Architecture",
+          "paragraphs": [
+            "Next.js and TypeScript, Supabase with PostgreSQL, authentication, storage and Row Level Security."
+          ],
+          "flow": [
+            "Next.js",
+            "Supabase Auth",
+            "PostgreSQL + RLS",
+            "Private storage"
+          ]
+        },
+        {
+          "heading": "Decisions and lessons learned",
+          "items": [
+            "RLS policies are part of account-level access control for records.",
+            "Installable PWA, but data still requires an internet connection.",
+            "The AutoCiclo Score reflects record organization, not mechanical condition."
+          ]
+        },
+        {
+          "heading": "Scope and limitations",
+          "paragraphs": [
+            "The PWA requires connectivity to access data. The organization indicator is not a mechanical assessment."
+          ]
+        }
+      ],
+      "evidence": {
+        "items": [
+          "Migrations and RLS policies in the repository",
+          "Unit tests with Vitest",
+          "Actual screenshots of the homepage and features"
+        ]
+      },
+      "screenshots": [
+        {
+          "src": "/assets/projects/autociclo/inicio.png",
+          "alt": "AutoCiclo home page with the headline \"Seu carro em dia, sempre\" and indicators",
+          "caption": "Interface screenshot from AutoCiclo."
+        },
+        {
+          "src": "/assets/projects/autociclo/recursos.png",
+          "alt": "AutoCiclo features section: maintenance, inspections, mileage, expenses, documents, alerts and history",
+          "caption": "Interface screenshot from AutoCiclo."
+        }
+      ],
+      "asideBlocks": [
+        {
+          "type": "link",
+          "variant": "main",
+          "href": "https://autociclo.vercel.app",
+          "label": "Explore the project"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
+          "href": "https://github.com/oenzoalmeida/autociclo",
+          "label": "Source on GitHub"
+        }
+      ],
+      "hasAsideCover": false,
+      "caseStudy": {
+        "ctx": "Vehicle maintenance usually lives in loose receipts and memory. AutoCiclo organizes services, mileage, expenses and documents as a record per vehicle.",
+        "flow": [
+          "Vehicle setup",
+          "Mileage and maintenance",
+          "Due-date alerts",
+          "History and expenses",
+          "Printable report"
+        ],
+        "rules": [
+          "Several vehicles per account, with archive and delete.",
+          "Lowering mileage asks for confirmation and stays in the history.",
+          "Monthly due dates keep JavaScript's calendar rollover: Jan 31 plus one month lands in March when February lacks the day.",
+          "The AutoCiclo Score (0 to 100) measures how organized the recorded maintenance is. It is not a mechanical diagnosis.",
+          "Old unlinked maintenance records stay separate from the total, without being deleted or auto-linked."
+        ],
+        "challenges": [
+          [
+            "Isolating each user's data.",
+            "Row Level Security on Supabase PostgreSQL and dedicated Storage policies."
+          ],
+          [
+            "Expenses counted twice when maintenance and costs overlapped.",
+            "A fix that keeps old maintenance out of the total without losing records."
+          ],
+          [
+            "Exporting the full history consistently.",
+            "Export adjusted to include every history item."
+          ]
+        ],
+        "security": [
+          "Database RLS, client and admin profiles, and private file storage.",
+          "The service role key is never used on the frontend.",
+          "The administration panel is for the author's internal use."
+        ],
+        "tests": [
+          "Unit tests with Vitest run in CI. App data requires a connection: there is no offline mode."
+        ],
+        "learn": [
+          "Access policies in the database reduce what the frontend must get right.",
+          "Date arithmetic has edge cases that deserve their own tests."
+        ],
+        "status": "Per the README (hosting not re-verified): published on free plans (Vercel and Supabase). The first load may be slow and demo data may be removed. Installable PWA.",
+        "avail": [
+          "Public",
+          "Public overview",
+          "Available",
+          "Published"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mountrack",
+    "name": "MounTrack",
+    "group": "complementary",
+    "category": "web",
+    "applicationCategory": "LifestyleApplication",
+    "accent": "#34d399",
+    "isPrivate": true,
+    "hasCompactAccess": false,
+    "coverSource": "mountrack/interface.png",
+    "appAccess": false,
+    "links": {
+      "repo": null,
+      "live": null,
+      "liveLabel": null
+    },
+    "cardTags": [
+      "JavaScript",
+      "Node.js",
+      "PostgreSQL",
+      "PWA"
+    ],
+    "tags": [
+      "JavaScript",
+      "Node.js",
+      "PostgreSQL",
+      "PWA"
+    ],
+    "pt": {
+      "coverSubtitle": "Registros pessoais",
+      "status": "Código-fonte privado",
+      "tagline": "Registro pessoal",
+      "summary": "Aplicação de registro pessoal de medidas, sintomas e evolução, sem orientação clínica.",
+      "metaDesc": "Aplicação de registro pessoal de medidas, sintomas e evolução, sem orientação clínica.",
+      "ogDesc": "Aplicação de registro pessoal de medidas, sintomas e evolução, sem orientação clínica.",
+      "eyebrow": "Registro pessoal · ESTUDO DE CASO",
+      "lead": "Aplicação de registro pessoal de medidas, sintomas e evolução, sem orientação clínica.",
+      "sections": [
+        {
+          "heading": "O desafio",
+          "paragraphs": [
+            "Organizar registros pessoais com controle de acesso."
+          ]
+        },
+        {
+          "heading": "A solução",
+          "paragraphs": [
+            "Registro manual, gráficos, exportação e exclusão de dados."
+          ]
+        },
+        {
+          "heading": "Arquitetura",
+          "paragraphs": [
+            "PWA e API Node.js com PostgreSQL e isolamento de dados por usuário."
+          ],
+          "flow": [
+            "Interface PWA",
+            "API Express",
+            "PostgreSQL"
+          ]
+        },
+        {
+          "heading": "Principais funcionalidades",
+          "items": [
+            "Registro manual de medidas e observações pessoais, com gráficos de evolução.",
+            "Exportação e importação de dados em JSON, exclusão de registros e da conta.",
+            "Interface responsiva e instalável, com painel administrativo separado."
+          ]
+        },
+        {
+          "heading": "Decisões técnicas e limitações",
+          "items": [
+            "O acesso aos registros é limitado ao usuário autenticado. O painel administrativo não apresenta registros de saúde.",
+            "O isolamento é lógico, sem criptografia individual das colunas no banco.",
+            "O sistema registra informações fornecidas pelo usuário, sem diagnóstico ou recomendação clínica."
+          ]
+        }
+      ],
+      "evidence": {
+        "paragraphs": [
+          "A documentação descreve testes de integração com PostgreSQL descartável, consentimento, revogação de sessão e concorrência. Não foram executados nesta revisão."
+        ]
+      },
+      "screenshots": [
+        {
+          "src": "/assets/projects/mountrack/interface.png",
+          "alt": "Tela de autenticação, sem registros pessoais de saúde.",
+          "caption": "Tela de autenticação, sem registros pessoais de saúde."
+        }
+      ],
+      "asideBlocks": [
+        {
+          "type": "note",
+          "text": "Código-fonte privado. Esta página não disponibiliza demonstração pública."
+        }
+      ],
+      "hasAsideCover": true,
+      "caseStudy": {
+        "ctx": "Quem registra peso, medidas e sintomas precisa de uma ferramenta que guarde dados sensíveis com cuidado. O MounTrack é um registro pessoal, sem análise ou recomendação.",
+        "flow": [
+          "Cadastro com consentimento",
+          "Registros do usuário",
+          "Gráfico e relatório",
+          "Exportação JSON",
+          "Exclusão de dados ou da conta"
+        ],
+        "rules": [
+          "Só entram dados digitados pelo usuário. O sistema não calcula nem sugere doses.",
+          "Consentimento de dados de saúde separado do aceite dos Termos, com data e versão registradas no servidor. Público adulto (18+).",
+          "O painel administrativo mostra cadastro e status, sem rota para registros de saúde."
+        ],
+        "challenges": [
+          [
+            "Limitar o acesso do administrador a dados de saúde.",
+            "Painel separado, sem rotas para registros de saúde."
+          ],
+          [
+            "Funcionar como PWA sem frameworks.",
+            "HTML, CSS e JavaScript puros com service worker que guarda a interface em cache."
+          ],
+          [
+            "Ser claro sobre o que a proteção cobre.",
+            "O README informa que o isolamento é lógico e que não há criptografia de coluna em repouso."
+          ]
+        ],
+        "security": [
+          "Senhas com bcrypt (custo 12) e sessão por cookie HttpOnly.",
+          "Consultas parametrizadas e limite de tentativas por IP na autenticação.",
+          "Sem analytics e sem cookies além do de sessão."
+        ],
+        "tests": [
+          "Testes de backend com node --test: troca obrigatória de senha, revogação de conta, versão dos dados, configuração do banco, consentimento de privacidade e mesma origem. Também há testes de cache de autenticação e de entrada decimal. Existência confirmada pela listagem do repositório; os testes não foram executados nesta auditoria."
+        ],
+        "learn": [
+          "Privacidade começa pelo que o sistema decide não expor, inclusive para o administrador.",
+          "Documentar o que a segurança não cobre é parte do trabalho."
+        ],
+        "status": "Projeto de portfólio. Segundo o README (hospedagem não revalidada): frontend no Firebase Hosting, API na Vercel e PostgreSQL no Neon. Login e sincronização exigem conexão. Não substitui acompanhamento médico.",
+        "avail": [
+          "Privado",
+          "Existe, divulgação pública não validada",
+          "Disponível",
+          "Publicado"
+        ]
+      }
+    },
+    "en": {
+      "coverSubtitle": "Personal records",
+      "status": "Private source code",
+      "tagline": "Personal tracking",
+      "summary": "Personal tracking application for measurements, symptoms and progress, without clinical guidance.",
+      "metaDesc": "Personal tracking application for measurements, symptoms and progress, without clinical guidance.",
+      "ogDesc": "Personal tracking application for measurements, symptoms and progress, without clinical guidance.",
+      "eyebrow": "Personal tracking · CASE STUDY",
+      "lead": "Personal tracking application for measurements, symptoms and progress, without clinical guidance.",
+      "sections": [
+        {
+          "heading": "The challenge",
+          "paragraphs": [
+            "Organize personal records with access control."
+          ]
+        },
+        {
+          "heading": "The solution",
+          "paragraphs": [
+            "Manual logging, charts, data export and deletion."
+          ]
+        },
+        {
+          "heading": "Architecture",
+          "paragraphs": [
+            "PWA and Node.js API with PostgreSQL and per-user data isolation."
+          ],
+          "flow": [
+            "PWA interface",
+            "Express API",
+            "PostgreSQL"
+          ]
+        },
+        {
+          "heading": "Main features",
+          "items": [
+            "Manual recording of measurements and personal observations, with progress charts.",
+            "JSON import and export, record deletion and account deletion.",
+            "Responsive, installable interface with a separate administration panel."
+          ]
+        },
+        {
+          "heading": "Technical decisions and limitations",
+          "items": [
+            "Record access is limited to the authenticated user. The administration panel does not display health records.",
+            "Isolation is logical; individual database columns are not encrypted.",
+            "The system records user-provided information without diagnosis or clinical recommendations."
+          ]
+        }
+      ],
+      "evidence": {
+        "paragraphs": [
+          "Documentation describes integration tests using disposable PostgreSQL, consent, session revocation and concurrency. These were not run during this review."
+        ]
+      },
+      "screenshots": [
+        {
+          "src": "/assets/projects/mountrack/interface.png",
+          "alt": "Authentication screen, without personal health records.",
+          "caption": "Authentication screen, without personal health records."
+        }
+      ],
+      "asideBlocks": [
+        {
+          "type": "note",
+          "text": "Private source code. No public demonstration is offered on this page."
+        }
+      ],
+      "hasAsideCover": true,
+      "caseStudy": {
+        "ctx": "People who log weight, measurements and symptoms need a tool that treats sensitive data with care. MounTrack is a personal log, with no analysis or recommendations.",
+        "flow": [
+          "Sign-up with consent",
+          "User entries",
+          "Chart and report",
+          "JSON export",
+          "Delete data or account"
+        ],
+        "rules": [
+          "Only data typed by the user goes in. The system does not calculate or suggest doses.",
+          "Health-data consent is separate from accepting the Terms, with date and version recorded on the server. Adults only (18+).",
+          "The admin panel shows registration and status, with no route to health records."
+        ],
+        "challenges": [
+          [
+            "Limiting the administrator's access to health data.",
+            "A separate panel with no routes to health records."
+          ],
+          [
+            "Working as a PWA without frameworks.",
+            "Plain HTML, CSS and JavaScript with a service worker that caches the interface."
+          ],
+          [
+            "Being clear about what the protection covers.",
+            "The README states that isolation is logical and that there is no column-level encryption at rest."
+          ]
+        ],
+        "security": [
+          "bcrypt passwords (cost 12) and HttpOnly cookie sessions.",
+          "Parameterized queries and per-IP attempt limits on authentication.",
+          "No analytics and no cookies beyond the session cookie."
+        ],
+        "tests": [
+          "Backend tests with node --test: forced password change, account revocation, data versioning, database configuration, privacy consent and same-origin checks. There are also tests for the authentication cache and decimal input. Existence confirmed from the repository file listing; the tests were not run in this audit."
+        ],
+        "learn": [
+          "Privacy starts with what the system chooses not to expose, including to the administrator.",
+          "Documenting what the security does not cover is part of the work."
+        ],
+        "status": "Portfolio project. Per the README (hosting not re-verified): frontend on Firebase Hosting, API on Vercel and PostgreSQL on Neon. Login and sync need a connection. It does not replace medical care.",
+        "avail": [
+          "Private",
+          "Exists, public listing not cleared",
+          "Available",
+          "Published"
+        ]
+      }
+    }
+  },
+  {
+    "id": "dona-joana",
+    "name": "Dona Joana Marmitaria",
+    "group": "complementary",
+    "category": "web",
+    "applicationCategory": "BusinessApplication",
+    "accent": "#a3e635",
+    "isPrivate": true,
+    "hasCompactAccess": false,
+    "coverSource": "dona-joana/interface.png",
+    "appAccess": false,
+    "links": {
+      "repo": null,
+      "live": null,
+      "liveLabel": null
+    },
+    "cardTags": [
+      "React Native",
+      "Expo",
+      "FastAPI",
+      "MongoDB"
+    ],
+    "tags": [
+      "React Native",
+      "Expo",
+      "FastAPI",
+      "MongoDB"
+    ],
+    "pt": {
+      "coverSubtitle": "Pedidos mobile",
+      "status": "Código-fonte privado",
+      "tagline": "Aplicação de pedidos",
+      "summary": "Estudo de caso de uma aplicação de pedidos para um negócio familiar do setor alimentício.",
+      "metaDesc": "Estudo de caso de uma aplicação de pedidos para um negócio familiar do setor alimentício.",
+      "ogDesc": "Estudo de caso de uma aplicação de pedidos para um negócio familiar do setor alimentício.",
+      "eyebrow": "Aplicação de pedidos · ESTUDO DE CASO",
+      "lead": "Estudo de caso de uma aplicação de pedidos para um negócio familiar do setor alimentício.",
+      "sections": [
+        {
+          "heading": "O desafio",
+          "paragraphs": [
+            "Organizar o fluxo de pedidos de um negócio real."
+          ]
+        },
+        {
+          "heading": "A solução",
+          "paragraphs": [
+            "Catálogo, carrinho, checkout e acompanhamento de pedidos."
+          ]
+        },
+        {
+          "heading": "Arquitetura",
+          "paragraphs": [
+            "Interface Expo/React Native e API FastAPI com persistência MongoDB."
+          ],
+          "flow": [
+            "Expo / React Native",
+            "FastAPI",
+            "MongoDB"
+          ]
+        },
+        {
+          "heading": "Principais funcionalidades",
+          "items": [
+            "Catálogo de refeições, seleção de itens e carrinho.",
+            "Checkout e acompanhamento de pedidos.",
+            "Integração de pagamento Pix e comunicação transacional, conforme documentação do projeto."
+          ]
+        },
+        {
+          "heading": "Decisões técnicas e limitações",
+          "items": [
+            "A interface mobile consome uma API separada, concentrando as regras operacionais no backend.",
+            "A API utiliza persistência documental para os pedidos.",
+            "A apresentação pública não inclui dados de clientes, credenciais ou operações reais de pagamento."
+          ]
+        }
+      ],
+      "evidence": {
+        "paragraphs": [
+          "O README descreve testes com pytest e integração entre aplicativo e API. Nenhuma transação real foi executada nesta revisão."
+        ]
+      },
+      "screenshots": [
+        {
+          "src": "/assets/projects/dona-joana/interface.png",
+          "alt": "Captura histórica do catálogo de refeições, com preços da época da captura.",
+          "caption": "Captura histórica do catálogo de refeições, com preços da época da captura."
+        }
+      ],
+      "asideBlocks": [
+        {
+          "type": "note",
+          "text": "Código-fonte privado. Esta página não disponibiliza demonstração pública."
+        }
+      ],
+      "hasAsideCover": true,
+      "caseStudy": {
+        "ctx": "Uma marmitaria local precisava receber pedidos e cobrar por Pix sem conferir comprovantes manualmente. O app cobre catálogo, carrinho, checkout com Pix dinâmico e acompanhamento do pedido.",
+        "flow": [
+          "Catálogo",
+          "Carrinho",
+          "Checkout com Pix dinâmico (Asaas)",
+          "Confirmação",
+          "Acompanhamento do pedido"
+        ],
+        "rules": [
+          "Pix gerado pela integração com o Asaas no checkout.",
+          "Dados do negócio só saem da API com autenticação."
+        ],
+        "challenges": [
+          [
+            "Usar a mesma base no celular e na web.",
+            "App Expo e React Native com versão web publicada."
+          ],
+          [
+            "Manter segredos fora do código.",
+            "Credenciais do Asaas, JWT, Resend e MongoDB lidas apenas de variáveis de ambiente."
+          ]
+        ],
+        "security": [
+          "Nenhum segredo é versionado.",
+          "A API não expõe dados do negócio sem autenticação."
+        ],
+        "tests": [
+          "Suíte pytest no backend com 18 arquivos test_*.py: pagamento Pix com mock do Asaas, segurança, CORS, backup, área de entrega, pedidos, cardápio e painel. Existência confirmada pela listagem do repositório; os testes não foram executados nesta auditoria."
+        ],
+        "learn": [
+          "Pagamento por Pix dinâmico exige tratar o ciclo do pedido, não só gerar o código.",
+          "Documentar o produto (PRD e pacotes) ajudou a manter o escopo do app."
+        ],
+        "status": "Projeto complementar com código privado: aplicação Expo e React Native, API FastAPI e MongoDB. Os dados do negócio não são divulgados.",
+        "avail": [
+          "Privado",
+          "Existe, divulgação pública não validada",
+          "Disponível",
+          "Publicado"
+        ]
+      }
+    },
+    "en": {
+      "coverSubtitle": "Mobile orders",
+      "status": "Private source code",
+      "tagline": "Ordering application",
+      "summary": "Case study of an ordering application for a family food business.",
+      "metaDesc": "Case study of an ordering application for a family food business.",
+      "ogDesc": "Case study of an ordering application for a family food business.",
+      "eyebrow": "Ordering application · CASE STUDY",
+      "lead": "Case study of an ordering application for a family food business.",
+      "sections": [
+        {
+          "heading": "The challenge",
+          "paragraphs": [
+            "Organize the ordering workflow of a real business."
+          ]
+        },
+        {
+          "heading": "The solution",
+          "paragraphs": [
+            "Catalog, cart, checkout and order tracking."
+          ]
+        },
+        {
+          "heading": "Architecture",
+          "paragraphs": [
+            "Expo/React Native interface and FastAPI with MongoDB persistence."
+          ],
+          "flow": [
+            "Expo / React Native",
+            "FastAPI",
+            "MongoDB"
+          ]
+        },
+        {
+          "heading": "Main features",
+          "items": [
+            "Meal catalog, item selection and shopping cart.",
+            "Checkout and order tracking.",
+            "Pix payment integration and transactional communication, as documented by the project."
+          ]
+        },
+        {
+          "heading": "Technical decisions and limitations",
+          "items": [
+            "The mobile interface consumes a separate API, keeping business rules in the backend.",
+            "The API uses document storage for orders.",
+            "The public case study excludes customer data, credentials and real payment operations."
+          ]
+        }
+      ],
+      "evidence": {
+        "paragraphs": [
+          "The README describes pytest tests and application/API integration. No real transaction was executed during this review."
+        ]
+      },
+      "screenshots": [
+        {
+          "src": "/assets/projects/dona-joana/interface.png",
+          "alt": "Historical meal catalog screenshot, with prices at the time of capture.",
+          "caption": "Historical meal catalog screenshot, with prices at the time of capture."
+        }
+      ],
+      "asideBlocks": [
+        {
+          "type": "note",
+          "text": "Private source code. No public demonstration is offered on this page."
+        }
+      ],
+      "hasAsideCover": true,
+      "caseStudy": {
+        "ctx": "A local lunchbox shop needed to take orders and charge by Pix without checking receipts by hand. The app covers catalog, cart, dynamic Pix checkout and order tracking.",
+        "flow": [
+          "Catalog",
+          "Cart",
+          "Dynamic Pix checkout (Asaas)",
+          "Confirmation",
+          "Order tracking"
+        ],
+        "rules": [
+          "Pix is generated through the Asaas integration at checkout.",
+          "Business data leaves the API only with authentication."
+        ],
+        "challenges": [
+          [
+            "Using one codebase on mobile and web.",
+            "Expo and React Native app with a published web version."
+          ],
+          [
+            "Keeping secrets out of the code.",
+            "Asaas, JWT, Resend and MongoDB credentials are read only from environment variables."
+          ]
+        ],
+        "security": [
+          "No secret is versioned.",
+          "The API does not expose business data without authentication."
+        ],
+        "tests": [
+          "Backend pytest suite with 18 test_*.py files: Pix payment against an Asaas mock, security, CORS, backup, delivery area, orders, menu and dashboard. Existence confirmed from the repository file listing; the tests were not run in this audit."
+        ],
+        "learn": [
+          "Dynamic Pix payment requires handling the order lifecycle, not just generating the code.",
+          "Product documentation (PRD and packages) helped keep the app's scope."
+        ],
+        "status": "Complementary project with private code: Expo and React Native app, FastAPI API and MongoDB. Business data is not disclosed.",
+        "avail": [
+          "Private",
+          "Exists, public listing not cleared",
+          "Available",
+          "Published"
+        ]
+      }
+    }
+  },
+  {
+    "id": "cofre",
+    "name": "Cofre",
+    "group": "complementary",
+    "category": "web",
+    "applicationCategory": "SecurityApplication",
+    "accent": "#60a5fa",
+    "isPrivate": true,
+    "hasCompactAccess": false,
+    "coverSource": null,
+    "appAccess": false,
+    "links": {
+      "repo": null,
+      "live": null,
+      "liveLabel": null
+    },
+    "cardTags": [
+      "React",
+      "TypeScript",
+      "PostgreSQL",
+      "AES-GCM"
+    ],
+    "tags": [
+      "React",
+      "TypeScript",
+      "PostgreSQL",
+      "AES-GCM"
+    ],
+    "pt": {
+      "coverSubtitle": "Segurança de aplicações",
+      "status": "Código-fonte privado",
+      "tagline": "Segurança de aplicações",
+      "summary": "Estudo de caso de um gerenciador de credenciais com criptografia e controle de acesso.",
+      "metaDesc": "Estudo de caso de um gerenciador de credenciais com criptografia e controle de acesso.",
+      "ogDesc": "Estudo de caso de um gerenciador de credenciais com criptografia e controle de acesso.",
+      "eyebrow": "Segurança de aplicações · ESTUDO DE CASO",
+      "lead": "Estudo de caso de um gerenciador de credenciais com criptografia e controle de acesso.",
+      "sections": [
+        {
+          "heading": "O desafio",
+          "paragraphs": [
+            "Estudar armazenamento protegido e controle de acesso a informações confidenciais."
+          ]
+        },
+        {
+          "heading": "A solução",
+          "paragraphs": [
+            "Credenciais mascaradas, autenticação multifator opcional e registro de eventos de acesso."
+          ]
+        },
+        {
+          "heading": "Arquitetura",
+          "paragraphs": [
+            "Aplicação TypeScript com PostgreSQL e criptografia autenticada no servidor."
+          ],
+          "flow": [
+            "React / TypeScript",
+            "Servidor / autenticação",
+            "PostgreSQL"
+          ]
+        },
+        {
+          "heading": "Principais funcionalidades",
+          "items": [
+            "Organização de credenciais por projeto e área pessoal.",
+            "Mascaramento de segredos na interface, revelação e cópia controladas.",
+            "Autenticação multifator opcional e registro de eventos de acesso."
+          ]
+        },
+        {
+          "heading": "Decisões técnicas e limitações",
+          "items": [
+            "A criptografia autenticada AES-256-GCM ocorre no servidor, mantendo a chave fora do frontend.",
+            "A autorização distingue credenciais de projeto e registros pessoais.",
+            "Operações sensíveis são auditadas. O cadastro público permanece fechado."
+          ]
+        }
+      ],
+      "evidence": {
+        "paragraphs": [
+          "A arquitetura e os controles descritos estão documentados no repositório privado. Esta apresentação não constitui certificação ou auditoria independente de segurança."
+        ]
+      },
+      "screenshots": [],
+      "asideBlocks": [
+        {
+          "type": "note",
+          "text": "Código-fonte privado. Esta página não disponibiliza demonstração pública."
+        }
+      ],
+      "hasAsideCover": true,
+      "caseStudy": {
+        "ctx": "Credenciais de projetos e contas pessoais acabam em planilhas e anotações. O Cofre guarda segredos cifrados e registra cada visualização.",
+        "flow": [
+          "Login (cadastro fechado)",
+          "Projetos e Pessoal",
+          "Segredo mascarado",
+          "Revelar ou copiar",
+          "Evento de auditoria"
+        ],
+        "rules": [
+          "A primeira conta só vira administradora se o e-mail bater com INITIAL_ADMIN_EMAIL.",
+          "Credenciais privadas ficam com o dono e os administradores. Compartilhamento respeita concessões individuais.",
+          "Senha temporária bloqueia o cofre até a troca confirmada.",
+          "O último administrador não pode ser removido nem rebaixado."
+        ],
+        "challenges": [
+          [
+            "Nunca guardar segredo em texto puro.",
+            "Cifra AES-256-GCM no servidor, com chave mestra independente do segredo de autenticação e versionada (VAULT_MASTER_KEY_Vn)."
+          ],
+          [
+            "Auditar sem perder consistência.",
+            "A alteração e o evento de auditoria são gravados na mesma transação."
+          ],
+          [
+            "Proteger login e conta.",
+            "Rate limiting em /sign-in/email, MFA/TOTP opcional com códigos de recuperação e revogação de sessões ao trocar senha."
+          ]
+        ],
+        "security": [
+          "A chave mestra nunca vai ao frontend, a logs, URLs ou commits.",
+          "Cadastro público fechado, com usuários provisionados internamente.",
+          "Visualização e cópia de segredos geram trilha de auditoria."
+        ],
+        "tests": [
+          "Cinco arquivos de teste em scripts/: backup do banco, verificação de marca, veredito do smoke de navegador, invariante de autenticação e plugin PWA. Existência confirmada pela listagem do repositório; os testes não foram executados nesta auditoria. Este estudo não afirma cobertura total."
+        ],
+        "learn": [
+          "Segurança de cofre é mais política de acesso e auditoria do que criptografia isolada.",
+          "Transação única para dado e auditoria evita trilha incompleta."
+        ],
+        "status": "Uso pessoal, com código privado e sem cadastro público. Esta apresentação não constitui certificação nem auditoria independente de segurança. Os registros do cofre nunca aparecem aqui.",
+        "avail": [
+          "Privado",
+          "Não divulgada",
+          "Disponível",
+          "Em uso pessoal"
+        ]
+      }
+    },
+    "en": {
+      "coverSubtitle": "Application security",
+      "status": "Private source code",
+      "tagline": "Application security",
+      "summary": "Case study of a credential manager with encryption and access control.",
+      "metaDesc": "Case study of a credential manager with encryption and access control.",
+      "ogDesc": "Case study of a credential manager with encryption and access control.",
+      "eyebrow": "Application security · CASE STUDY",
+      "lead": "Case study of a credential manager with encryption and access control.",
+      "sections": [
+        {
+          "heading": "The challenge",
+          "paragraphs": [
+            "Study protected storage and access control for confidential information."
+          ]
+        },
+        {
+          "heading": "The solution",
+          "paragraphs": [
+            "Masked credentials, optional multifactor authentication and access event logging."
+          ]
+        },
+        {
+          "heading": "Architecture",
+          "paragraphs": [
+            "TypeScript application with PostgreSQL and authenticated server-side encryption."
+          ],
+          "flow": [
+            "React / TypeScript",
+            "Server / authentication",
+            "PostgreSQL"
+          ]
+        },
+        {
+          "heading": "Main features",
+          "items": [
+            "Credential organization by project and personal area.",
+            "Masked secrets in the interface, controlled reveal and copy actions.",
+            "Optional multi-factor authentication and access event logging."
+          ]
+        },
+        {
+          "heading": "Technical decisions and limitations",
+          "items": [
+            "Authenticated AES-256-GCM encryption takes place on the server, keeping the key away from the frontend.",
+            "Authorization distinguishes project credentials from personal records.",
+            "Sensitive operations are audited. Public registration remains closed."
+          ]
+        }
+      ],
+      "evidence": {
+        "paragraphs": [
+          "The architecture and controls are documented in the private repository. This case study is not an independent security audit or certification."
+        ]
+      },
+      "screenshots": [],
+      "asideBlocks": [
+        {
+          "type": "note",
+          "text": "Private source code. No public demonstration is offered on this page."
+        }
+      ],
+      "hasAsideCover": true,
+      "caseStudy": {
+        "ctx": "Project and personal credentials end up in spreadsheets and notes. Cofre stores encrypted secrets and logs every view.",
+        "flow": [
+          "Login (sign-up closed)",
+          "Projects and Personal",
+          "Masked secret",
+          "Reveal or copy",
+          "Audit event"
+        ],
+        "rules": [
+          "The first account becomes administrator only if the e-mail matches INITIAL_ADMIN_EMAIL.",
+          "Private credentials stay with the owner and administrators. Sharing respects individual grants.",
+          "A temporary password blocks the vault until a confirmed change.",
+          "The last administrator cannot be removed or demoted."
+        ],
+        "challenges": [
+          [
+            "Never storing a secret in plain text.",
+            "AES-256-GCM encryption on the server, with a master key independent of the auth secret and versioned (VAULT_MASTER_KEY_Vn)."
+          ],
+          [
+            "Auditing without losing consistency.",
+            "The change and its audit event are written in the same transaction."
+          ],
+          [
+            "Protecting login and account.",
+            "Rate limiting on /sign-in/email, optional MFA/TOTP with recovery codes, and session revocation on password change."
+          ]
+        ],
+        "security": [
+          "The master key never reaches the frontend, logs, URLs or commits.",
+          "Public sign-up is closed, with users provisioned internally.",
+          "Viewing and copying secrets produces an audit trail."
+        ],
+        "tests": [
+          "Five test files in scripts/: database backup, brand check, browser smoke verdict, authentication invariant and PWA plugin. Existence confirmed from the repository file listing; the tests were not run in this audit. This case study does not claim full coverage."
+        ],
+        "learn": [
+          "Vault security is more about access policy and auditing than isolated encryption.",
+          "A single transaction for data and audit avoids an incomplete trail."
+        ],
+        "status": "Personal use, with private code and no public sign-up. This presentation is not a certification or independent security audit. Vault records never appear here.",
+        "avail": [
+          "Private",
+          "Not published",
+          "Available",
+          "Personal use"
+        ]
+      }
+    }
+  },
+  {
+    "id": "taskflow",
+    "name": "TaskFlow",
+    "group": "complementary",
+    "category": "web",
+    "applicationCategory": "ProductivityApplication",
+    "accent": "#f87171",
+    "isPrivate": false,
+    "hasCompactAccess": false,
+    "coverSource": "taskflow/login.png",
+    "appAccess": false,
+    "links": {
+      "repo": "https://github.com/oenzoalmeida/taskflow",
+      "live": "https://taskflow-backend-rosy.vercel.app",
+      "liveLabel": {
+        "pt": "Acessar aplicação",
+        "en": "Open application"
+      }
+    },
+    "cardTags": [
+      "JavaScript",
+      "Node.js",
+      "Express",
+      "PostgreSQL"
+    ],
+    "tags": [
+      "JavaScript",
+      "Node.js",
+      "Express",
+      "PostgreSQL"
+    ],
+    "pt": {
+      "coverSubtitle": "Gestão de tarefas",
+      "status": null,
+      "tagline": "Gestão de tarefas",
+      "summary": "Gerenciador de tarefas com autenticação, isolamento de dados por usuário e indicadores de progresso.",
+      "metaDesc": "Gerenciador de tarefas com autenticação, isolamento de dados por usuário e indicadores de progresso.",
+      "ogDesc": "Gerenciador de tarefas com autenticação, isolamento de dados por usuário e indicadores de progresso.",
+      "eyebrow": "Gestão de tarefas · ESTUDO DE CASO",
+      "lead": "Gerenciador de tarefas com autenticação, isolamento de dados por usuário e indicadores de progresso.",
+      "sections": [
+        {
+          "heading": "O desafio",
+          "paragraphs": [
+            "Organizar tarefas pessoais e acompanhar sua conclusão."
+          ]
+        },
+        {
+          "heading": "A solução",
+          "paragraphs": [
+            "Cadastro, filtros, conclusão e exclusão de tarefas, com painel administrativo separado."
+          ]
+        },
+        {
+          "heading": "Principais funcionalidades",
+          "items": [
+            "Criação, edição, filtros, conclusão e exclusão de tarefas.",
+            "Autenticação e isolamento de tarefas por usuário.",
+            "Painel administrativo de gestão de contas sem acesso ao conteúdo das tarefas."
+          ]
+        },
+        {
+          "heading": "Arquitetura",
+          "paragraphs": [
+            "Frontend JavaScript e API Express com PostgreSQL e sessão autenticada."
+          ],
+          "flow": [
+            "Interface JavaScript",
+            "API Express",
+            "PostgreSQL"
+          ]
+        },
+        {
+          "heading": "Decisões técnicas e limitações",
+          "paragraphs": [
+            "Interface e API compartilham a mesma origem para evitar problemas de cookies entre domínios. Não há recuperação de senha ou verificação de e-mail."
+          ]
+        },
+        {
+          "heading": "Situação do projeto",
+          "paragraphs": [
+            "Código-fonte público."
+          ]
+        }
+      ],
+      "evidence": {
+        "paragraphs": [
+          "A documentação descreve testes de segurança, isolamento de tarefas e limitação de autenticação."
+        ]
+      },
+      "screenshots": [
+        {
+          "src": "/assets/projects/taskflow/login.png",
+          "alt": "Tela de entrada do TaskFlow com abas Entrar e Criar conta",
+          "caption": "Interface documentada existente."
+        }
+      ],
+      "asideBlocks": [
+        {
+          "type": "note",
+          "text": "Código-fonte público."
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
+          "href": "https://github.com/oenzoalmeida/taskflow",
+          "label": "Código-fonte"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
+          "href": "https://taskflow-backend-rosy.vercel.app",
+          "label": "Acessar aplicação"
+        },
+        {
+          "type": "note",
+          "text": "O endereço da aplicação está documentado. O acesso por conta de demonstração está temporariamente indisponível, conforme a documentação do repositório."
+        }
+      ],
+      "hasAsideCover": true,
+      "caseStudy": {
+        "ctx": "Projeto para praticar autenticação, isolamento de dados por usuário e publicação em nuvem com um problema familiar: listas de tarefas.",
+        "flow": [
+          "Cadastro e login",
+          "Tarefas do usuário",
+          "Filtros e progresso",
+          "Painel administrativo"
+        ],
+        "rules": [
+          "Cada usuário vê só as próprias tarefas.",
+          "Administrador vê estatísticas e ativa ou desativa contas, sem acesso ao conteúdo das tarefas.",
+          "A exclusão da conta apaga usuário e tarefas definitivamente."
+        ],
+        "challenges": [
+          [
+            "Garantir isolamento entre usuários.",
+            "Consultas filtradas pelo usuário autenticado, com testes de regressão de segurança no CI."
+          ],
+          [
+            "Trocar senha temporária com segurança.",
+            "Troca obrigatória na primeira entrada, coberta por testes do backend."
+          ]
+        ],
+        "security": [
+          "Senhas com bcrypt (custo 12) e sessão JWT em cookie HttpOnly e Secure.",
+          "CORS restrito ao domínio do frontend e consultas parametrizadas.",
+          "Sem analytics nem cookies de terceiros."
+        ],
+        "tests": [
+          "O CI executa testes do backend com PostgreSQL 16: regressões de segurança, limitador de autenticação, troca de senha, CRUD de tarefas e isolamento entre usuários."
+        ],
+        "learn": [
+          "Um projeto pequeno é um bom espaço para praticar segurança de verdade."
+        ],
+        "status": "Segundo o README (hospedagem e disponibilidade não revalidadas): frontend no Firebase Hosting, backend serverless na Vercel e PostgreSQL no Neon. O README informa que o acesso de demonstração está temporariamente indisponível.",
+        "avail": [
+          "Público",
+          "Aplicação no ar, sem conta demo",
+          "Disponível",
+          "Publicado"
+        ]
+      }
+    },
+    "en": {
+      "coverSubtitle": "Task management",
+      "status": null,
+      "tagline": "Task management",
+      "summary": "Task manager with authentication, per-user data isolation and progress indicators.",
+      "metaDesc": "Task manager with authentication, per-user data isolation and progress indicators.",
+      "ogDesc": "Task manager with authentication, per-user data isolation and progress indicators.",
+      "eyebrow": "Task management · CASE STUDY",
+      "lead": "Task manager with authentication, per-user data isolation and progress indicators.",
+      "sections": [
+        {
+          "heading": "The challenge",
+          "paragraphs": [
+            "Organize personal tasks and track completion."
+          ]
+        },
+        {
+          "heading": "The solution",
+          "paragraphs": [
+            "Task creation, filtering, completion and deletion, with a separate administration dashboard."
+          ]
+        },
+        {
+          "heading": "Main features",
+          "items": [
+            "Task creation, editing, filtering, completion and deletion.",
+            "Authentication and user-specific task isolation.",
+            "Account administration without access to task contents."
+          ]
+        },
+        {
+          "heading": "Architecture",
+          "paragraphs": [
+            "JavaScript frontend and Express API with PostgreSQL and authenticated sessions."
+          ],
+          "flow": [
+            "JavaScript interface",
+            "Express API",
+            "PostgreSQL"
+          ]
+        },
+        {
+          "heading": "Technical decisions and limitations",
+          "paragraphs": [
+            "The interface and API share the same origin to avoid cross-domain cookie issues. Password recovery and email verification are unavailable."
+          ]
+        },
+        {
+          "heading": "Project status",
+          "paragraphs": [
+            "Public source code."
+          ]
+        }
+      ],
+      "evidence": {
+        "paragraphs": [
+          "Documentation describes security, task isolation and authentication rate-limit tests."
+        ]
+      },
+      "screenshots": [
+        {
+          "src": "/assets/projects/taskflow/login.png",
+          "alt": "TaskFlow sign-in screen with Sign in and Create account tabs",
+          "caption": "Existing documented interface."
+        }
+      ],
+      "asideBlocks": [
+        {
+          "type": "note",
+          "text": "Public source code."
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
+          "href": "https://github.com/oenzoalmeida/taskflow",
+          "label": "Source code"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
+          "href": "https://taskflow-backend-rosy.vercel.app",
+          "label": "Open application"
+        },
+        {
+          "type": "note",
+          "text": "The application link is documented; demo account access is currently unavailable according to the repository documentation."
+        }
+      ],
+      "hasAsideCover": true,
+      "caseStudy": {
+        "ctx": "A project to practice authentication, per-user data isolation and cloud deployment with a familiar problem: task lists.",
+        "flow": [
+          "Sign-up and login",
+          "User tasks",
+          "Filters and progress",
+          "Admin panel"
+        ],
+        "rules": [
+          "Each user sees only their own tasks.",
+          "The administrator sees statistics and activates or deactivates accounts, with no access to task content.",
+          "Deleting an account permanently removes the user and tasks."
+        ],
+        "challenges": [
+          [
+            "Guaranteeing isolation between users.",
+            "Queries filtered by the authenticated user, with security regression tests in CI."
+          ],
+          [
+            "Changing a temporary password safely.",
+            "A mandatory change on first login, covered by backend tests."
+          ]
+        ],
+        "security": [
+          "bcrypt passwords (cost 12) and JWT sessions in HttpOnly, Secure cookies.",
+          "CORS restricted to the frontend domain and parameterized queries.",
+          "No analytics or third-party cookies."
+        ],
+        "tests": [
+          "CI runs backend tests with PostgreSQL 16: security regressions, authentication rate limiter, password change, task CRUD and user isolation."
+        ],
+        "learn": [
+          "A small project is a good place to practice real security."
+        ],
+        "status": "Per the README (hosting and availability not re-verified): frontend on Firebase Hosting, serverless backend on Vercel and PostgreSQL on Neon. The README states that the demo login is temporarily unavailable.",
+        "avail": [
+          "Public",
+          "App online, no demo account",
+          "Available",
+          "Published"
+        ]
+      }
+    }
+  },
+  {
+    "id": "devjourney",
+    "name": "DevJourney",
+    "group": "complementary",
+    "category": "web",
+    "applicationCategory": "EducationalApplication",
+    "accent": "#fbbf24",
+    "isPrivate": true,
+    "hasCompactAccess": false,
+    "coverSource": null,
+    "appAccess": false,
+    "links": {
+      "repo": null,
+      "live": null,
+      "liveLabel": null
+    },
+    "cardTags": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "pt": {
+      "coverSubtitle": "Aprendizado interativo",
+      "status": "Código-fonte privado",
+      "tagline": "Aprendizado interativo",
+      "summary": "Protótipo educacional com missões, desafios e terminal simulado.",
+      "metaDesc": "Protótipo educacional com missões, desafios e terminal simulado.",
+      "ogDesc": "Protótipo educacional com missões, desafios e laboratório interativo.",
+      "eyebrow": "Aprendizado interativo · ESTUDO DE CASO",
+      "lead": "Protótipo educacional com missões, desafios e laboratório interativo.",
+      "sections": [
+        {
+          "heading": "O desafio",
+          "paragraphs": [
+            "Explorar formas interativas de aprender conceitos de tecnologia."
+          ]
+        },
+        {
+          "heading": "A solução",
+          "paragraphs": [
+            "Cinco missões educativas, pontuação e progresso local. O laboratório simula comandos, sem executar código real."
+          ]
+        },
+        {
+          "heading": "Arquitetura",
+          "paragraphs": [
+            "Aplicação web com tecnologias nativas do navegador."
+          ],
+          "flow": [
+            "HTML / CSS",
+            "JavaScript",
+            "localStorage"
+          ]
+        },
+        {
+          "heading": "Principais funcionalidades",
+          "items": [
+            "Cinco missões educativas com desafios em etapas.",
+            "Laboratório interativo com comandos simulados.",
+            "Pontuação XP, progresso local e navegação por teclado."
+          ]
+        },
+        {
+          "heading": "Decisões técnicas e limitações",
+          "items": [
+            "A implementação utiliza recursos nativos do navegador, sem backend ou dependências externas.",
+            "O terminal é simulado e não executa comandos reais nem código Python ou SQL.",
+            "O progresso fica no dispositivo e não é sincronizado entre navegadores."
+          ]
+        }
+      ],
+      "evidence": {
+        "paragraphs": [
+          "O README identifica o estado de protótipo e a necessidade de testes completos de navegador e acessibilidade. Não há demonstração pública autorizada."
+        ]
+      },
+      "screenshots": [],
+      "asideBlocks": [
+        {
+          "type": "note",
+          "text": "Código-fonte privado. Esta página não disponibiliza demonstração pública."
+        }
+      ],
+      "hasAsideCover": true,
+      "caseStudy": {
+        "ctx": "Protótipo de jogo educativo para aprender tecnologia em missões curtas, com um laboratório de terminal guiado.",
+        "flow": [
+          "Escolher missão",
+          "Desafio em etapas",
+          "Terminal simulado",
+          "XP e progresso local"
+        ],
+        "rules": [
+          "Cinco missões com desafios em etapas e pontuação em XP.",
+          "O laboratório usa comandos simulados. Nada executa no sistema nem roda Python ou SQL real."
+        ],
+        "challenges": [
+          [
+            "Ensinar linha de comando sem risco.",
+            "Terminal simulado, que valida respostas sem executar comandos."
+          ],
+          [
+            "Manter o protótipo simples.",
+            "Sem dependências externas, backend ou conta: progresso salvo em localStorage."
+          ]
+        ],
+        "security": [
+          "Nenhum dado sai do navegador: o progresso fica no armazenamento local."
+        ],
+        "tests": [
+          "Cinco scripts de teste em Node (tests, tests-code, tests-languages, tests-selfhost e audit-tests). Existência confirmada pela listagem do repositório; os testes não foram executados nesta auditoria. O README lista a revisão funcional e de acessibilidade no navegador como pendência."
+        ],
+        "learn": [
+          "Simular o ambiente permite ensinar sem expor o usuário a execução arbitrária."
+        ],
+        "status": "Protótipo v0.5 em desenvolvimento, com código privado. Sem sincronização entre dispositivos. Evoluir para execução real exigiria ambientes isolados.",
+        "avail": [
+          "Privado",
+          "Não divulgada",
+          "Disponível",
+          "Protótipo em desenvolvimento"
+        ]
+      }
+    },
+    "en": {
+      "coverSubtitle": "Interactive learning",
+      "status": "Private source code",
+      "tagline": "Interactive learning",
+      "summary": "Educational prototype with missions, challenges and a simulated terminal.",
+      "metaDesc": "Educational prototype with missions, challenges and a simulated terminal.",
+      "ogDesc": "Educational prototype with missions, challenges and an interactive lab.",
+      "eyebrow": "Interactive learning · CASE STUDY",
+      "lead": "Educational prototype with missions, challenges and an interactive lab.",
+      "sections": [
+        {
+          "heading": "The challenge",
+          "paragraphs": [
+            "Explore interactive approaches to learning technology concepts."
+          ]
+        },
+        {
+          "heading": "The solution",
+          "paragraphs": [
+            "Five educational missions, points and local progress. The lab simulates commands without executing real code."
+          ]
+        },
+        {
+          "heading": "Architecture",
+          "paragraphs": [
+            "Web application built with native browser technologies."
+          ],
+          "flow": [
+            "HTML / CSS",
+            "JavaScript",
+            "localStorage"
+          ]
+        },
+        {
+          "heading": "Main features",
+          "items": [
+            "Five educational missions with staged challenges.",
+            "Interactive laboratory with simulated commands.",
+            "XP scoring, local progress and keyboard navigation."
+          ]
+        },
+        {
+          "heading": "Technical decisions and limitations",
+          "items": [
+            "The implementation uses native browser features without a backend or external dependencies.",
+            "The terminal is simulated and does not execute real commands or Python or SQL code.",
+            "Progress stays on the device and is not synchronized across browsers."
+          ]
+        }
+      ],
+      "evidence": {
+        "paragraphs": [
+          "The README identifies the prototype status and the need for full browser and accessibility testing. There is no authorized public demonstration."
+        ]
+      },
+      "screenshots": [],
+      "asideBlocks": [
+        {
+          "type": "note",
+          "text": "Private source code. No public demonstration is offered on this page."
+        }
+      ],
+      "hasAsideCover": true,
+      "caseStudy": {
+        "ctx": "An educational game prototype for learning technology through short missions, with a guided terminal lab.",
+        "flow": [
+          "Pick a mission",
+          "Step-by-step challenge",
+          "Simulated terminal",
+          "XP and local progress"
+        ],
+        "rules": [
+          "Five missions with step-by-step challenges and XP scoring.",
+          "The lab uses simulated commands. Nothing runs on the system and no real Python or SQL executes."
+        ],
+        "challenges": [
+          [
+            "Teaching the command line without risk.",
+            "A simulated terminal that checks answers without executing commands."
+          ],
+          [
+            "Keeping the prototype simple.",
+            "No external dependencies, backend or account: progress is saved in localStorage."
+          ]
+        ],
+        "security": [
+          "No data leaves the browser: progress stays in local storage."
+        ],
+        "tests": [
+          "Five Node test scripts (tests, tests-code, tests-languages, tests-selfhost and audit-tests). Existence confirmed from the repository file listing; the tests were not run in this audit. The README lists a functional and accessibility review in the browser as pending."
+        ],
+        "learn": [
+          "Simulating the environment lets you teach without exposing users to arbitrary execution."
+        ],
+        "status": "Prototype v0.5 in development, with private code. No sync across devices. Moving to real execution would require isolated environments.",
+        "avail": [
+          "Private",
+          "Not published",
+          "Available",
+          "Prototype in development"
+        ]
+      }
+    }
+  },
+  {
+    "id": "sistema-estoque",
+    "name": "Sistema de Estoque",
+    "group": "academic",
+    "category": "web",
+    "applicationCategory": "BusinessApplication",
+    "accent": "#facc15",
+    "isPrivate": false,
+    "hasCompactAccess": false,
+    "coverSource": "sistema-estoque/painel.png",
+    "appAccess": false,
+    "links": {
+      "repo": "https://github.com/oenzoalmeida/sistema-estoque-python",
+      "live": "https://oenzoa-estoque.web.app",
+      "liveLabel": {
+        "pt": "Demonstração",
+        "en": "Demo"
+      }
+    },
+    "cardTags": [
+      "Python",
+      "JavaScript",
+      "Firestore"
+    ],
+    "tags": [
+      "Python",
+      "JavaScript",
+      "Firestore"
+    ],
+    "pt": {
+      "coverSubtitle": "Controle de estoque",
+      "status": null,
+      "tagline": "Controle de estoque",
+      "summary": "Projeto acadêmico em Python evoluído para uma versão web com histórico de movimentações.",
+      "metaDesc": "Projeto acadêmico em Python evoluído para uma versão web com histórico de movimentações.",
+      "ogDesc": "Projeto acadêmico em Python evoluído para uma versão web com histórico de movimentações.",
+      "eyebrow": "Controle de estoque · ESTUDO DE CASO",
+      "lead": "Projeto acadêmico em Python evoluído para uma versão web com histórico de movimentações.",
+      "sections": [
+        {
+          "heading": "O desafio",
+          "paragraphs": [
+            "Organizar produtos e controlar entradas e saídas."
+          ]
+        },
+        {
+          "heading": "A solução",
+          "paragraphs": [
+            "Cadastro de produtos, alertas de estoque mínimo, filtros e histórico de movimentações."
+          ]
+        },
+        {
+          "heading": "Principais funcionalidades",
+          "items": [
+            "Cadastro de produtos, filtros e alertas de estoque mínimo.",
+            "Entradas e saídas com histórico de movimentações.",
+            "Painel de indicadores e exportação CSV."
+          ]
+        },
+        {
+          "heading": "Arquitetura",
+          "paragraphs": [
+            "Versão original em Python orientado a objetos e versão web com Firestore."
+          ],
+          "flow": [
+            "Interface web",
+            "Regras de estoque",
+            "Firestore"
+          ]
+        },
+        {
+          "heading": "Decisões técnicas e limitações",
+          "paragraphs": [
+            "A versão web preserva as regras do projeto Python original. O estoque não pode ficar negativo. A demonstração usa autenticação anônima e não deve receber dados reais."
+          ]
+        },
+        {
+          "heading": "Situação do projeto",
+          "paragraphs": [
+            "Código-fonte público."
+          ]
+        }
+      ],
+      "evidence": {
+        "paragraphs": [
+          "O README documenta 33 testes automatizados do modelo, incluindo validações, movimentações e indicadores."
+        ]
+      },
+      "screenshots": [
+        {
+          "src": "/assets/projects/sistema-estoque/painel.png",
+          "alt": "Painel do controle de estoque com indicadores, lista de produtos e histórico de movimentações (dados de demonstração)",
+          "caption": "Interface documentada existente."
+        }
+      ],
+      "asideBlocks": [
+        {
+          "type": "note",
+          "text": "Código-fonte público."
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
+          "href": "https://github.com/oenzoalmeida/sistema-estoque-python",
+          "label": "Código-fonte"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
+          "href": "https://oenzoa-estoque.web.app",
+          "label": "Demonstração"
+        }
+      ],
+      "hasAsideCover": true,
+      "caseStudy": {
+        "ctx": "Um dos primeiros projetos da faculdade de Ciência da Computação: um sistema de estoque no terminal, com orientação a objetos e validações. Em 2026 ganhou uma versão web sobre as mesmas regras.",
+        "flow": [
+          "Cadastro do produto",
+          "Entrada ou saída",
+          "Movimentação registrada",
+          "Painel e filtros"
+        ],
+        "rules": [
+          "Toda movimentação exige quantidade inteira maior que zero, e a saída nunca passa do estoque.",
+          "Não há produto com nome duplicado, e valores negativos são rejeitados.",
+          "Valor em estoque é quantidade vezes preço.",
+          "Na web, a quantidade só muda por movimentação, e o histórico é imutável (regras do Firestore proíbem editar ou excluir)."
+        ],
+        "challenges": [
+          [
+            "Levar um programa de terminal para a web sem mudar as regras.",
+            "Motor puro em JavaScript (model.js) separado da interface e do Firestore."
+          ],
+          [
+            "Preservar histórico ao excluir produtos.",
+            "O nome do produto fica denormalizado em cada movimentação."
+          ]
+        ],
+        "security": [
+          "Autenticação anônima do Firebase e regras do Firestore que impedem alterar movimentações."
+        ],
+        "tests": [
+          "Testes com node --test: motor de regras (model.test.mjs), transação de movimentação, regras do Firestore e emulador, além de um teste em Python (tests/test_estoque.py). Existência confirmada pela listagem do repositório; os testes não foram executados nesta auditoria."
+        ],
+        "learn": [
+          "Separar regra de negócio da interface permitiu reaproveitar a lógica em outro ambiente."
+        ],
+        "status": "Projeto acadêmico preservado e evoluído. Código público, com a versão original em Python e a web, que segundo o README está no Firebase Hosting (não revalidado).",
+        "avail": [
+          "Público",
+          "Disponível",
+          "Disponível",
+          "Concluído"
+        ]
+      }
+    },
+    "en": {
+      "coverSubtitle": "Inventory control",
+      "status": null,
+      "tagline": "Inventory management",
+      "summary": "Academic Python project extended into a web version with movement history.",
+      "metaDesc": "Academic Python project extended into a web version with movement history.",
+      "ogDesc": "Academic Python project extended into a web version with movement history.",
+      "eyebrow": "Inventory management · CASE STUDY",
+      "lead": "Academic Python project extended into a web version with movement history.",
+      "sections": [
+        {
+          "heading": "The challenge",
+          "paragraphs": [
+            "Organize products and track incoming and outgoing stock."
+          ]
+        },
+        {
+          "heading": "The solution",
+          "paragraphs": [
+            "Product registration, low-stock alerts, filters and movement history."
+          ]
+        },
+        {
+          "heading": "Main features",
+          "items": [
+            "Product registration, filters and minimum-stock alerts.",
+            "Stock entries and withdrawals with movement history.",
+            "Dashboard metrics and CSV export."
+          ]
+        },
+        {
+          "heading": "Architecture",
+          "paragraphs": [
+            "Original object-oriented Python version and web version with Firestore."
+          ],
+          "flow": [
+            "Web interface",
+            "Inventory rules",
+            "Firestore"
+          ]
+        },
+        {
+          "heading": "Technical decisions and limitations",
+          "paragraphs": [
+            "The web version preserves the original Python project rules. Stock cannot become negative. The demo uses anonymous authentication and should not receive real data."
+          ]
+        },
+        {
+          "heading": "Project status",
+          "paragraphs": [
+            "Public source code."
+          ]
+        }
+      ],
+      "evidence": {
+        "paragraphs": [
+          "The README records 33 automated model tests, including validation, movements and metrics."
+        ]
+      },
+      "screenshots": [
+        {
+          "src": "/assets/projects/sistema-estoque/painel.png",
+          "alt": "Inventory control panel with indicators, product list and movement history (demo data)",
+          "caption": "Existing documented interface."
+        }
+      ],
+      "asideBlocks": [
+        {
+          "type": "note",
+          "text": "Public source code."
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
+          "href": "https://github.com/oenzoalmeida/sistema-estoque-python",
+          "label": "Source code"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
+          "href": "https://oenzoa-estoque.web.app",
+          "label": "Demo"
+        }
+      ],
+      "hasAsideCover": true,
+      "caseStudy": {
+        "ctx": "One of the first projects of the Computer Science degree: a terminal inventory system with object orientation and validation. In 2026 it gained a web version on the same rules.",
+        "flow": [
+          "Product setup",
+          "Stock in or out",
+          "Movement recorded",
+          "Dashboard and filters"
+        ],
+        "rules": [
+          "Every movement needs a whole quantity above zero, and stock out never exceeds stock.",
+          "No duplicate product names, and negative values are rejected.",
+          "Stock value is quantity times price.",
+          "On the web, quantity changes only through movements, and history is immutable (Firestore rules forbid editing or deleting)."
+        ],
+        "challenges": [
+          [
+            "Moving a terminal program to the web without changing the rules.",
+            "A pure JavaScript engine (model.js) separated from the UI and Firestore."
+          ],
+          [
+            "Keeping history when products are deleted.",
+            "The product name is denormalized in each movement."
+          ]
+        ],
+        "security": [
+          "Firebase anonymous authentication and Firestore rules that prevent altering movements."
+        ],
+        "tests": [
+          "Tests with node --test: rule engine (model.test.mjs), movement transaction, Firestore rules and emulator, plus a Python test (tests/test_estoque.py). Existence confirmed from the repository file listing; the tests were not run in this audit."
+        ],
+        "learn": [
+          "Separating business rules from the interface allowed reusing the logic in another environment."
+        ],
+        "status": "Academic project preserved and evolved. Public code, with the original Python version and the web version, which per the README is on Firebase Hosting (not re-verified).",
+        "avail": [
+          "Public",
+          "Available",
+          "Available",
+          "Completed"
+        ]
+      }
+    }
+  },
+  {
+    "id": "consumo-energia",
+    "name": "Consumo de Energia",
+    "group": "academic",
+    "category": "web",
+    "applicationCategory": "UtilitiesApplication",
+    "accent": "#bef264",
+    "isPrivate": false,
+    "hasCompactAccess": false,
+    "coverSource": "consumo-energia/simulador.png",
+    "appAccess": false,
+    "links": {
+      "repo": "https://github.com/oenzoalmeida/consumo-energia",
+      "live": "https://consumo-energia-backend.vercel.app",
+      "liveLabel": {
+        "pt": "Acessar aplicação",
+        "en": "Open application"
+      }
+    },
+    "cardTags": [
+      "JavaScript",
+      "Node.js",
+      "Express",
+      "PostgreSQL"
+    ],
+    "tags": [
+      "JavaScript",
+      "Node.js",
+      "Express",
+      "PostgreSQL"
+    ],
+    "pt": {
+      "coverSubtitle": "Simulação de consumo",
+      "status": null,
+      "tagline": "Simulação de consumo",
+      "summary": "Simulador de consumo elétrico, custos e comparação de aparelhos.",
+      "metaDesc": "Simulador de consumo elétrico, custos e comparação de aparelhos.",
+      "ogDesc": "Simulador de consumo elétrico, custos e comparação de aparelhos.",
+      "eyebrow": "Simulação de consumo · ESTUDO DE CASO",
+      "lead": "Simulador de consumo elétrico, custos e comparação de aparelhos.",
+      "sections": [
+        {
+          "heading": "O desafio",
+          "paragraphs": [
+            "Estimar o impacto dos aparelhos na conta de energia."
+          ]
+        },
+        {
+          "heading": "A solução",
+          "paragraphs": [
+            "Cadastro de aparelhos e tarifas, projeções de consumo e custos, com dados por usuário."
+          ]
+        },
+        {
+          "heading": "Principais funcionalidades",
+          "items": [
+            "Cadastro de aparelhos, potência, tempo de uso e tarifa.",
+            "Estimativas de consumo mensal, custo e projeção anual.",
+            "Classificação de consumo e persistência de um cenário por usuário."
+          ]
+        },
+        {
+          "heading": "Arquitetura",
+          "paragraphs": [
+            "Interface web em JavaScript e API Express com persistência PostgreSQL."
+          ],
+          "flow": [
+            "Interface JavaScript",
+            "API Express",
+            "PostgreSQL"
+          ]
+        },
+        {
+          "heading": "Decisões técnicas e limitações",
+          "paragraphs": [
+            "Os valores são estimativas e não incluem todos os componentes da fatura real. O README informa indisponibilidade temporária da credencial de demonstração."
+          ]
+        },
+        {
+          "heading": "Situação do projeto",
+          "paragraphs": [
+            "Código-fonte público."
+          ]
+        }
+      ],
+      "evidence": {
+        "paragraphs": [
+          "A documentação descreve testes de cálculo, segurança e controle de concorrência."
+        ]
+      },
+      "screenshots": [
+        {
+          "src": "/assets/projects/consumo-energia/simulador.png",
+          "alt": "Simulador de consumo de energia com consumo por aparelho e lista de aparelhos cadastrados (dados de demonstração)",
+          "caption": "Interface documentada existente."
+        }
+      ],
+      "asideBlocks": [
+        {
+          "type": "note",
+          "text": "Código-fonte público."
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
+          "href": "https://github.com/oenzoalmeida/consumo-energia",
+          "label": "Código-fonte"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
+          "href": "https://consumo-energia-backend.vercel.app",
+          "label": "Acessar aplicação"
+        },
+        {
+          "type": "note",
+          "text": "O endereço da aplicação está documentado. O acesso por conta de demonstração está temporariamente indisponível, conforme a documentação do repositório."
+        }
+      ],
+      "hasAsideCover": true,
+      "caseStudy": {
+        "ctx": "Evolução de um projeto acadêmico de cálculo de consumo. O usuário informa aparelhos e tarifa, e o sistema estima consumo, custo e projeção anual.",
+        "flow": [
+          "Aparelhos e tarifa",
+          "Cálculo em kWh",
+          "Custo mensal e anual",
+          "Maior consumidor"
+        ],
+        "rules": [
+          "Consumo mensal em kWh a partir de potência, horas e dias de uso.",
+          "Um cenário por conta, salvo por usuário, com versionamento otimista.",
+          "Administrador lista contas e ativa ou desativa, sem acesso à simulação."
+        ],
+        "challenges": [
+          [
+            "Evitar que duas abas sobrescrevam o cenário.",
+            "Versionamento otimista no backend, coberto por testes."
+          ],
+          [
+            "Guardar senha com segurança.",
+            "Hash scrypt com sal aleatório e comparação em tempo constante."
+          ]
+        ],
+        "security": [
+          "Sessão JWT em cookie HttpOnly, Secure e SameSite, CORS restrito e consultas parametrizadas.",
+          "Exclusão definitiva da conta pela interface."
+        ],
+        "tests": [
+          "O CI executa testes das regras de cálculo do frontend e, no backend com PostgreSQL 16, testes de segurança, limitador, troca de senha e versionamento otimista."
+        ],
+        "learn": [
+          "Cálculo puro e testável deixa a interface fina."
+        ],
+        "status": "Projeto acadêmico evoluído. Segundo o README (hospedagem e disponibilidade não revalidadas): frontend no Firebase Hosting, backend na Vercel e PostgreSQL no Neon. O README informa que a conta de demonstração está temporariamente indisponível.",
+        "avail": [
+          "Público",
+          "Aplicação no ar, sem conta demo",
+          "Disponível",
+          "Publicado"
+        ]
+      }
+    },
+    "en": {
+      "coverSubtitle": "Energy simulation",
+      "status": null,
+      "tagline": "Energy consumption simulation",
+      "summary": "Electricity consumption and cost simulator with appliance comparisons.",
+      "metaDesc": "Electricity consumption and cost simulator with appliance comparisons.",
+      "ogDesc": "Electricity consumption and cost simulator with appliance comparisons.",
+      "eyebrow": "Energy consumption simulation · CASE STUDY",
+      "lead": "Electricity consumption and cost simulator with appliance comparisons.",
+      "sections": [
+        {
+          "heading": "The challenge",
+          "paragraphs": [
+            "Estimate the impact of appliances on electricity bills."
+          ]
+        },
+        {
+          "heading": "The solution",
+          "paragraphs": [
+            "Appliance and tariff registration, consumption and cost projections, with per-user data."
+          ]
+        },
+        {
+          "heading": "Main features",
+          "items": [
+            "Device registration, power, usage duration and tariff.",
+            "Estimated monthly consumption, cost and annual projection.",
+            "Consumption classification and persistence of one scenario per user."
+          ]
+        },
+        {
+          "heading": "Architecture",
+          "paragraphs": [
+            "JavaScript web interface and Express API with PostgreSQL persistence."
+          ],
+          "flow": [
+            "JavaScript interface",
+            "Express API",
+            "PostgreSQL"
+          ]
+        },
+        {
+          "heading": "Technical decisions and limitations",
+          "paragraphs": [
+            "Values are estimates and exclude some components of real electricity bills. The README reports temporary unavailability of demo credentials."
+          ]
+        },
+        {
+          "heading": "Project status",
+          "paragraphs": [
+            "Public source code."
+          ]
+        }
+      ],
+      "evidence": {
+        "paragraphs": [
+          "Documentation describes calculation, security and concurrency-control tests."
+        ]
+      },
+      "screenshots": [
+        {
+          "src": "/assets/projects/consumo-energia/simulador.png",
+          "alt": "Energy consumption simulator with consumption per appliance and a list of registered appliances (demo data)",
+          "caption": "Existing documented interface."
+        }
+      ],
+      "asideBlocks": [
+        {
+          "type": "note",
+          "text": "Public source code."
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
+          "href": "https://github.com/oenzoalmeida/consumo-energia",
+          "label": "Source code"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
+          "href": "https://consumo-energia-backend.vercel.app",
+          "label": "Open application"
+        },
+        {
+          "type": "note",
+          "text": "The application link is documented; demo account access is currently unavailable according to the repository documentation."
+        }
+      ],
+      "hasAsideCover": true,
+      "caseStudy": {
+        "ctx": "An evolution of an academic energy-use project. Users enter appliances and tariff, and the system estimates consumption, cost and an annual projection.",
+        "flow": [
+          "Appliances and tariff",
+          "kWh calculation",
+          "Monthly and annual cost",
+          "Top consumer"
+        ],
+        "rules": [
+          "Monthly kWh from power, hours and days of use.",
+          "One scenario per account, saved per user, with optimistic versioning.",
+          "The administrator lists accounts and activates or deactivates them, with no access to the simulation."
+        ],
+        "challenges": [
+          [
+            "Preventing two tabs from overwriting the scenario.",
+            "Optimistic versioning on the backend, covered by tests."
+          ],
+          [
+            "Storing passwords safely.",
+            "scrypt hashes with random salt and constant-time comparison."
+          ]
+        ],
+        "security": [
+          "JWT sessions in HttpOnly, Secure, SameSite cookies, restricted CORS and parameterized queries.",
+          "Permanent account deletion from the interface."
+        ],
+        "tests": [
+          "CI runs frontend calculation tests and, on the backend with PostgreSQL 16, security, rate limiter, password change and optimistic versioning tests."
+        ],
+        "learn": [
+          "Pure, testable calculation keeps the interface thin."
+        ],
+        "status": "Academic project evolved. Per the README (hosting and availability not re-verified): frontend on Firebase Hosting, backend on Vercel and PostgreSQL on Neon. The README states that the demo account is temporarily unavailable.",
+        "avail": [
+          "Public",
+          "App online, no demo account",
+          "Available",
+          "Published"
+        ]
+      }
+    }
+  },
+  {
+    "id": "calculadora-python",
+    "name": "Calculadora Python",
+    "group": "academic",
+    "category": "web",
+    "applicationCategory": "UtilitiesApplication",
+    "accent": "#d6c9a8",
+    "isPrivate": false,
+    "hasCompactAccess": false,
+    "coverSource": "calculadora-python/calculadora-web.png",
+    "appAccess": false,
+    "links": {
+      "repo": "https://github.com/oenzoalmeida/calculadora-python",
+      "live": "https://oenzoa-calculadora.web.app",
+      "liveLabel": {
+        "pt": "Demonstração",
+        "en": "Demo"
+      }
+    },
+    "cardTags": [
+      "Python",
+      "Tkinter",
+      "JavaScript"
+    ],
+    "tags": [
+      "Python",
+      "Tkinter",
+      "JavaScript"
+    ],
+    "pt": {
+      "coverSubtitle": "Lógica e interfaces",
+      "status": null,
+      "tagline": "Projeto acadêmico",
+      "summary": "Calculadora desktop em Tkinter com versão web e testes de regras aritméticas.",
+      "metaDesc": "Calculadora desktop em Tkinter com versão web e testes de regras aritméticas.",
+      "ogDesc": "Calculadora desktop em Tkinter com versão web e testes de regras aritméticas.",
+      "eyebrow": "Projeto acadêmico · ESTUDO DE CASO",
+      "lead": "Calculadora desktop em Tkinter com versão web e testes de regras aritméticas.",
+      "sections": [
+        {
+          "heading": "O desafio",
+          "paragraphs": [
+            "Praticar lógica, validação de entrada e interfaces."
+          ]
+        },
+        {
+          "heading": "A solução",
+          "paragraphs": [
+            "Operações aritméticas, memória, tratamento de erros e histórico na versão web."
+          ]
+        },
+        {
+          "heading": "Principais funcionalidades",
+          "items": [
+            "Operações básicas, porcentagem, alternância de sinal e tratamento de erros.",
+            "Memória, histórico de até 20 cálculos e suporte a teclado na versão web.",
+            "Preservação da versão acadêmica desktop em Tkinter."
+          ]
+        },
+        {
+          "heading": "Arquitetura",
+          "paragraphs": [
+            "Python e Tkinter na versão original, HTML, CSS e JavaScript na versão web."
+          ],
+          "flow": [
+            "Python / Tkinter",
+            "Lógica de cálculo",
+            "JavaScript / Web"
+          ]
+        },
+        {
+          "heading": "Decisões técnicas e limitações",
+          "paragraphs": [
+            "As duas versões compartilham a lógica de operações encadeadas, mas usam formatos de precisão diferentes."
+          ]
+        },
+        {
+          "heading": "Situação do projeto",
+          "paragraphs": [
+            "Código-fonte público."
+          ]
+        }
+      ],
+      "evidence": {
+        "paragraphs": [
+          "O README registra 36 testes automatizados da versão web, incluindo divisão por zero, memória e histórico."
+        ]
+      },
+      "screenshots": [
+        {
+          "src": "/assets/projects/calculadora-python/calculadora-web.png",
+          "alt": "Calculadora web com visor, teclado numérico e painel de histórico",
+          "caption": "Interface documentada existente."
+        }
+      ],
+      "asideBlocks": [
+        {
+          "type": "note",
+          "text": "Código-fonte público."
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
+          "href": "https://github.com/oenzoalmeida/calculadora-python",
+          "label": "Código-fonte"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
+          "href": "https://oenzoa-calculadora.web.app",
+          "label": "Demonstração"
+        }
+      ],
+      "hasAsideCover": true,
+      "caseStudy": {
+        "ctx": "Um dos primeiros projetos da faculdade: calculadora de desktop em Python com Tkinter. Em 2026 ganhou uma versão web com a mesma lógica.",
+        "flow": [
+          "Entrada (teclado ou botões)",
+          "Avaliação encadeada",
+          "Resultado ou erro explícito",
+          "Histórico e memória"
+        ],
+        "rules": [
+          "Avaliação encadeada ao trocar de operador.",
+          "Divisão por zero é erro explícito, e a vírgula é o separador decimal.",
+          "Memória M+, M−, MR e MC, e histórico dos últimos cálculos.",
+          "A versão Python mostra até dez casas decimais e a web até doze dígitos significativos, por decisão de produto."
+        ],
+        "challenges": [
+          [
+            "Manter o comportamento do original na web.",
+            "A versão web preserva a semântica do original e o mesmo mapa de teclas."
+          ]
+        ],
+        "security": [
+          "Roda no navegador, sem backend e sem coleta de dados."
+        ],
+        "tests": [
+          "Testes com node --test (tests/calculator.test.mjs)."
+        ],
+        "learn": [
+          "Preservar o original ao lado da evolução mostra o que mudou e o que não mudou."
+        ],
+        "status": "Projeto acadêmico preservado e evoluído. Código público, com a versão desktop e a web, que segundo o README está no Firebase Hosting (não revalidado).",
+        "avail": [
+          "Público",
+          "Disponível",
+          "Disponível",
+          "Concluído"
+        ]
+      }
+    },
+    "en": {
+      "coverSubtitle": "Logic and interfaces",
+      "status": null,
+      "tagline": "Academic project",
+      "summary": "Tkinter desktop calculator with a web version and arithmetic rule tests.",
+      "metaDesc": "Tkinter desktop calculator with a web version and arithmetic rule tests.",
+      "ogDesc": "Tkinter desktop calculator with a web version and arithmetic rule tests.",
+      "eyebrow": "Academic project · CASE STUDY",
+      "lead": "Tkinter desktop calculator with a web version and arithmetic rule tests.",
+      "sections": [
+        {
+          "heading": "The challenge",
+          "paragraphs": [
+            "Practice logic, input validation and interfaces."
+          ]
+        },
+        {
+          "heading": "The solution",
+          "paragraphs": [
+            "Arithmetic operations, memory, error handling and history in the web version."
+          ]
+        },
+        {
+          "heading": "Main features",
+          "items": [
+            "Basic operations, percentages, sign switching and error handling.",
+            "Memory, history of up to 20 calculations and keyboard support in the web version.",
+            "Preservation of the original academic Tkinter desktop version."
+          ]
+        },
+        {
+          "heading": "Architecture",
+          "paragraphs": [
+            "Python and Tkinter in the original version, HTML, CSS and JavaScript on the web."
+          ],
+          "flow": [
+            "Python / Tkinter",
+            "Calculation logic",
+            "JavaScript / Web"
+          ]
+        },
+        {
+          "heading": "Technical decisions and limitations",
+          "paragraphs": [
+            "Both versions share chained-operation logic but use different precision formats."
+          ]
+        },
+        {
+          "heading": "Project status",
+          "paragraphs": [
+            "Public source code."
+          ]
+        }
+      ],
+      "evidence": {
+        "paragraphs": [
+          "The README records 36 automated web tests, including division by zero, memory and history."
+        ]
+      },
+      "screenshots": [
+        {
+          "src": "/assets/projects/calculadora-python/calculadora-web.png",
+          "alt": "Web calculator with display, number pad and history panel",
+          "caption": "Existing documented interface."
+        }
+      ],
+      "asideBlocks": [
+        {
+          "type": "note",
+          "text": "Public source code."
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
+          "href": "https://github.com/oenzoalmeida/calculadora-python",
+          "label": "Source code"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
+          "href": "https://oenzoa-calculadora.web.app",
+          "label": "Demo"
+        }
+      ],
+      "hasAsideCover": true,
+      "caseStudy": {
+        "ctx": "One of the first projects of the degree: a desktop calculator in Python with Tkinter. In 2026 it gained a web version using the same logic.",
+        "flow": [
+          "Input (keyboard or buttons)",
+          "Chained evaluation",
+          "Result or explicit error",
+          "History and memory"
+        ],
+        "rules": [
+          "Chained evaluation when the operator changes.",
+          "Division by zero is an explicit error, and the comma is the decimal separator.",
+          "Memory M+, M−, MR and MC, and a history of recent calculations.",
+          "The Python version shows up to ten decimal places and the web version up to twelve significant digits, by product decision."
+        ],
+        "challenges": [
+          [
+            "Keeping the original behavior on the web.",
+            "The web version preserves the original semantics and the same key map."
+          ]
+        ],
+        "security": [
+          "Runs in the browser, with no backend and no data collection."
+        ],
+        "tests": [
+          "Tests with node --test (tests/calculator.test.mjs)."
+        ],
+        "learn": [
+          "Keeping the original beside its evolution shows what changed and what did not."
+        ],
+        "status": "Academic project preserved and evolved. Public code, with the desktop version and the web version, which per the README is on Firebase Hosting (not re-verified).",
+        "avail": [
+          "Public",
+          "Available",
+          "Available",
+          "Completed"
+        ]
+      }
+    }
+  }
+];
+
+export const projectsById = Object.fromEntries(projects.map((project) => [project.id, project]));

@@ -1,29 +1,39 @@
 ---
 name: portfolio-release
-description: Fluxo de branch, revisão, homologação na Vercel, integração na main e verificação pós-publicação entre GitHub e Vercel.
-version: 1.0.0
+description: Fluxo de branches, validação pré-deploy, homologação na Vercel, integração na main, verificação pós-publicação e sincronização GitHub/Vercel.
+version: 2.0.0
 ---
 
 # Skill: portfolio-release
 
 ## Objetivo
-Garantir entregas rastreáveis, validadas em homologação (preview na Vercel) e sincronizadas corretamente entre GitHub e produção (`https://portfolio-enzo-almeida.vercel.app/`).
+Garantir entregas rastreáveis, validadas em homologação (preview da Vercel), publicadas com segurança em produção (`https://portfolio-enzo-almeida.vercel.app/`) e confirmadamente sincronizadas entre GitHub e Vercel.
 
 ## Quando aplicar
-- Ao preparar commits, abrir PR/preview, integrar alterações na `main` ou validar a publicação em produção.
+- Ao preparar commits, abrir PR ou branch de preview, integrar alterações à `main` ou confirmar a publicação em produção.
+- Ao revisar integração entre GitHub Actions e Vercel ou checar disponibilidade de rotas pós-deploy.
 
 ## Procedimento
-1. Antes de iniciar alterações, verifique `git status`, a branch atual e se ela está atualizada em relação a `origin/main`.
-2. Trabalhe em branch dedicada (ex.: `feat/...`, `fix/...`), com commits pequenos e descritivos.
+1. Antes de editar, confira `git status`, a branch atual e a sincronia com `origin/main`. Nunca trabalhe diretamente na `main`.
+2. Organize alterações em commits claros e coerentes em branch dedicada (`feat/...`, `fix/...`, `docs/...`).
 3. Antes do push, execute a bateria completa:
+   - `npm run lint`
+   - `npm run test:unit`
    - `npm run build`
    - `npm run validate`
    - `npm test`
-4. Envie a branch para `origin` e valide a URL de preview da Vercel (ou status de deploy via GitHub/Vercel) em desktop e mobile.
-5. Após aprovação técnica, integre à `main`, faça push e confirme que o deploy de produção em `https://portfolio-enzo-almeida.vercel.app/` reflete o último commit da `main`.
-6. Nunca altere visibilidade de repositórios, sistemas individuais, bancos de dados ou projetos corporativos.
+   - `npm audit --omit=dev --audit-level=high`
+4. Envie a branch para `origin` e valide a URL de homologação (preview da Vercel) conferindo HTTP 200 nas rotas principais, HTTP 404 na página `404.html`, cabeçalhos de segurança/CSP, ausência de regressões visuais e funcionamento interativo em desktop e mobile.
+5. Corrija qualquer inconsistência encontrada na homologação antes de integrar à `main`.
+6. Após merge na `main` e push, confirme que o deploy de produção em `https://portfolio-enzo-almeida.vercel.app/` reflete o último commit da `main` (verificando rotas `/`, `/en/`, estudos de caso, `/acesso/`, `/sitemap.xml`, `/llms.txt`, `/404` e cabeçalhos HTTP).
+7. Nunca altere visibilidade de repositórios, sistemas individuais, bancos de dados, LinkedIn ou serviços pagos.
+
+## Referências
+- `vercel.json`
+- `.github/workflows/ci.yml`, `.github/workflows/lighthouse.yml`, `.github/workflows/codeql.yml`
+- `docs/deployment.md`
 
 ## Validações obrigatórias
-- `git status` limpo após commit.
-- Build, validação estática e Playwright aprovados.
-- Confirmação HTTP/conteúdo na URL de preview e na URL de produção após integração.
+- `git status` limpo e commits rastreáveis.
+- Todos os checks locais e de CI aprovados.
+- Confirmação objetiva das respostas HTTP e conteúdo em homologação e produção.
