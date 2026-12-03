@@ -32,6 +32,12 @@ Todas as alterações relevantes do portfólio são registradas neste documento.
 - Inclusão de `.github/dependabot.yml` e `.github/workflows/codeql.yml`, além de integração de lint e testes unitários ao `ci.yml`.
 - Evolução das 7 skills existentes, criação de 4 novas skills especializadas (`portfolio-architecture`, `portfolio-accessibility`, `portfolio-security`, `portfolio-project-onboarding`), atualização do `AGENTS.md` e criação da documentação completa em `docs/` e `docs/adr/`.
 
+### Correções de 2026-12-03
+- Command Palette: em conexão lenta, texto digitado antes de o índice de busca chegar era descartado. Agora a busca aplica o texto atual e exibe "carregando" até o índice chegar (teste de regressão em `tests/portfolio-ux.spec.mjs`).
+- Workflow `lighthouse.yml`: usa o Chromium do Playwright como `CHROME_PATH` e `--headless=new`, porque a imagem atual do runner não inclui mais `google-chrome`.
+- `tests/efeitos-visuais.spec.mjs`: o teste de efeitos de cursor é ignorado, e não aprovado, quando o navegador não reporta ponteiro fino (caso do Chromium headless no runner Linux). Ele executa e passa em ambientes com ponteiro fino.
+- Observação: o workflow `ci.yml` está desabilitado manualmente no GitHub. As verificações de lint, testes unitários, build, validação e Playwright rodam no PR pelo `lighthouse.yml`.
+
 ## [2.0.0] - 2026-11-27
 
 - Redesign estático bilíngue (PT-BR e EN) com 14 estudos de caso aprofundados, capas padronizadas 1200x630, efeitos visuais nativos (#221), design system modular inicial, 7 skills operacionais, 12 páginas compactas `/acesso/`, currículos PDF e suíte Playwright/axe-core.
