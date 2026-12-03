@@ -509,6 +509,7 @@ function initCommandPalette() {
   if (triggers.length === 0) return;
 
   let indexCache = null;
+  let indexUnavailable = false;
   let dialogEl = null;
   let inputEl = null;
   let listEl = null;
@@ -524,7 +525,8 @@ function initCommandPalette() {
         close: 'Close',
         empty: 'No matching results found.',
         hint: 'Use ↑↓ to navigate, Enter to open and Esc to close.',
-        loading: 'Loading search index...'
+        loading: 'Loading search index...',
+        unavailable: 'Search is unavailable right now. Check your connection and try again.'
       }
     : {
         title: 'Busca global',
@@ -532,7 +534,8 @@ function initCommandPalette() {
         close: 'Fechar',
         empty: 'Nenhum resultado encontrado para o termo informado.',
         hint: 'Use ↑↓ para navegar, Enter para abrir e Esc para fechar.',
-        loading: 'Carregando índice de busca...'
+        loading: 'Carregando índice de busca...',
+        unavailable: 'Busca indisponível no momento. Verifique sua conexão e tente novamente.'
       };
 
   const escapeHtml = (str) =>
@@ -619,7 +622,8 @@ function initCommandPalette() {
         }
         return;
       }
-      if (e.key === 'Enter' && currentResults[activeIndex]) {
+      // Enter durante composicao (acentos via IME) confirma o texto, nao o resultado ativo.
+      if (e.key === 'Enter' && !e.isComposing && currentResults[activeIndex]) {
         e.preventDefault();
         activateResult(currentResults[activeIndex]);
         return;
@@ -647,15 +651,17 @@ function initCommandPalette() {
 
   const loadIndex = async () => {
     if (indexCache) return indexCache;
-    try {
-      const response = await fetch('/assets/search-index.json');
-      if (response.ok) {
-        const data = await response.json();
-        indexCache = data[langKey] || data.pt || [];
-        return indexCache;
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      try {
+        const response = await fetch('/assets/search-index.json');
+        if (response.ok) {
+          const data = await response.json();
+          indexCache = data[langKey] || data.pt || [];
+          return indexCache;
+        }
+      } catch {
+        // Rede instavel: tenta uma segunda vez antes de usar o fallback local.
       }
-    } catch {
-      // Fallback para o DOM local caso a requisicao falhe.
     }
     const domFallback = Array.from(document.querySelectorAll('#projetos .tile')).map((tile) => ({
       id: tile.id,
@@ -669,8 +675,10 @@ function initCommandPalette() {
       href: tile.querySelector('.project-cover-link')?.getAttribute('href') || '/',
       keywords: tile.textContent || ''
     }));
-    indexCache = domFallback;
-    return indexCache;
+    // Fora da pagina inicial o fallback e vazio: nao o guarda em cache, para tentar de novo na proxima abertura.
+    if (domFallback.length > 0) indexCache = domFallback;
+    else indexUnavailable = true;
+    return domFallback;
   };
 
   const updateActiveOption = () => {
@@ -698,9 +706,10 @@ function initCommandPalette() {
   const renderResults = (query) => {
     // Enquanto o indice nao chega, manter a mensagem de carregamento (e nao "nenhum resultado").
     if (!indexCache) {
-      listEl.innerHTML = `<li class="cmdk-empty">${escapeHtml(copy.loading)}</li>`;
+      const message = indexUnavailable ? copy.unavailable : copy.loading;
+      listEl.innerHTML = `<li class="cmdk-empty">${escapeHtml(message)}</li>`;
       inputEl.removeAttribute('aria-activedescendant');
-      statusEl.textContent = copy.loading;
+      statusEl.textContent = message;
       return;
     }
     const entries = indexCache;
@@ -758,6 +767,7 @@ function initCommandPalette() {
     document.body.classList.add('modal-open');
     inputEl.value = '';
     activeIndex = 0;
+    indexUnavailable = false;
     listEl.innerHTML = `<li class="cmdk-empty">${escapeHtml(copy.loading)}</li>`;
     inputEl.focus();
     await loadIndex();
