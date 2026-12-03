@@ -2,6 +2,25 @@
 
 Todas as alterações relevantes do portfólio são registradas neste documento.
 
+## [2.2.0] - 2026-12-03
+
+### Desempenho
+- Capas e capturas entregues em AVIF e WebP responsivos com fallback PNG (`scripts/images.mjs`, `sharp` no build). Medido por `transferSize` no build local: página inicial em desktop de 857 KB para 175 KB, estudo de caso de 1.597 KB para 146 KB e página inicial em celular de 879 KB para 302 KB. Os PNG originais seguem intactos como fonte.
+- Lightbox usa a variante WebP da captura ampliada quando o navegador aceita o formato.
+
+### Estabilidade
+- Busca global: nova tentativa automática quando o índice falha, aviso de indisponibilidade (em vez de "nenhum resultado") quando não há fallback local, não cacheia a falha em páginas de estudo de caso e ignora `Enter` durante composição de acentos.
+
+### Testes e compatibilidade
+- `tests/command-palette.spec.mjs` com 9 cenários de rede instável e entradas atípicas.
+- Projeto `tablet` (`820x1180`) na suíte completa, fluxo principal em Firefox e WebKit (`npm run test:cross`) e efeito de ponteiro fino em janela real (`npm run test:pointer`).
+- Regressão visual automatizada com referências versionadas geradas no Linux (`npm run test:visual`).
+- Consistência automática entre currículos e site (`tests/unit/resume-consistency.test.mjs`). Registradas duas divergências conhecidas: Docker e Git constam do currículo e não do site.
+
+### Automação e segurança
+- `ci.yml` reorganizado como pipeline único: estático, segredos (gitleaks) e SBOM (CycloneDX), navegadores e regressão visual, e verificação semanal da produção (`scripts/check-production.mjs`).
+- `lighthouse.yml` restrito ao Lighthouse, com falha abaixo de 90 em qualquer categoria.
+
 ## [2.1.0] - 2026-12-02
 
 ### Arquitetura e manutenção

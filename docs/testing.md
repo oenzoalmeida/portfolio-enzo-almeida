@@ -38,7 +38,21 @@ Executa Playwright contra `dist/` servido por `scripts/serve-dist.mjs` (com CSP 
 - `tests/efeitos-visuais.spec.mjs`: efeitos nativos `#221`, desligamento em `prefers-reduced-motion: reduce` e navegação responsiva em tablet.
 - `tests/estudos-enriquecidos.spec.mjs`: 14 estudos enriquecidos, equivalência PT/EN, rótulos de acesso e ausência de segredos ou travessões.
 - `tests/acesso.spec.mjs`: 12 páginas compactas `/acesso/` sem scripts, sem recursos externos e com `axe-core` limpo.
+- `tests/command-palette.spec.mjs`: busca global sob rede instável (índice lento, abortado, corrompido, dispositivo offline), falha única com nova tentativa, aberturas simultâneas, caracteres especiais e marcação, acentos em PT/EN e `Enter` durante composição IME.
 
-### 5. Desempenho e monitoramento externo
-- Workflow `.github/workflows/lighthouse.yml` mede Lighthouse (Performance, Accessibility, Best Practices e SEO) em Pull Requests.
+### 5. Suites com projeto próprio
+- `npm run test:cross`: `tests/cross-browser.spec.mjs` em **Firefox** e **WebKit** (home com filtros e busca global, imagens responsivas nos 14 estudos de caso, lightbox com foco restaurado, teclado e 404).
+- `npm run test:pointer`: efeito de ponteiro fino em Chromium com janela real (`xvfb-run -a` no CI). Em modo headless o teste é **pulado**, não aprovado, porque o runner reporta `(hover: hover) and (pointer: fine)` como falso.
+- `npm run test:visual`: regressão visual automatizada (seção 6).
+- `tests/unit/resume-consistency.test.mjs` (`npm run test:unit`): os currículos (`scripts/resume-data.mjs`) e o site (`content/`) precisam concordar em identidade, contatos, competências, projetos, stack e linha do tempo. Divergências aceitas estão em `KNOWN_DIVERGENCES`.
+
+### 6. Regressão visual (`npm run test:visual`)
+- `tests/visual.spec.mjs` captura a página inteira de: home PT e EN, filtro de categoria, busca global aberta, página de acesso, 404, os 14 estudos de caso e o lightbox, em `visual-desktop` (`1440x900`), `visual-tablet` (`820x1180`) e `visual-mobile` (`375x812`), com animações desabilitadas e `reducedMotion: 'reduce'`.
+- As referências ficam versionadas em `tests/visual/__screenshots__/<projeto>/` e são comparadas com `maxDiffPixelRatio: 0.002`.
+- As referências são geradas **no Linux do GitHub Actions**: fontes diferentes entre sistemas operacionais alteram a renderização e gerariam falsos positivos. Para atualizar, acione o workflow "CI" com `update_snapshots`, baixe o artefato `visual-referencias`, copie para `tests/visual/__screenshots__/` e faça commit na mesma PR da alteração visual.
+- Diferença inesperada = regressão investigada antes de atualizar a referência.
+
+### 7. Desempenho e monitoramento externo
+- Workflow `.github/workflows/lighthouse.yml` mede Lighthouse (Performance, Accessibility, Best Practices e SEO) em Pull Requests e falha abaixo de 90 em qualquer categoria.
 - `npm run check:demos` testa a disponibilidade das demonstrações externas separadamente em `demo-report.json`.
+- `npm run check:production` verifica a produção publicada (sitemap, canonical, links internos, ativos, cabeçalhos de segurança, `noindex` do style-guide) e grava `production-report.json`. O workflow `ci.yml` roda ambos semanalmente.
