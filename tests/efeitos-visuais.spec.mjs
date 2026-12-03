@@ -5,7 +5,11 @@ test('efeitos: cursor ilumina cartão, inclina capa e magnetiza botão (ponteiro
   await page.goto('/');
   const tile = page.locator('#estudo-queueflow');
   await tile.scrollIntoViewIfNeeded();
+  // Espera a capa preguiçosa antes de medir: o layout pode mudar enquanto as imagens chegam.
+  await expect.poll(() => tile.locator('img').evaluate((i) => i.complete && i.naturalWidth > 0)).toBe(true);
   const box = await tile.boundingBox();
+  const hit = await page.evaluate(([x, y]) => Boolean(document.elementFromPoint(x, y)?.closest('#estudo-queueflow')), [box.x + box.width * 0.7, box.y + 80]);
+  expect(hit).toBe(true);
   await page.mouse.move(box.x + box.width * 0.7, box.y + 80, { steps: 4 });
   await expect.poll(() => tile.evaluate(el => el.style.getPropertyValue('--mx'))).not.toBe('');
   const media = tile.locator('.uniform-cover-media');
