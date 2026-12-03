@@ -193,7 +193,14 @@ function initCommandPalette() {
   };
 
   const renderResults = (query) => {
-    const entries = indexCache || [];
+    // Enquanto o indice nao chega, manter a mensagem de carregamento (e nao "nenhum resultado").
+    if (!indexCache) {
+      listEl.innerHTML = `<li class="cmdk-empty">${escapeHtml(copy.loading)}</li>`;
+      inputEl.removeAttribute('aria-activedescendant');
+      statusEl.textContent = copy.loading;
+      return;
+    }
+    const entries = indexCache;
     currentResults = searchEntries(entries, query, 12);
     if (currentResults.length === 0) {
       listEl.innerHTML = `<li class="cmdk-empty">${escapeHtml(copy.empty)}</li>`;
@@ -251,7 +258,9 @@ function initCommandPalette() {
     listEl.innerHTML = `<li class="cmdk-empty">${escapeHtml(copy.loading)}</li>`;
     inputEl.focus();
     await loadIndex();
-    renderResults('');
+    // Em conexao lenta o visitante pode digitar antes do indice chegar: aplicar o texto atual,
+    // em vez de descartar a busca com a lista padrao.
+    renderResults(inputEl.value);
   };
 
   const closePalette = (restoreFocus = true) => {

@@ -41,137 +41,179 @@ for (const lang of ['pt', 'en']) {
     await expect(count).toContainText('14');
   });
 
-  test('competências técnicas clicáveis filtram projetos e exibem evidências práticas (' + lang + ')', async ({ page }) => {
-    await page.goto(home);
-    const springBtn = page.locator('#tecnologias .skill-tag[data-tech="Spring Boot"]');
-    await expect(springBtn.locator('.skill-count')).toHaveText('3');
-    await springBtn.click();
-    await expect(springBtn).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('#active-tech-pill')).toContainText('Spring Boot');
-    await expect(page.locator('#estudo-queueflow')).toBeVisible();
-    await expect(page.locator('#estudo-pratoja')).toBeVisible();
-    await expect(page.locator('#estudo-pentefino')).toBeVisible();
-    await expect(page.locator('#estudo-autociclo')).toBeHidden();
+  test(
+    'competências técnicas clicáveis filtram projetos e exibem evidências práticas (' + lang + ')',
+    async ({ page }) => {
+      await page.goto(home);
+      const springBtn = page.locator('#tecnologias .skill-tag[data-tech="Spring Boot"]');
+      await expect(springBtn.locator('.skill-count')).toHaveText('3');
+      await springBtn.click();
+      await expect(springBtn).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator('#active-tech-pill')).toContainText('Spring Boot');
+      await expect(page.locator('#estudo-queueflow')).toBeVisible();
+      await expect(page.locator('#estudo-pratoja')).toBeVisible();
+      await expect(page.locator('#estudo-pentefino')).toBeVisible();
+      await expect(page.locator('#estudo-autociclo')).toBeHidden();
 
-    // Painel de evidências práticas conectado a projetos reais
-    const evidence = page.locator('#skill-evidence-panel');
-    await expect(evidence).toBeVisible();
-    await expect(evidence).toContainText('QueueFlow');
-    await expect(evidence).toContainText('PratoJá');
-    await expect(evidence).toContainText('PenteFino');
-  });
+      // Painel de evidências práticas conectado a projetos reais
+      const evidence = page.locator('#skill-evidence-panel');
+      await expect(evidence).toBeVisible();
+      await expect(evidence).toContainText('QueueFlow');
+      await expect(evidence).toContainText('PratoJá');
+      await expect(evidence).toContainText('PenteFino');
+    }
+  );
 
-  test('preserva filtros ao navegar para estudo de caso e retornar à listagem (' + lang + ')', async ({ page }) => {
-    await page.goto(home);
-    await page.locator('[data-filter-category="backend"]').click();
-    await expect(page.locator('#results-count')).toContainText('2');
-    await page.locator('#estudo-queueflow .project-cover-link').click();
-    await expect(page).toHaveURL(new RegExp(caseUrl + '$'));
+  test(
+    'preserva filtros ao navegar para estudo de caso e retornar à listagem (' + lang + ')',
+    async ({ page }) => {
+      await page.goto(home);
+      await page.locator('[data-filter-category="backend"]').click();
+      await expect(page.locator('#results-count')).toContainText('2');
+      await page.locator('#estudo-queueflow .project-cover-link').click();
+      await expect(page).toHaveURL(new RegExp(caseUrl + '$'));
 
-    const backLink = page.locator('.case-back-actions a.back');
-    await expect(backLink).toHaveAttribute('href', /\?cat=backend#projetos$/);
-    await backLink.click();
-    await expect(page).toHaveURL(/\?cat=backend#projetos$/);
-    await expect(page.locator('[data-filter-category="backend"]')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('#results-count')).toContainText('2');
-  });
+      const backLink = page.locator('.case-back-actions a.back');
+      await expect(backLink).toHaveAttribute('href', /\?cat=backend#projetos$/);
+      await backLink.click();
+      await expect(page).toHaveURL(/\?cat=backend#projetos$/);
+      await expect(page.locator('[data-filter-category="backend"]')).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator('#results-count')).toContainText('2');
+    }
+  );
 
-  test('estudo de caso possui breadcrumbs, TOC, projetos relacionados, pager e JSON-LD (' + lang + ')', async ({ page }) => {
-    await page.goto(caseUrl);
+  test(
+    'estudo de caso possui breadcrumbs, TOC, projetos relacionados, pager e JSON-LD (' + lang + ')',
+    async ({ page }) => {
+      await page.goto(caseUrl);
 
-    // Breadcrumbs e retorno por categoria
-    const breadcrumb = page.locator('nav.breadcrumb');
-    await expect(breadcrumb).toBeVisible();
-    await expect(breadcrumb.locator('li')).toHaveCount(4);
-    await expect(breadcrumb.locator('[aria-current="page"]')).toHaveText('QueueFlow');
-    await expect(page.locator('.back-category')).toHaveAttribute('href', /\?cat=backend#projetos$/);
+      // Breadcrumbs e retorno por categoria
+      const breadcrumb = page.locator('nav.breadcrumb');
+      await expect(breadcrumb).toBeVisible();
+      await expect(breadcrumb.locator('li')).toHaveCount(4);
+      await expect(breadcrumb.locator('[aria-current="page"]')).toHaveText('QueueFlow');
+      await expect(page.locator('.back-category')).toHaveAttribute('href', /\?cat=backend#projetos$/);
 
-    // TOC
-    const tocLinks = page.locator('.case-toc a');
-    expect(await tocLinks.count()).toBeGreaterThanOrEqual(6);
-    const firstHref = await tocLinks.first().getAttribute('href');
-    expect(firstHref).toMatch(/^#sec-/);
-    await expect(page.locator(firstHref)).toBeAttached();
+      // TOC
+      const tocLinks = page.locator('.case-toc a');
+      expect(await tocLinks.count()).toBeGreaterThanOrEqual(6);
+      const firstHref = await tocLinks.first().getAttribute('href');
+      expect(firstHref).toMatch(/^#sec-/);
+      await expect(page.locator(firstHref)).toBeAttached();
 
-    // Projetos relacionados
-    const relatedCards = page.locator('.related-projects .related-card');
-    await expect(relatedCards).toHaveCount(3);
+      // Projetos relacionados
+      const relatedCards = page.locator('.related-projects .related-card');
+      await expect(relatedCards).toHaveCount(3);
 
-    // Navegação anterior / próximo
-    const pagerLinks = page.locator('.case-pager a');
-    await expect(pagerLinks).toHaveCount(2);
-    await pagerLinks.nth(1).click();
-    await expect(page).toHaveURL(/conferevision\/$/);
+      // Navegação anterior / próximo
+      const pagerLinks = page.locator('.case-pager a');
+      await expect(pagerLinks).toHaveCount(2);
+      await pagerLinks.nth(1).click();
+      await expect(page).toHaveURL(/conferevision\/$/);
 
-    // Dados estruturados JSON-LD (Person, BreadcrumbList e SoftwareApplication)
-    const ldScripts = await page.locator('script[type="application/ld+json"]').allTextContents();
-    expect(ldScripts.some((txt) => txt.includes('BreadcrumbList'))).toBe(true);
-    expect(ldScripts.some((txt) => txt.includes('SoftwareApplication'))).toBe(true);
-  });
+      // Dados estruturados JSON-LD (Person, BreadcrumbList e SoftwareApplication)
+      const ldScripts = await page.locator('script[type="application/ld+json"]').allTextContents();
+      expect(ldScripts.some((txt) => txt.includes('BreadcrumbList'))).toBe(true);
+      expect(ldScripts.some((txt) => txt.includes('SoftwareApplication'))).toBe(true);
+    }
+  );
 
-  test('Command Palette abre por botão e Ctrl+K, filtra, navega por teclado e fecha por Esc (' + lang + ')', async ({ page }) => {
-    await page.goto(home);
-    const trigger = page.locator('#cmdk-trigger');
-    await trigger.click();
+  test(
+    'Command Palette abre por botão e Ctrl+K, filtra, navega por teclado e fecha por Esc (' + lang + ')',
+    async ({ page }) => {
+      await page.goto(home);
+      const trigger = page.locator('#cmdk-trigger');
+      await trigger.click();
 
-    const dialog = page.locator('#cmdk-dialog');
-    await expect(dialog).toBeVisible();
-    const input = page.locator('#cmdk-input');
-    await expect(input).toBeFocused();
+      const dialog = page.locator('#cmdk-dialog');
+      await expect(dialog).toBeVisible();
+      const input = page.locator('#cmdk-input');
+      await expect(input).toBeFocused();
 
-    await input.fill('ConfereVision');
-    const firstOption = page.locator('#cmdk-results [role="option"]').first();
-    await expect(firstOption).toContainText('ConfereVision');
+      await input.fill('ConfereVision');
+      const firstOption = page.locator('#cmdk-results [role="option"]').first();
+      await expect(firstOption).toContainText('ConfereVision');
 
-    // Fecha com Escape e restaura foco ao gatilho
-    await page.keyboard.press('Escape');
-    await expect(dialog).toBeHidden();
-    await expect(trigger).toBeFocused();
+      // Fecha com Escape e restaura foco ao gatilho
+      await page.keyboard.press('Escape');
+      await expect(dialog).toBeHidden();
+      await expect(trigger).toBeFocused();
 
-    // Abre via atalho Ctrl+K e navega até o estudo de caso com Enter
-    await page.keyboard.press('Control+k');
-    await expect(dialog).toBeVisible();
-    await input.fill('ConfereVision');
-    await expect(page.locator('#cmdk-results [role="option"]').first()).toContainText('ConfereVision');
-    await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(new RegExp((lang === 'en' ? '/en' : '') + '/projetos/conferevision/$'));
-  });
+      // Abre via atalho Ctrl+K e navega até o estudo de caso com Enter
+      await page.keyboard.press('Control+k');
+      await expect(dialog).toBeVisible();
+      await input.fill('ConfereVision');
+      await expect(page.locator('#cmdk-results [role="option"]').first()).toContainText('ConfereVision');
+      await page.keyboard.press('Enter');
+      await expect(page).toHaveURL(new RegExp((lang === 'en' ? '/en' : '') + '/projetos/conferevision/$'));
+    }
+  );
 
-  test('galeria Lightbox amplia capturas, navega com teclado e distingue ilustrações (' + lang + ')', async ({ page }) => {
-    await page.goto(caseUrl);
-    const firstTrigger = page.locator('[data-lightbox-trigger]').first();
-    await firstTrigger.click();
+  test(
+    'galeria Lightbox amplia capturas, navega com teclado e distingue ilustrações (' + lang + ')',
+    async ({ page }) => {
+      await page.goto(caseUrl);
+      const firstTrigger = page.locator('[data-lightbox-trigger]').first();
+      await firstTrigger.click();
 
-    const dialog = page.locator('#lightbox-dialog');
-    await expect(dialog).toBeVisible();
-    await expect(dialog.locator('[data-lb-counter]')).toHaveText('1 / 3');
-    await expect(dialog.locator('[data-lb-badge]')).toContainText(
-      lang === 'en' ? 'Real screenshot' : 'Captura real'
-    );
+      const dialog = page.locator('#lightbox-dialog');
+      await expect(dialog).toBeVisible();
+      await expect(dialog.locator('[data-lb-counter]')).toHaveText('1 / 3');
+      await expect(dialog.locator('[data-lb-badge]')).toContainText(
+        lang === 'en' ? 'Real screenshot' : 'Captura real'
+      );
 
-    // Navegação por teclado entre capturas
-    await page.keyboard.press('ArrowRight');
-    await expect(dialog.locator('[data-lb-counter]')).toHaveText('2 / 3');
-    await page.keyboard.press('ArrowLeft');
-    await expect(dialog.locator('[data-lb-counter]')).toHaveText('1 / 3');
+      // Navegação por teclado entre capturas
+      await page.keyboard.press('ArrowRight');
+      await expect(dialog.locator('[data-lb-counter]')).toHaveText('2 / 3');
+      await page.keyboard.press('ArrowLeft');
+      await expect(dialog.locator('[data-lb-counter]')).toHaveText('1 / 3');
 
-    // Fechamento por Escape com restauração de foco
-    await page.keyboard.press('Escape');
-    await expect(dialog).toBeHidden();
-    await expect(firstTrigger).toBeFocused();
+      // Fechamento por Escape com restauração de foco
+      await page.keyboard.press('Escape');
+      await expect(dialog).toBeHidden();
+      await expect(firstTrigger).toBeFocused();
 
-    // Projeto com capa ilustrativa exibe selo explícito
-    await page.goto(cofreUrl);
-    await page.locator('[data-lightbox-trigger]').first().click();
-    await expect(dialog).toBeVisible();
-    await expect(dialog.locator('[data-lb-badge]')).toContainText(
-      lang === 'en' ? 'Illustrative representation' : 'Representação ilustrativa'
-    );
-    await page.keyboard.press('Escape');
-  });
+      // Projeto com capa ilustrativa exibe selo explícito
+      await page.goto(cofreUrl);
+      await page.locator('[data-lightbox-trigger]').first().click();
+      await expect(dialog).toBeVisible();
+      await expect(dialog.locator('[data-lb-badge]')).toContainText(
+        lang === 'en' ? 'Illustrative representation' : 'Representação ilustrativa'
+      );
+      await page.keyboard.press('Escape');
+    }
+  );
 }
 
-test('página 404 personalizada retorna HTTP 404, acessibilidade WCAG 2.1 AA e links de retorno', async ({ page }) => {
+test('Command Palette preserva o texto digitado antes de o índice de busca terminar de carregar', async ({
+  page
+}) => {
+  // Simula conexao lenta: a resposta do indice so chega depois que o visitante ja digitou.
+  let releaseIndex;
+  const indexGate = new Promise((resolve) => (releaseIndex = resolve));
+  await page.route('**/assets/search-index.json', async (route) => {
+    await indexGate;
+    await route.continue();
+  });
+
+  await page.goto('/');
+  await page.keyboard.press('Control+k');
+  await page.fill('#cmdk-input', 'PratoJ');
+
+  // Enquanto o indice nao chega: mensagem de carregamento, sem resultados e sem "nenhum resultado".
+  await expect(page.locator('#cmdk-results [role="option"]')).toHaveCount(0);
+  await expect(page.locator('#cmdk-results')).toContainText(/Carregando/);
+
+  releaseIndex();
+  await expect(page.locator('#cmdk-results [role="option"]')).toHaveCount(1);
+  await expect(page.locator('#cmdk-results [role="option"]').first()).toContainText('PratoJá');
+  await expect(page.locator('#cmdk-input')).toHaveValue('PratoJ');
+});
+
+test('página 404 personalizada retorna HTTP 404, acessibilidade WCAG 2.1 AA e links de retorno', async ({
+  page
+}) => {
   const response = await page.goto('/rota-inexistente-validacao-404');
   expect(response.status()).toBe(404);
   await expect(page.locator('h1')).toHaveCount(1);
