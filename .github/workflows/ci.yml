@@ -91,14 +91,15 @@ jobs:
       - name: Efeitos de ponteiro fino em janela real (xvfb)
         run: xvfb-run -a npm run test:pointer
       - name: Regressao visual
-        run: npm run test:visual ${{ inputs.update_snapshots == true && '--update-snapshots' || '' }}
+        # O "--" e necessario para o npm repassar a flag ao Playwright.
+        run: npm run test:visual ${{ inputs.update_snapshots == true && '-- --update-snapshots' || '' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: navegador-resultados
           path: test-results/
       - uses: actions/upload-artifact@v4
-        if: inputs.update_snapshots == true
+        if: always() && inputs.update_snapshots == true
         with:
           name: visual-referencias
           path: tests/visual/__screenshots__/

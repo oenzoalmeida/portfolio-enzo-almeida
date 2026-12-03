@@ -53,15 +53,15 @@ jobs:
               # A nota e avaliada depois, no passo seguinte, sem afrouxar o criterio.
               for attempt in 1 2 3; do
                 /tmp/lighthouse-audit/node_modules/.bin/lighthouse "http://127.0.0.1:8000/$path" "${args[@]}" --chrome-flags="--headless=new --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="lighthouse-reports/$lang-$page-$device.json" --quiet
-                if ! grep -q NO_NAVSTART "lighthouse-reports/$lang-$page-$device.json"; then break; fi
+                if node scripts/lighthouse-report.mjs ok "lighthouse-reports/$lang-$page-$device.json"; then break; fi
                 echo "NO_NAVSTART em $lang-$page-$device, tentativa $attempt; repetindo"
                 sleep 3
               done
               done
             done
           done
-          # Imprime as notas e transfere bytes; falha se houver erro de execucao ou nota abaixo de 90.
-          node --input-type=module -e 'import fs from "node:fs"; for(const f of fs.readdirSync("lighthouse-reports").filter(x=>x.endsWith(".json"))){const r=JSON.parse(fs.readFileSync("lighthouse-reports/"+f));if(r.runtimeError)throw Error(r.runtimeError.message);const scores=Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,Math.round(v.score*100)]));const bytes=r.audits["total-byte-weight"].numericValue;console.log(f,JSON.stringify(scores),"totalKB="+Math.round(bytes/1024));for(const [k,v] of Object.entries(scores))if(v<90)throw Error(f+" nota "+k+"="+v);}' | tee lighthouse-reports/scores.txt
+          # Imprime as notas e os bytes; falha em erro de execucao ou nota abaixo de 90.
+          node scripts/lighthouse-report.mjs notas lighthouse-reports 90 | tee lighthouse-reports/scores.txt
           cat lighthouse-reports/scores.txt >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
