@@ -17,6 +17,18 @@ test('efeitos: cursor ilumina cartão, inclina capa e magnetiza botão (ponteiro
   );
   expect(hit).toBe(true);
   await page.mouse.move(box.x + box.width * 0.7, box.y + 80, { steps: 4 });
+  console.log(
+    'DIAG',
+    JSON.stringify(
+      await page.evaluate(() => ({
+        fine: matchMedia('(pointer:fine)').matches,
+        anyFine: matchMedia('(any-pointer:fine)').matches,
+        hover: matchMedia('(hover:hover)').matches,
+        ua: navigator.userAgent.slice(-60),
+        mx: document.querySelector('#estudo-queueflow').style.getPropertyValue('--mx')
+      }))
+    )
+  );
   await expect.poll(() => tile.evaluate((el) => el.style.getPropertyValue('--mx'))).not.toBe('');
   const media = tile.locator('.uniform-cover-media');
   await expect.poll(() => media.evaluate((el) => el.style.getPropertyValue('--ry'))).not.toBe('');
