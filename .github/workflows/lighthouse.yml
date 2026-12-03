@@ -47,7 +47,9 @@ jobs:
           server=$!
           trap 'kill "$server" || true' EXIT
           for i in {1..20}; do curl -fsS http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
-          export CHROME_PATH="$(command -v google-chrome || command -v chromium)"
+          # A imagem atual do runner nao inclui mais google-chrome: usa o Chromium instalado pelo Playwright.
+          export CHROME_PATH="$(node -e "import('playwright').then(m => console.log(m.chromium.executablePath()))")"
+          test -x "$CHROME_PATH" || { echo "Chromium do Playwright nao encontrado: $CHROME_PATH"; exit 1; }
           npm install --prefix /tmp/lighthouse-audit --no-audit --no-fund lighthouse@12.8.2
           for lang in pt en; do
             prefix=""
