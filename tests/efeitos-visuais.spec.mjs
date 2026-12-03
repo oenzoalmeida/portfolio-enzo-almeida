@@ -11,6 +11,13 @@ test('efeitos: cursor ilumina cartão, inclina capa e magnetiza botão (ponteiro
   const hit = await page.evaluate(([x, y]) => Boolean(document.elementFromPoint(x, y)?.closest('#estudo-queueflow')), [box.x + box.width * 0.7, box.y + 80]);
   expect(hit).toBe(true);
   await page.mouse.move(box.x + box.width * 0.7, box.y + 80, { steps: 4 });
+  console.log('DIAG', JSON.stringify(await page.evaluate(() => ({
+    fine: matchMedia('(hover:hover) and (pointer:fine)').matches,
+    reduced: matchMedia('(prefers-reduced-motion:reduce)').matches,
+    mx: document.querySelector('#estudo-queueflow').style.getPropertyValue('--mx'),
+    hidden: document.hidden,
+    vis: document.visibilityState
+  }))));
   await expect.poll(() => tile.evaluate(el => el.style.getPropertyValue('--mx'))).not.toBe('');
   const media = tile.locator('.uniform-cover-media');
   await expect.poll(() => media.evaluate(el => el.style.getPropertyValue('--ry'))).not.toBe('');
