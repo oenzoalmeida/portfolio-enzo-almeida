@@ -44,12 +44,44 @@ test('galeria: lightbox abre, navega e fecha com foco restaurado', async ({ page
   await expect(trigger).toBeFocused();
 });
 
+// Diagnostico: se o evento load nao chegar, informa quais requisicoes ficaram pendentes.
+// Usado para distinguir travamento do navegador/servidor local de um defeito da pagina.
+async function gotoWithDiagnostics(page, url) {
+  const pending = new Set();
+  const track = (r) => pending.add(r.url());
+  const done = (r) => pending.delete(r.url());
+  page.on('request', track);
+  page.on('requestfinished', done);
+  page.on('requestfailed', done);
+  try {
+    return await page.goto(url);
+  } catch (e) {
+    const state = await page
+      .evaluate(() => ({
+        readyState: document.readyState,
+        imagens: [...document.images].filter((i) => !i.complete).map((i) => i.currentSrc)
+      }))
+      .catch(() => null);
+    throw new Error(
+      String(e).split('\n')[0] +
+        ' | pendentes: ' +
+        JSON.stringify([...pending]) +
+        ' | pagina: ' +
+        JSON.stringify(state)
+    );
+  } finally {
+    page.off('request', track);
+    page.off('requestfinished', done);
+    page.off('requestfailed', done);
+  }
+}
+
 test('menu, navegacao por teclado e 404', async ({ page }) => {
-  await page.goto('/');
+  await gotoWithDiagnostics(page, '/');
   await page.keyboard.press('Tab');
   const active = await page.evaluate(() => document.activeElement?.tagName);
   expect(['A', 'BUTTON', 'INPUT', 'BODY']).toContain(active);
-  const res = await page.goto('/nao-existe-cross');
+  const res = await gotoWithDiagnostics(page, '/nao-existe-cross');
   expect(res.status()).toBe(404);
   await expect(page.locator('h1')).toContainText(/não encontrada|not found/i);
 });
