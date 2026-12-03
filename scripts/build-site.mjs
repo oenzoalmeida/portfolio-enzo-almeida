@@ -22,6 +22,7 @@ import {
   generateSitemapXml
 } from './templates/feeds.mjs';
 import { coverSvg, renderCovers } from './covers.mjs';
+import { optimizeImages } from './images.mjs';
 
 function stripModuleSyntax(code) {
   return code
@@ -31,13 +32,15 @@ function stripModuleSyntax(code) {
 }
 
 function minifyCss(css) {
-  return css
-    .replace(/\/\*[\s\S]*?\*\//g, '')
-    .replace(/\s*\n\s*/g, ' ')
-    .replace(/\s*([{};:,>])\s*/g, '$1')
-    .replace(/;}/g, '}')
-    .replace(/\s{2,}/g, ' ')
-    .trim() + '\n';
+  return (
+    css
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .replace(/\s*\n\s*/g, ' ')
+      .replace(/\s*([{};:,>])\s*/g, '$1')
+      .replace(/;}/g, '}')
+      .replace(/\s{2,}/g, ' ')
+      .trim() + '\n'
+  );
 }
 
 function bundleCss() {
@@ -191,9 +194,7 @@ writeFileSync(join(output, 'assets', 'site.js'), jsStats.compacted);
 mkdirSync(join(output, 'assets', 'og'), { recursive: true });
 for (const project of projects) {
   const customSvgPath = join('assets', 'og', project.id + '.svg');
-  const svg = existsSync(customSvgPath)
-    ? readFileSync(customSvgPath, 'utf8')
-    : coverSvg(project, 'pt');
+  const svg = existsSync(customSvgPath) ? readFileSync(customSvgPath, 'utf8') : coverSvg(project, 'pt');
   const renderer = new Resvg(svg, {
     fitTo: { mode: 'width', value: 1200 },
     font: { loadSystemFonts: true, defaultFontFamily: 'DejaVu Sans' }
@@ -208,6 +209,11 @@ for (const project of projects) {
 // 6. Renderizacao das 28 capas padronizadas 1200x630 (PT-BR e EN)
 const renderedCovers = renderCovers(output, projects);
 
+// 7. Variantes AVIF/WebP responsivas das capas e capturas (os PNG originais seguem como fallback)
+const images = await optimizeImages(output, ['assets/covers', 'assets/projects'], (rel, width) =>
+  rel.startsWith(join('assets', 'covers')) ? [480, 720] : width > 1400 ? [960] : null
+);
+
 console.log(
-  `Build estático concluído: ${projects.length * 2 + 2} páginas principais, 12 páginas de acesso, 404, Style Guide, ${projects.length} imagens OG, ${renderedCovers} capas, CSS (${cssStats.count} módulos, ${cssStats.bytes} B) e JS (${jsStats.count} módulos, ${jsStats.bytes} B).`
+  `Build estático concluído: ${projects.length * 2 + 2} páginas principais, 12 páginas de acesso, 404, Style Guide, ${projects.length} imagens OG, ${renderedCovers} capas, CSS (${cssStats.count} módulos, ${cssStats.bytes} B), JS (${jsStats.count} módulos, ${jsStats.bytes} B) e ${images.variants} variantes de imagem para ${images.files} PNG (${Math.round(images.pngBytes / 1024)} KB em PNG, ${Math.round(images.variantBytes / 1024)} KB no total de variantes).`
 );

@@ -17,6 +17,7 @@ import {
   renderHead,
   renderHeader
 } from './html.mjs';
+import { COVER_SIZES, pictureHtml } from '../images.mjs';
 
 export function coverUrl(projectId, lang) {
   return `/assets/covers/${projectId}${lang === 'en' ? '-en' : ''}.png`;
@@ -38,12 +39,17 @@ export function renderProjectCard(project, lang) {
   const loc = project[lang];
   const href = t.casePrefix + project.id + '/';
   const imgUrl = coverUrl(project.id, lang);
-  const alt = coverAlt(project, lang);
   const allTechs = Array.from(new Set([...(project.tags || []), ...(project.cardTags || [])]));
 
-  const media = project.coverSource
-    ? `<img alt="${escAttr(alt)}" src="${escAttr(imgUrl)}" width="1200" height="630" loading="lazy" decoding="async"/>`
-    : `<div class="cover-illustration"><img alt="${escAttr(alt)}" src="${escAttr(imgUrl)}" width="1200" height="630" loading="lazy" decoding="async"/></div>`;
+  const picture = pictureHtml({
+    src: imgUrl,
+    alt: escAttr(coverAlt(project, lang)),
+    sizes: COVER_SIZES,
+    steps: [480, 720],
+    width: 1200,
+    height: 630
+  });
+  const responsiveMedia = project.coverSource ? picture : `<div class="cover-illustration">${picture}</div>`;
 
   const cardLinks = [`<a href="${escAttr(href)}" data-case-link>${esc(t.projectsSection.viewProject)}</a>`];
   if (project.links.repo) {
@@ -62,7 +68,7 @@ export function renderProjectCard(project, lang) {
     `<a class="project-cover-link" href="${escAttr(href)}" aria-label="${escAttr(t.projectsSection.coverAriaPrefix + project.id)}" data-case-link>`,
     '<div class="visual project-cover uniform-cover">',
     `<div class="uniform-cover-heading"><span>${esc(project.name)}</span><small>${esc(loc.coverSubtitle)}</small></div>`,
-    `<div class="uniform-cover-media">${media}</div>`,
+    `<div class="uniform-cover-media">${responsiveMedia}</div>`,
     '</div>',
     '</a>',
     '<div class="tilebody">',

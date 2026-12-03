@@ -822,6 +822,7 @@ function initLightbox() {
   const items = triggers.map((btn) => ({
     btn,
     src: btn.getAttribute('data-lightbox-src') || '',
+    webp: btn.getAttribute('data-lightbox-webp') || '',
     alt: btn.getAttribute('data-lightbox-alt') || '',
     caption: btn.getAttribute('data-lightbox-caption') || '',
     kind: btn.getAttribute('data-lightbox-kind') || 'real'
@@ -838,6 +839,16 @@ function initLightbox() {
   let currentIndex = 0;
   let lastTrigger = null;
   let touchStartX = null;
+
+  let webpSupport = null;
+
+  // Deteccao sincrona de suporte a WebP (canvas), avaliada uma unica vez.
+  const supportsWebP = () => {
+    if (webpSupport === null) {
+      webpSupport = document.createElement('canvas').toDataURL('image/webp').startsWith('data:image/webp');
+    }
+    return webpSupport;
+  };
 
   const ensureDialog = () => {
     if (dialogEl) return dialogEl;
@@ -928,7 +939,8 @@ function initLightbox() {
   const showSlide = (idx) => {
     currentIndex = (idx + items.length) % items.length;
     const item = items[currentIndex];
-    imgEl.src = item.src;
+    // Quando o navegador aceita WebP, a versao ampliada usa a variante leve em vez do PNG original.
+    imgEl.src = item.webp && supportsWebP() ? item.webp : item.src;
     imgEl.alt = item.alt;
     captionEl.textContent = item.caption || item.alt;
     badgeEl.textContent = item.kind === 'illustrative' ? copy.illustrative : copy.real;

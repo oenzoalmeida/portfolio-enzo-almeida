@@ -23,7 +23,10 @@ const globalHeaders = vercelCfg.headers.find((h) => h.source === '/(.*)')?.heade
 const cspHeader = globalHeaders.find((h) => h.key === 'Content-Security-Policy')?.value || '';
 assert.ok(cspHeader.includes("style-src 'self'"), 'CSP deve restringir style-src a self');
 assert.ok(!cspHeader.includes("'unsafe-inline'"), 'CSP nao deve conter unsafe-inline');
-assert.ok(globalHeaders.some((h) => h.key === 'Cross-Origin-Opener-Policy'), 'COOP ausente');
+assert.ok(
+  globalHeaders.some((h) => h.key === 'Cross-Origin-Opener-Policy'),
+  'COOP ausente'
+);
 
 chdir('dist');
 
@@ -89,6 +92,24 @@ for (const path of paths) {
     assert.match(tag, /\bheight="\d+"/, path + ' img sem height explicito');
   }
 
+  // Todo PNG de conteudo e entregue por <picture> com fontes AVIF e WebP, e cada variante existe em dist/.
+  const pictured = new Set();
+  for (const [, inner] of html.matchAll(/<picture>([\s\S]*?)<\/picture>/g)) {
+    assert.match(inner, /type="image\/webp"/, path + ' picture sem fonte WebP');
+    if (/\.png"/.test(inner)) {
+      assert.match(inner, /type="image\/avif"/, path + ' picture sem fonte AVIF');
+    }
+    for (const [, srcset] of inner.matchAll(/srcset="([^"]+)"/g)) {
+      for (const url of srcset.split(', ').map((s) => s.split(' ')[0])) {
+        assert.ok(existsSync('.' + url), path + ' variante de imagem ausente: ' + url);
+      }
+    }
+    for (const [, src] of inner.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)) pictured.add(src);
+  }
+  for (const [, src] of html.matchAll(/<img\b[^>]*\bsrc="([^"]+\.png)"/g)) {
+    assert.ok(pictured.has(src), path + ' PNG entregue sem <picture>: ' + src);
+  }
+
   for (const [aTag] of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)) {
     assert.match(aTag, /\brel="[^"]*noopener[^"]*"/, path + ' link _blank sem noopener');
     assert.match(aTag, /\brel="[^"]*noreferrer[^"]*"/, path + ' link _blank sem noreferrer');
@@ -111,10 +132,13 @@ for (const path of paths) {
   assert.ok(existsSync('.' + og), 'OG image ausente: ' + og);
 
   // Validar sintaxe de todos os blocos JSON-LD
-  const ldBlocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(
-    (m) => JSON.parse(m[1])
+  const ldBlocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) =>
+    JSON.parse(m[1])
   );
-  assert.ok(ldBlocks.some((b) => b['@type'] === 'Person'), path + ' JSON-LD Person ausente');
+  assert.ok(
+    ldBlocks.some((b) => b['@type'] === 'Person'),
+    path + ' JSON-LD Person ausente'
+  );
   if (path.includes('projetos/')) {
     assert.ok(
       ldBlocks.some((b) => b['@type'] === 'BreadcrumbList'),
@@ -125,7 +149,10 @@ for (const path of paths) {
       path + ' JSON-LD SoftwareApplication ausente'
     );
   } else {
-    assert.ok(ldBlocks.some((b) => b['@type'] === 'WebSite'), path + ' JSON-LD WebSite ausente');
+    assert.ok(
+      ldBlocks.some((b) => b['@type'] === 'WebSite'),
+      path + ' JSON-LD WebSite ausente'
+    );
   }
 
   // Projetos privados nunca expoem link de repositorio no <main>
@@ -212,7 +239,9 @@ for (const id of acesso) {
     const html = readFileSync(p, 'utf8');
     assert.ok(html.includes('lang="' + (en ? 'en' : 'pt-BR') + '"'), p);
     assert.ok(
-      html.includes('rel="canonical" href="https://portfolio-enzo-almeida.vercel.app/' + p.replace('index.html', '') + '"'),
+      html.includes(
+        'rel="canonical" href="https://portfolio-enzo-almeida.vercel.app/' + p.replace('index.html', '') + '"'
+      ),
       p + ' canonical'
     );
     assert.ok(
@@ -221,7 +250,9 @@ for (const id of acesso) {
         html.includes('rel="alternate" hreflang="x-default"'),
       p + ' hreflang'
     );
-    const og = html.match(/property="og:image" content="https:\/\/portfolio-enzo-almeida\.vercel\.app([^"]+)"/);
+    const og = html.match(
+      /property="og:image" content="https:\/\/portfolio-enzo-almeida\.vercel\.app([^"]+)"/
+    );
     assert.ok(og, p + ' og:image');
     assert.ok(existsSync('.' + og[1]), og[1]);
     assert.ok(html.includes((en ? '/en' : '') + '/projetos/' + id + '/'), p + ' sem link de detalhes');
@@ -257,7 +288,11 @@ for (const llmsFile of ['llms.txt', 'llms-full.txt']) {
   assert.ok(txt.includes('Zé Registra'), llmsFile);
   for (const id of ids) assert.ok(txt.includes('/projetos/' + id + '/'), `${llmsFile} sem ${id}`);
   for (const priv of privateIds) {
-    assert.doesNotMatch(txt, new RegExp(`github\\.com/oenzoalmeida/${priv}`, 'i'), `${llmsFile} vazou repo privado ${priv}`);
+    assert.doesNotMatch(
+      txt,
+      new RegExp(`github\\.com/oenzoalmeida/${priv}`, 'i'),
+      `${llmsFile} vazou repo privado ${priv}`
+    );
   }
   assert.ok(!txt.includes('\u2014'), `${llmsFile} contem travessao`);
 }
