@@ -47,7 +47,6 @@ jobs:
           server=$!
           trap 'kill "$server" || true' EXIT
           for i in {1..20}; do curl -fsS http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
-          curl -sS -o /dev/null -w "servidor local: HTTP %{http_code}\n" http://127.0.0.1:8000/
           # A imagem atual do runner nao inclui mais google-chrome: usa o Chromium instalado pelo Playwright.
           export CHROME_PATH="$(node -e "import('playwright').then(m => console.log(m.chromium.executablePath()))")"
           test -x "$CHROME_PATH" || { echo "Chromium do Playwright nao encontrado: $CHROME_PATH"; exit 1; }
@@ -61,7 +60,7 @@ jobs:
               for device in mobile desktop; do
                 args=()
                 if [ "$device" = desktop ]; then args+=(--preset=desktop); fi
-                /tmp/lighthouse-audit/node_modules/.bin/lighthouse "http://127.0.0.1:8000/$path" "${args[@]}" --chrome-flags="--headless=new --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="lighthouse-reports/$lang-$page-$device.json" --quiet || /tmp/lighthouse-audit/node_modules/.bin/lighthouse "http://127.0.0.1:8000/$path" "${args[@]}" --chrome-flags="--headless=new --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="lighthouse-reports/$lang-$page-$device.json" --verbose
+                /tmp/lighthouse-audit/node_modules/.bin/lighthouse "http://127.0.0.1:8000/$path" "${args[@]}" --chrome-flags="--headless=new --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="lighthouse-reports/$lang-$page-$device.json" --quiet
               done
             done
           done
