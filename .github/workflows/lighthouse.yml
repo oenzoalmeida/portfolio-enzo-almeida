@@ -1,4 +1,4 @@
-name: Lighthouse - auditoria do portfolio
+name: Lighthouse - desempenho e qualidade
 on:
   pull_request:
     paths:
@@ -25,20 +25,9 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm install --no-audit --no-fund
-      - run: npm run lint
-      - run: npm run test:unit
+      # Lint, testes e validacao rodam no workflow "CI": aqui apenas o build necessario para auditar.
       - run: npm run build
-      - run: npm run validate
       - run: npx playwright install --with-deps chromium
-      - run: npm test
-      - run: npm run check:demos
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: expansion-validation
-          path: |
-            test-results/
-            demo-report.json
       - name: Auditar paginas locais
         shell: bash
         run: |
@@ -60,11 +49,19 @@ jobs:
               for device in mobile desktop; do
                 args=()
                 if [ "$device" = desktop ]; then args+=(--preset=desktop); fi
+              # NO_NAVSTART e uma falha intermitente de gravacao do rastro no runner (não do site): ate 3 tentativas por pagina.
+              # A nota e avaliada depois, no passo seguinte, sem afrouxar o criterio.
+              for attempt in 1 2 3; do
                 /tmp/lighthouse-audit/node_modules/.bin/lighthouse "http://127.0.0.1:8000/$path" "${args[@]}" --chrome-flags="--headless=new --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="lighthouse-reports/$lang-$page-$device.json" --quiet
+                if node scripts/lighthouse-report.mjs ok "lighthouse-reports/$lang-$page-$device.json"; then break; fi
+                echo "NO_NAVSTART em $lang-$page-$device, tentativa $attempt; repetindo"
+                sleep 3
+              done
               done
             done
           done
-          node --input-type=module -e 'import fs from "node:fs"; for(const f of fs.readdirSync("lighthouse-reports").filter(x=>x.endsWith(".json"))){const r=JSON.parse(fs.readFileSync("lighthouse-reports/"+f));if(r.runtimeError)throw Error(r.runtimeError.message);console.log(f,JSON.stringify(Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,Math.round(v.score*100)]))));}' | tee lighthouse-reports/scores.txt
+          # Imprime as notas e os bytes; falha em erro de execucao ou nota abaixo de 90.
+          node scripts/lighthouse-report.mjs notas lighthouse-reports 90 | tee lighthouse-reports/scores.txt
           cat lighthouse-reports/scores.txt >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()

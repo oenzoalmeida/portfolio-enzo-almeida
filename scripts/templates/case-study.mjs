@@ -1,6 +1,4 @@
 // Template reutilizavel para as 28 paginas de estudos de caso (PT-BR e EN).
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { categories, siteConfig, translations } from '../../content/site.mjs';
 import { getRelatedProjects } from '../../assets/js/core/related.mjs';
 import {
@@ -13,23 +11,8 @@ import {
   renderHeader,
   slugify
 } from './html.mjs';
+import { ASIDE_COVER_SIZES, SCREENSHOT_SIZES, pictureHtml } from '../images.mjs';
 import { coverAlt, coverUrl } from './home.mjs';
-
-const pngDimCache = new Map();
-
-function readPngDimensions(relSrc) {
-  if (pngDimCache.has(relSrc)) return pngDimCache.get(relSrc);
-  const localPath = join('.', relSrc.replace(/^\//, ''));
-  let dims = null;
-  if (existsSync(localPath)) {
-    const buf = readFileSync(localPath);
-    if (buf.length >= 24 && buf.subarray(0, 8).toString('hex') === '89504e470d0a1a0a') {
-      dims = { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
-    }
-  }
-  pngDimCache.set(relSrc, dims);
-  return dims;
-}
 
 export function renderCaseStudyPage(project, allProjects, lang) {
   const t = translations[lang];
@@ -196,12 +179,11 @@ export function renderCaseStudyPage(project, allProjects, lang) {
 
   const screenshotsHtml = (loc.screenshots || [])
     .map((shot, idx) => {
-      const dims = readPngDimensions(shot.src);
-      const dimAttrs = dims ? ` width="${dims.width}" height="${dims.height}"` : '';
+      const webp = shot.src.replace(/\.png$/, '.webp');
       return [
         '<figure class="screenshot">',
-        `<button type="button" class="screenshot-trigger" data-lightbox-trigger data-lightbox-index="${idx}" data-lightbox-src="${escAttr(shot.src)}" data-lightbox-alt="${escAttr(shot.alt)}" data-lightbox-caption="${escAttr(shot.caption)}" data-lightbox-kind="real" aria-label="${escAttr(cs.galleryZoomHint + ': ' + shot.alt)}">`,
-        `<img alt="${escAttr(shot.alt)}" src="${escAttr(shot.src)}"${dimAttrs} loading="lazy" decoding="async"/>`,
+        `<button type="button" class="screenshot-trigger" data-lightbox-trigger data-lightbox-index="${idx}" data-lightbox-src="${escAttr(shot.src)}" data-lightbox-webp="${escAttr(webp)}" data-lightbox-alt="${escAttr(shot.alt)}" data-lightbox-caption="${escAttr(shot.caption)}" data-lightbox-kind="real" aria-label="${escAttr(cs.galleryZoomHint + ': ' + shot.alt)}">`,
+        pictureHtml({ src: shot.src, alt: escAttr(shot.alt), sizes: SCREENSHOT_SIZES, steps: [960] }),
         `<span class="screenshot-zoom-hint" aria-hidden="true">${esc(cs.galleryZoomHint)} ⤢</span>`,
         '</button>',
         `<figcaption>${esc(shot.caption)}</figcaption>`,
@@ -266,7 +248,7 @@ export function renderCaseStudyPage(project, allProjects, lang) {
     .join('');
 
   const asideCoverHtml = loc.hasAsideCover
-    ? `<figure class="aside-cover"><button type="button" class="screenshot-trigger" data-lightbox-trigger data-lightbox-index="0" data-lightbox-src="${escAttr(coverUrl(project.id, lang))}" data-lightbox-alt="${escAttr(coverAlt(project, lang))}" data-lightbox-caption="${escAttr(coverAlt(project, lang))}" data-lightbox-kind="illustrative" aria-label="${escAttr(cs.galleryZoomHint + ': ' + coverAlt(project, lang))}"><img alt="${escAttr(coverAlt(project, lang))}" src="${escAttr(coverUrl(project.id, lang))}" width="1200" height="630" loading="lazy" decoding="async"/><span class="screenshot-zoom-hint" aria-hidden="true">${esc(cs.galleryIllustrativeBadge)} ⤢</span></button></figure>`
+    ? `<figure class="aside-cover"><button type="button" class="screenshot-trigger" data-lightbox-trigger data-lightbox-index="0" data-lightbox-src="${escAttr(coverUrl(project.id, lang))}" data-lightbox-alt="${escAttr(coverAlt(project, lang))}" data-lightbox-caption="${escAttr(coverAlt(project, lang))}" data-lightbox-kind="illustrative" aria-label="${escAttr(cs.galleryZoomHint + ': ' + coverAlt(project, lang))}">${pictureHtml({ src: coverUrl(project.id, lang), alt: escAttr(coverAlt(project, lang)), sizes: ASIDE_COVER_SIZES, steps: [480], width: 1200, height: 630 })}<span class="screenshot-zoom-hint" aria-hidden="true">${esc(cs.galleryIllustrativeBadge)} ⤢</span></button></figure>`
     : '';
 
   const asideHtml = `<aside><h3>${esc(cs.asideTitle)}</h3>${asideBlocksHtml}${asideCoverHtml}</aside>`;

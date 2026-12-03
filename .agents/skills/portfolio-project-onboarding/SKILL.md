@@ -14,7 +14,7 @@ Permitir a inclusão de novos projetos no portfólio com o mínimo de alteraçõ
 
 ## Procedimento
 1. Confirme antes se o projeto é público ou privado (`isPrivate: true|false`) e se possui autorização para capturas reais. Se não houver captura autorizada, defina `coverSource: null` para gerar capa ilustrativa identificada.
-2. Caso existam capturas reais autorizadas, limpe metadados EXIF/texto, otimize os arquivos PNG e salve em `assets/projects/<slug>/`.
+2. Caso existam capturas reais autorizadas, limpe metadados EXIF/texto e salve os arquivos PNG em `assets/projects/<slug>/`. Não gere WebP/AVIF à mão: o build cria as variantes responsivas (`scripts/images.mjs`).
 3. Adicione uma única entrada estruturada em `content/projects.mjs` contendo:
    - Identificação (`id` em kebab-case, `name`, `group`, `category`, `applicationCategory`, `accent`, `isPrivate`, `hasCompactAccess`, `coverSource`, `appAccess`).
    - `links` (`repo` e `live`/`liveLabel` apenas se público; `null` se privado).
@@ -25,16 +25,18 @@ Permitir a inclusão de novos projetos no portfólio com o mínimo de alteraçõ
 6. Execute `npm run build` para gerar automaticamente:
    - Cartões em `index.html` e `en/index.html`;
    - Páginas `projetos/<slug>/index.html` e `en/projetos/<slug>/index.html`;
-   - Capas `assets/covers/<slug>.png` e `<slug>-en.png` (1200x630);
+   - Capas `assets/covers/<slug>.png` e `<slug>-en.png` (1200x630), com variantes AVIF/WebP em 480, 720 e 1200 px;
    - Imagem OG `assets/og/<slug>.png` (1200x630);
+   - Variantes AVIF/WebP das capturas em `dist/assets/projects/<slug>/` (960 px e original);
    - Entradas atualizadas em `sitemap.xml`, `llms.txt`, `llms-full.txt` e `assets/search-index.json`.
 7. Atualize as contagens esperadas nos testes se o total de projetos ou grupos mudar (consulte `docs/adding-projects.md`).
 
 ## Referências
 - `content/projects.mjs`, `content/site.mjs`, `content/schema.mjs`
 - `docs/adding-projects.md`
-- `scripts/build-site.mjs`, `scripts/covers.mjs`
+- `scripts/build-site.mjs`, `scripts/images.mjs`, `scripts/covers.mjs`
 
 ## Validações obrigatórias
 - `npm run test:unit` (valida schema e paridade PT/EN da nova entrada).
 - `npm run build`, `npm run validate` e `npm test`.
+- Se o projeto entrar no currículo, adicione-o em `scripts/resume-data.mjs` e rode `npm run test:unit` (consistência currículo x site) e `npm run resumes`.

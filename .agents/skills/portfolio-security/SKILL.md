@@ -23,6 +23,8 @@ Manter postura de segurança proporcional e rigorosa para a arquitetura estátic
 6. Garanta que projetos privados (`pentefino`, `mountrack`, `dona-joana`, `cofre`, `devjourney`) nunca exponham URLs de repositórios privados ou ambientes internos, mantendo o PenteFino restrito às informações técnicas autorizadas.
 7. Mantenha permissões mínimas (`permissions: contents: read`) nos workflows do GitHub Actions, `persist-credentials: false` no checkout, `.github/dependabot.yml` e `.github/workflows/codeql.yml` ativos.
 8. Nunca execute testes invasivos em aplicações externas nem altere sistemas individuais ou visibilidade de repositórios.
+9. O emprego `seguranca` do workflow `ci.yml` roda a varredura de segredos (gitleaks, sobre o histórico completo) e gera o SBOM CycloneDX das dependências (artefato `sbom`) a cada push e Pull Request. Um achado de segredo é bloqueante: remova o segredo do histórico e revogue a credencial, não apenas do commit.
+10. `sharp` é dependência de desenvolvimento usada apenas no build. Nenhum código de dependência roda no navegador do visitante.
 
 ## Referências
 - `vercel.json`

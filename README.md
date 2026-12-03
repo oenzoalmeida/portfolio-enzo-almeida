@@ -37,9 +37,13 @@ Acesse http://127.0.0.1:8000 (ou http://127.0.0.1:8000/style-guide/ para o catá
 - `npm run lint`: executa ESLint nos módulos de conteúdo, scripts, JavaScript e testes.
 - `npm run format:check`: verifica formatação com Prettier.
 - `npm run test:unit`: executa testes unitários nativos (`node --test`) da lógica pura.
-- `npm test`: executa a suíte Playwright em desktop e mobile (funcional, teclado, Command Palette, Lightbox, 404, sem JavaScript, redução de movimento e acessibilidade WCAG 2.1 AA com `axe-core`).
+- `npm test`: executa a suíte Playwright em desktop, tablet e mobile (funcional, teclado, Command Palette, Lightbox, 404, sem JavaScript, redução de movimento e acessibilidade WCAG 2.1 AA com `axe-core`).
+- `npm run test:cross`: fluxo principal em Firefox e WebKit.
+- `npm run test:pointer`: efeito de ponteiro fino em janela real (`xvfb-run -a` no Linux).
+- `npm run test:visual`: regressão visual com referências versionadas em `tests/visual/__screenshots__/` (ver `docs/testing.md`).
 - `npm run resumes`: regenera os quatro PDFs profissionais a partir de `scripts/resume-data.mjs`.
 - `npm run check:demos`: verifica disponibilidade das demonstrações externas (gera `demo-report.json` separadamente sem reprovar o build do portfólio).
+- `npm run check:production`: verifica a produção publicada (sitemap, links internos, ativos e cabeçalhos de segurança).
 
 ## Documentação técnica
 

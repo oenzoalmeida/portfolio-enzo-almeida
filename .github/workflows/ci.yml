@@ -1,4 +1,4 @@
-name: Validar portfólio estático
+name: CI - qualidade, navegadores e seguranca
 on:
   push:
     branches: [main]
@@ -6,10 +6,19 @@ on:
   schedule:
     - cron: '0 8 * * 1'
   workflow_dispatch:
+    inputs:
+      update_snapshots:
+        description: 'Regenerar as referencias visuais (tests/visual/__screenshots__)'
+        type: boolean
+        default: false
 permissions:
   contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
-  validate:
+  qualidade:
+    name: Estatico (lint, unitarios, build, validacao, demos)
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -23,24 +32,83 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm audit --omit=dev --audit-level=high
       - run: npm run lint
+      - run: npm run format:check
       - run: npm run test:unit
       - run: npm run build
       - run: npm run validate
-      - run: npx playwright install --with-deps chromium
-      - run: npm test
+      - run: npm run check:demos
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: browser-audit
+          name: demo-link-report
+          path: demo-report.json
+
+  seguranca:
+    name: Segredos e SBOM
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          # Historico completo: a varredura de segredos cobre todos os commits, nao so o diff.
+          fetch-depth: 0
+      - name: Varredura de segredos (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - name: SBOM (CycloneDX)
+        run: npx --yes @cyclonedx/cyclonedx-npm --output-format JSON --output-file sbom.cdx.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: sbom.cdx.json
+
+  navegadores:
+    name: Navegadores (Chromium, Firefox, WebKit) e regressao visual
+    needs: qualidade
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Suite completa (desktop, tablet, celular)
+        run: npm test
+      - name: Fluxo principal em Firefox e WebKit
+        run: npm run test:cross
+      - name: Efeitos de ponteiro fino em janela real (xvfb)
+        run: xvfb-run -a npm run test:pointer
+      - name: Regressao visual
+        # O "--" e necessario para o npm repassar a flag ao Playwright.
+        run: npm run test:visual ${{ inputs.update_snapshots == true && '-- --update-snapshots' || '' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: navegador-resultados
           path: test-results/
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: always() && inputs.update_snapshots == true
         with:
-          name: static-site
-          path: dist/
-  demo-links:
+          name: visual-referencias
+          path: tests/visual/__screenshots__/
+
+  producao:
+    name: Producao (links e demos publicos)
+    if: github.event_name == 'schedule'
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -49,8 +117,11 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/check-demos.mjs
+      - run: node scripts/check-production.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: demo-link-report
-          path: demo-report.json
+          name: producao-relatorio
+          path: |
+            demo-report.json
+            production-report.json

@@ -30,18 +30,31 @@ for (const prefix of ['', '/en']) {
       await expect(cover.locator('.uniform-cover-media')).toBeVisible();
       const im = cover.locator('img');
       await expect(im).toHaveCount(1);
-      await im.evaluate((i) => i.complete || new Promise((r) => { i.onload = i.onerror = r; }));
+      await im.evaluate(
+        (i) =>
+          i.complete ||
+          new Promise((r) => {
+            i.onload = i.onerror = r;
+          })
+      );
       const m = await im.evaluate((i) => ({
         loaded: i.naturalWidth > 0,
         w: i.clientWidth,
         h: i.clientHeight,
         nw: i.naturalWidth,
-        nh: i.naturalHeight
+        nh: i.naturalHeight,
+        // Bytes realmente transferidos pela variante escolhida pelo navegador.
+        bytes: performance.getEntriesByName(i.currentSrc)[0]?.transferSize ?? 0
       }));
       expect(m.loaded).toBe(true);
-      expect(m.nw).toBe(1200);
-      expect(m.nh).toBe(630);
+      // Proporcao original 1200x630 preservada em qualquer variante responsiva.
+      expect(Math.abs(m.nw / m.nh - 1200 / 630)).toBeLessThan(0.01);
       expect(Math.abs(m.w / m.h - 1200 / 630)).toBeLessThan(0.03);
+      // Nitidez: a variante entregue tem ao menos 1 pixel por pixel CSS (independe da densidade da tela).
+      expect(m.nw).toBeGreaterThanOrEqual(m.w);
+      // Variante moderna (AVIF/WebP), nunca o PNG de 1200 px original.
+      expect(m.bytes).toBeGreaterThan(0);
+      expect(m.bytes).toBeLessThan(120 * 1024);
       expect(m.w).toBeGreaterThan(250);
       expect(
         await cover.evaluate((e) => ({
@@ -67,7 +80,10 @@ for (const prefix of ['', '/en']) {
       expect(await article.locator('h2').count()).toBeGreaterThanOrEqual(6);
       await expect(article.locator('.evidence')).toHaveCount(1);
       await expect(
-        article.getByRole('heading', { name: prefix ? 'Main features' : 'Principais funcionalidades', exact: true })
+        article.getByRole('heading', {
+          name: prefix ? 'Main features' : 'Principais funcionalidades',
+          exact: true
+        })
       ).toHaveCount(1);
       if (privateIds.includes(id)) {
         await expect(page.locator('main a[href*="github.com/oenzoalmeida/"]')).toHaveCount(0);
@@ -76,7 +92,9 @@ for (const prefix of ['', '/en']) {
   });
 }
 
-test('Style Guide interno (/style-guide/): noindex, acessibilidade WCAG 2.1 AA e layout limpo', async ({ page }, info) => {
+test('Style Guide interno (/style-guide/): noindex, acessibilidade WCAG 2.1 AA e layout limpo', async ({
+  page
+}, info) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/style-guide/');
@@ -94,7 +112,9 @@ test('Style Guide interno (/style-guide/): noindex, acessibilidade WCAG 2.1 AA e
   expect(audit.violations.map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.target) }))).toEqual([]);
 });
 
-test('segurança CSP estrita (sem unsafe-inline) e feeds públicos (llms.txt, robots.txt, sitemap.xml)', async ({ page }) => {
+test('segurança CSP estrita (sem unsafe-inline) e feeds públicos (llms.txt, robots.txt, sitemap.xml)', async ({
+  page
+}) => {
   const cspErrors = [];
   page.on('console', (msg) => {
     if (msg.type() === 'error' && /content security policy/i.test(msg.text())) {

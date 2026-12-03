@@ -3,5 +3,8 @@ dist/
 test-results/
 playwright-report/
 demo-report.json
+production-report.json
+lighthouse-reports/
+sbom.cdx.json
 .vercel
 .env*
