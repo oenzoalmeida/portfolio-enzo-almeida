@@ -10,7 +10,7 @@ const ids = [
   'queueflow',
   'conferevision',
   'eventpass',
-  'pratoja',
+  'ledgerflow',
   'autociclo',
   'taskflow',
   'sistema-estoque',

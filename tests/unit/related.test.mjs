@@ -12,6 +12,6 @@ test('getRelatedProjects retorna projetos distintos, deterministicos e relevante
   }
 
   const queueflowRelated = getRelatedProjects(projectsById.queueflow, projects, 3).map((p) => p.id);
-  assert.ok(queueflowRelated.includes('pratoja'), 'QueueFlow deve relacionar PratoJa (backend + Java/Spring Boot)');
+  assert.ok(queueflowRelated.includes('ledgerflow'), 'QueueFlow deve relacionar LedgerFlow (backend + Java/Spring Boot)');
   assert.ok(queueflowRelated.includes('pentefino'), 'QueueFlow deve relacionar PenteFino (Java/Spring Boot/React)');
 });
