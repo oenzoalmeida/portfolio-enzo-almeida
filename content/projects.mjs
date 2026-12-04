@@ -2949,7 +2949,7 @@ export const projects = [
     "applicationCategory": "EducationalApplication",
     "accent": "#fbbf24",
     "isPrivate": false,
-    "hasCompactAccess": false,
+    "hasCompactAccess": true,
     "coverSource": "devjourney/02-trilhas.png",
     "appAccess": true,
     "links": {
