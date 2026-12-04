@@ -22,8 +22,8 @@ test('searchEntries ranqueia correspondencias exatas acima de parciais e ignora 
   const defaults = searchEntries(pt, '');
   assert.equal(defaults.length, 10);
 
-  const prato = searchEntries(pt, 'pratoja');
-  assert.equal(prato[0].title, 'PratoJá');
+  const prato = searchEntries(pt, 'ledgerflow');
+  assert.equal(prato[0].title, 'LedgerFlow');
 
   const spring = searchEntries(pt, 'Spring Boot');
   assert.ok(spring.some((e) => e.type === 'tech' && e.title === 'Spring Boot'));
