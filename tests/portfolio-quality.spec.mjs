@@ -17,7 +17,7 @@ const ids = [
   'consumo-energia',
   'calculadora-python'
 ];
-const privateIds = ['pentefino', 'mountrack', 'dona-joana', 'cofre', 'devjourney'];
+const privateIds = ['pentefino', 'mountrack', 'dona-joana', 'cofre'];
 
 for (const prefix of ['', '/en']) {
   test('uniform cover frames ' + prefix, async ({ page }) => {
@@ -55,7 +55,7 @@ for (const prefix of ['', '/en']) {
       ).toMatchObject({ ok: true });
     }
     await expect(covers.locator('img')).toHaveCount(14);
-    await expect(covers.locator('.cover-illustration')).toHaveCount(2);
+    await expect(covers.locator('.cover-illustration')).toHaveCount(1);
   });
 
   test('case study structure ' + prefix, async ({ page }) => {

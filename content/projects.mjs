@@ -2948,228 +2948,312 @@ export const projects = [
     "category": "web",
     "applicationCategory": "EducationalApplication",
     "accent": "#fbbf24",
-    "isPrivate": true,
+    "isPrivate": false,
     "hasCompactAccess": false,
-    "coverSource": null,
-    "appAccess": false,
+    "coverSource": "devjourney/02-trilhas.png",
+    "appAccess": true,
     "links": {
-      "repo": null,
-      "live": null,
-      "liveLabel": null
+      "repo": "https://github.com/oenzoalmeida/devjourney",
+      "live": "https://devjourney-app.netlify.app",
+      "liveLabel": {
+        "pt": "Acessar aplicação",
+        "en": "Open application"
+      }
     },
     "cardTags": [
       "HTML",
       "CSS",
-      "JavaScript"
+      "JavaScript",
+      "PWA"
     ],
     "tags": [
       "HTML",
       "CSS",
-      "JavaScript"
+      "JavaScript",
+      "Python",
+      "PWA"
     ],
     "pt": {
       "coverSubtitle": "Aprendizado interativo",
-      "status": "Código-fonte privado",
+      "status": null,
       "tagline": "Aprendizado interativo",
-      "summary": "Protótipo educacional com missões, desafios e terminal simulado.",
-      "metaDesc": "Protótipo educacional com missões, desafios e terminal simulado.",
-      "ogDesc": "Protótipo educacional com missões, desafios e laboratório interativo.",
+      "summary": "Plataforma educacional gratuita com 12 trilhas e 60 desafios de programação e Ciência da Computação, com correção automática e execução real no navegador.",
+      "metaDesc": "Plataforma educacional gratuita com 12 trilhas e 60 desafios de programação e Ciência da Computação, com correção automática e execução real no navegador.",
+      "ogDesc": "Plataforma educacional gratuita com trilhas, desafios corrigidos na hora, laboratórios e visualizadores. Tudo roda no navegador, sem conta e offline.",
       "eyebrow": "Aprendizado interativo · ESTUDO DE CASO",
-      "lead": "Protótipo educacional com missões, desafios e laboratório interativo.",
+      "lead": "Plataforma educacional gratuita e estática para aprender programação e Ciência da Computação praticando: 12 trilhas, 60 desafios com correção automática, laboratórios e visualizadores, tudo no navegador.",
       "sections": [
         {
           "heading": "O desafio",
           "paragraphs": [
-            "Explorar formas interativas de aprender conceitos de tecnologia."
+            "Ensinar programação e Ciência da Computação com prática real, sem exigir conta, instalação ou servidor, e sem enviar o código do estudante para lugar nenhum."
           ]
         },
         {
           "heading": "A solução",
           "paragraphs": [
-            "Cinco missões educativas, pontuação e progresso local. O laboratório simula comandos, sem executar código real."
+            "Plataforma estática com 12 trilhas e 60 desafios com correção automática. JavaScript, Python e SQL rodam de verdade no navegador, em workers isolados, com laboratórios guiados e visualizadores de algoritmos."
           ]
         },
         {
           "heading": "Arquitetura",
           "paragraphs": [
-            "Aplicação web com tecnologias nativas do navegador."
+            "Aplicação estática sem backend. Os interpretadores rodam em Web Workers com WebAssembly (Pyodide para Python, sql.js para SQLite), o progresso fica no navegador e o app abre offline depois do primeiro acesso."
           ],
           "flow": [
             "HTML / CSS",
             "JavaScript",
+            "Web Workers",
+            "WebAssembly",
+            "Service Worker",
             "localStorage"
           ]
         },
         {
           "heading": "Principais funcionalidades",
           "items": [
-            "Cinco missões educativas com desafios em etapas.",
-            "Laboratório interativo com comandos simulados.",
-            "Pontuação XP, progresso local e navegação por teclado."
+            "12 trilhas e 60 desafios com correção automática, dicas progressivas e pontuação em XP.",
+            "Execução real de JavaScript, Python e SQL no navegador, em workers sem acesso à rede.",
+            "Laboratórios de Git, terminal, processos, memória, redes e HTML, com distintivos que separam execução real de simulação.",
+            "Visualizadores de algoritmos (Dijkstra, ordenações e árvores) e versão instalável que funciona offline."
           ]
         },
         {
           "heading": "Decisões técnicas e limitações",
           "items": [
-            "A implementação utiliza recursos nativos do navegador, sem backend ou dependências externas.",
-            "O terminal é simulado e não executa comandos reais nem código Python ou SQL.",
-            "O progresso fica no dispositivo e não é sincronizado entre navegadores."
+            "Sem conta nem backend: o progresso fica no dispositivo e não é sincronizado entre navegadores.",
+            "Os laboratórios de terminal, Git, redes e sistemas operacionais são simulações didáticas, sempre identificadas como tal.",
+            "Os runtimes de Python e SQL são versionados no repositório e conferidos por SHA-256 na build, sem downloads externos.",
+            "CSP estrita: os workers de execução não têm acesso à rede e a pré-visualização de HTML do estudante é sanitizada e isolada em iframe."
           ]
         }
       ],
       "evidence": {
         "paragraphs": [
-          "O README identifica o estado de protótipo e a necessidade de testes completos de navegador e acessibilidade. Não há demonstração pública autorizada."
+          "Release v1.0.0 publicado com CI verde no GitHub Actions. Nesta rodada, a suíte completa rodou contra a URL pública: 60 desafios resolvidos de ponta a ponta, testes de segurança (worker sem rede, pré-visualização hostil sem vazamentos, importação maliciosa sanitizada), modo offline, matriz de layout de 320 a 1920 px, acessibilidade e desempenho, em Chromium e WebKit, sem falhas."
         ]
       },
-      "screenshots": [],
-      "asideBlocks": [
+      "screenshots": [
         {
-          "type": "note",
-          "text": "Código-fonte privado. Esta página não disponibiliza demonstração pública."
+          "src": "/assets/projects/devjourney/01-home.png",
+          "alt": "Página inicial do DevJourney com o botão de começar e os cartões de apresentação",
+          "caption": "Captura real da versão publicada."
+        },
+        {
+          "src": "/assets/projects/devjourney/03-desafio.png",
+          "alt": "Desafio de quiz do DevJourney com enunciado, alternativas e botão de responder",
+          "caption": "Captura real da versão publicada."
+        },
+        {
+          "src": "/assets/projects/devjourney/04-viz-dijkstra.png",
+          "alt": "Visualizador do algoritmo de Dijkstra com um grafo de sete vértices e controles de execução",
+          "caption": "Captura real da versão publicada."
         }
       ],
-      "hasAsideCover": true,
+      "asideBlocks": [
+        {
+          "type": "link",
+          "variant": "main",
+          "href": "https://devjourney-app.netlify.app",
+          "label": "Acessar aplicação"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
+          "href": "https://github.com/oenzoalmeida/devjourney",
+          "label": "Ver código no GitHub"
+        }
+      ],
+      "hasAsideCover": false,
       "caseStudy": {
-        "ctx": "Protótipo de jogo educativo para aprender tecnologia em missões curtas, com um laboratório de terminal guiado.",
+        "ctx": "Aprender a programar exige prática, mas ambientes de execução costumam pedir instalação, conta ou um servidor que receba o código do estudante. O DevJourney leva a prática para o navegador, com privacidade por desenho.",
         "flow": [
-          "Escolher missão",
-          "Desafio em etapas",
-          "Terminal simulado",
-          "XP e progresso local"
+          "Escolher trilha",
+          "Desafio com dicas progressivas",
+          "Execução e correção automática",
+          "XP, conquistas e progresso local"
         ],
         "rules": [
-          "Cinco missões com desafios em etapas e pontuação em XP.",
-          "O laboratório usa comandos simulados. Nada executa no sistema nem roda Python ou SQL real."
+          "12 trilhas com 60 desafios corrigidos na hora, com dicas progressivas e pontuação em XP.",
+          "JavaScript, Python e SQL executam de verdade em workers isolados; os demais laboratórios são simulações identificadas.",
+          "Nenhum dado sai do navegador: sem conta, sem servidor e sem envio de código."
         ],
         "challenges": [
           [
-            "Ensinar linha de comando sem risco.",
-            "Terminal simulado, que valida respostas sem executar comandos."
+            "Executar código do estudante com segurança.",
+            "Workers dedicados com CSP própria e sem acesso à rede, e pré-visualização de HTML sanitizada em iframe isolado."
           ],
           [
-            "Manter o protótipo simples.",
-            "Sem dependências externas, backend ou conta: progresso salvo em localStorage."
+            "Distribuir Python e SQL sem backend.",
+            "Pyodide e sql.js em WebAssembly, versionados no repositório e conferidos por SHA-256 na build."
+          ],
+          [
+            "Funcionar sem internet.",
+            "Service Worker com pré-cache do app inteiro e cache sob demanda dos runtimes."
           ]
         ],
         "security": [
-          "Nenhum dado sai do navegador: o progresso fica no armazenamento local."
+          "Nenhum dado sai do navegador: o progresso fica no armazenamento local.",
+          "CSP estrita por página, COOP same-origin, nosniff e Permissions-Policy restritiva, aplicados pela hospedagem via arquivo de cabeçalhos.",
+          "Testes de segurança com navegador real confirmam que o worker não emite nenhuma requisição externa e que a pré-visualização bloqueia scripts, handlers e recursos remotos."
         ],
         "tests": [
-          "Cinco scripts de teste em Node (tests, tests-code, tests-languages, tests-selfhost e audit-tests). Existência confirmada pela listagem do repositório; os testes não foram executados nesta auditoria. O README lista a revisão funcional e de acessibilidade no navegador como pendência."
+          "CI no GitHub Actions verde no commit do release v1.0.0.",
+          "Nesta rodada, a suíte completa rodou contra a URL pública em Chromium e WebKit: 60 desafios de ponta a ponta, segurança, offline, layout em 6 larguras, acessibilidade (teclado, contraste, temas) e desempenho real de rede, sem falhas.",
+          "Verificação HTTP da hospedagem: 17 checagens de cabeçalhos, tipos MIME de WebAssembly e políticas de cache, todas aprovadas."
         ],
         "learn": [
-          "Simular o ambiente permite ensinar sem expor o usuário a execução arbitrária."
+          "WebAssembly permite ensinar com execução real sem abrir mão da privacidade.",
+          "CSP bem aplicada transforma o navegador em ambiente de execução isolado, sem servidor."
         ],
-        "status": "Protótipo v0.5 em desenvolvimento, com código privado. Sem sincronização entre dispositivos. Evoluir para execução real exigiria ambientes isolados.",
+        "status": "Versão 1.0.0 publicada, com código aberto e demonstração pública no ar. O progresso não é sincronizado entre dispositivos.",
         "avail": [
-          "Privado",
-          "Não divulgada",
+          "Público",
+          "Acesso livre, sem conta",
           "Disponível",
-          "Protótipo em desenvolvimento"
+          "Publicado"
         ]
       }
     },
     "en": {
       "coverSubtitle": "Interactive learning",
-      "status": "Private source code",
+      "status": null,
       "tagline": "Interactive learning",
-      "summary": "Educational prototype with missions, challenges and a simulated terminal.",
-      "metaDesc": "Educational prototype with missions, challenges and a simulated terminal.",
-      "ogDesc": "Educational prototype with missions, challenges and an interactive lab.",
+      "summary": "Free educational platform with 12 tracks and 60 programming and Computer Science challenges, with automatic grading and real in-browser execution.",
+      "metaDesc": "Free educational platform with 12 tracks and 60 programming and Computer Science challenges, with automatic grading and real in-browser execution.",
+      "ogDesc": "Free educational platform with tracks, instantly graded challenges, labs and visualizers. Everything runs in the browser, with no account and offline.",
       "eyebrow": "Interactive learning · CASE STUDY",
-      "lead": "Educational prototype with missions, challenges and an interactive lab.",
+      "lead": "Free static educational platform for learning programming and Computer Science by doing: 12 tracks, 60 challenges with automatic grading, labs and visualizers, all in the browser.",
       "sections": [
         {
           "heading": "The challenge",
           "paragraphs": [
-            "Explore interactive approaches to learning technology concepts."
+            "Teach programming and Computer Science with real practice, without requiring an account, installation or a server, and without sending the student's code anywhere."
           ]
         },
         {
           "heading": "The solution",
           "paragraphs": [
-            "Five educational missions, points and local progress. The lab simulates commands without executing real code."
+            "A static platform with 12 tracks and 60 automatically graded challenges. JavaScript, Python and SQL run for real in the browser, inside isolated workers, with guided labs and algorithm visualizers."
           ]
         },
         {
           "heading": "Architecture",
           "paragraphs": [
-            "Web application built with native browser technologies."
+            "Static application with no backend. The interpreters run in Web Workers with WebAssembly (Pyodide for Python, sql.js for SQLite), progress stays in the browser and the app opens offline after the first visit."
           ],
           "flow": [
             "HTML / CSS",
             "JavaScript",
+            "Web Workers",
+            "WebAssembly",
+            "Service Worker",
             "localStorage"
           ]
         },
         {
           "heading": "Main features",
           "items": [
-            "Five educational missions with staged challenges.",
-            "Interactive laboratory with simulated commands.",
-            "XP scoring, local progress and keyboard navigation."
+            "12 tracks and 60 challenges with automatic grading, progressive hints and XP scoring.",
+            "Real execution of JavaScript, Python and SQL in the browser, in workers with no network access.",
+            "Git, terminal, processes, memory, networking and HTML labs, with badges that separate real execution from simulation.",
+            "Algorithm visualizers (Dijkstra, sorting and trees) and an installable version that works offline."
           ]
         },
         {
           "heading": "Technical decisions and limitations",
           "items": [
-            "The implementation uses native browser features without a backend or external dependencies.",
-            "The terminal is simulated and does not execute real commands or Python or SQL code.",
-            "Progress stays on the device and is not synchronized across browsers."
+            "No account and no backend: progress stays on the device and is not synchronized across browsers.",
+            "The terminal, Git, networking and operating systems labs are didactic simulations, always labeled as such.",
+            "The Python and SQL runtimes are versioned in the repository and verified with SHA-256 at build time, with no external downloads.",
+            "Strict CSP: execution workers have no network access and the student's HTML preview is sanitized and isolated in an iframe."
           ]
         }
       ],
       "evidence": {
         "paragraphs": [
-          "The README identifies the prototype status and the need for full browser and accessibility testing. There is no authorized public demonstration."
+          "Release v1.0.0 published with green CI on GitHub Actions. In this round, the full suite ran against the public URL: 60 challenges solved end to end, security tests (worker with no network, hostile preview with no leaks, malicious import sanitized), offline mode, a 320 to 1920 px layout matrix, accessibility and performance, on Chromium and WebKit, with no failures."
         ]
       },
-      "screenshots": [],
-      "asideBlocks": [
+      "screenshots": [
         {
-          "type": "note",
-          "text": "Private source code. No public demonstration is offered on this page."
+          "src": "/assets/projects/devjourney/01-home.png",
+          "alt": "DevJourney home page with the start button and introduction cards",
+          "caption": "Real screenshot of the published version."
+        },
+        {
+          "src": "/assets/projects/devjourney/03-desafio.png",
+          "alt": "DevJourney quiz challenge with prompt, answer choices and a submit button",
+          "caption": "Real screenshot of the published version."
+        },
+        {
+          "src": "/assets/projects/devjourney/04-viz-dijkstra.png",
+          "alt": "Dijkstra algorithm visualizer with a seven-vertex graph and playback controls",
+          "caption": "Real screenshot of the published version."
         }
       ],
-      "hasAsideCover": true,
+      "asideBlocks": [
+        {
+          "type": "link",
+          "variant": "main",
+          "href": "https://devjourney-app.netlify.app",
+          "label": "Open application"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
+          "href": "https://github.com/oenzoalmeida/devjourney",
+          "label": "View code on GitHub"
+        }
+      ],
+      "hasAsideCover": false,
       "caseStudy": {
-        "ctx": "An educational game prototype for learning technology through short missions, with a guided terminal lab.",
+        "ctx": "Learning to program takes practice, but execution environments usually require installation, an account or a server that receives the student's code. DevJourney brings practice to the browser, private by design.",
         "flow": [
-          "Pick a mission",
-          "Step-by-step challenge",
-          "Simulated terminal",
-          "XP and local progress"
+          "Pick a track",
+          "Challenge with progressive hints",
+          "Execution and automatic grading",
+          "XP, achievements and local progress"
         ],
         "rules": [
-          "Five missions with step-by-step challenges and XP scoring.",
-          "The lab uses simulated commands. Nothing runs on the system and no real Python or SQL executes."
+          "12 tracks with 60 instantly graded challenges, with progressive hints and XP scoring.",
+          "JavaScript, Python and SQL execute for real in isolated workers; the other labs are labeled simulations.",
+          "No data leaves the browser: no account, no server and no code uploads."
         ],
         "challenges": [
           [
-            "Teaching the command line without risk.",
-            "A simulated terminal that checks answers without executing commands."
+            "Running student code safely.",
+            "Dedicated workers with their own CSP and no network access, plus a sanitized HTML preview in an isolated iframe."
           ],
           [
-            "Keeping the prototype simple.",
-            "No external dependencies, backend or account: progress is saved in localStorage."
+            "Shipping Python and SQL without a backend.",
+            "Pyodide and sql.js in WebAssembly, versioned in the repository and verified with SHA-256 at build time."
+          ],
+          [
+            "Working without internet.",
+            "A Service Worker that precaches the whole app and caches runtimes on demand."
           ]
         ],
         "security": [
-          "No data leaves the browser: progress stays in local storage."
+          "No data leaves the browser: progress stays in local storage.",
+          "Strict per-page CSP, same-origin COOP, nosniff and a restrictive Permissions-Policy, applied by the hosting through a headers file.",
+          "Security tests with a real browser confirm the worker emits no external requests and the preview blocks scripts, handlers and remote resources."
         ],
         "tests": [
-          "Five Node test scripts (tests, tests-code, tests-languages, tests-selfhost and audit-tests). Existence confirmed from the repository file listing; the tests were not run in this audit. The README lists a functional and accessibility review in the browser as pending."
+          "Green CI on GitHub Actions at the v1.0.0 release commit.",
+          "In this round, the full suite ran against the public URL on Chromium and WebKit: 60 end-to-end challenges, security, offline, layout at 6 widths, accessibility (keyboard, contrast, themes) and real network performance, with no failures.",
+          "HTTP verification of the hosting: 17 checks of headers, WebAssembly MIME types and cache policies, all passing."
         ],
         "learn": [
-          "Simulating the environment lets you teach without exposing users to arbitrary execution."
+          "WebAssembly makes it possible to teach with real execution without giving up privacy.",
+          "A well-applied CSP turns the browser into an isolated execution environment, with no server."
         ],
-        "status": "Prototype v0.5 in development, with private code. No sync across devices. Moving to real execution would require isolated environments.",
+        "status": "Version 1.0.0 published, with open source code and a public live demo. Progress is not synchronized across devices.",
         "avail": [
-          "Private",
-          "Not published",
+          "Public",
+          "Open access, no account",
           "Available",
-          "Prototype in development"
+          "Published"
         ]
       }
     }
