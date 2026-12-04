@@ -1243,7 +1243,7 @@ export const projects = [
     "accent": "#38bdf8",
     "isPrivate": false,
     "hasCompactAccess": false,
-    "coverSource": "ledgerflow/painel-1440.png",
+    "coverSource": "ledgerflow/1-painel-1440.png",
     "appAccess": false,
     "links": {
       "repo": "https://github.com/oenzoalmeida/ledgerflow"
@@ -1328,17 +1328,17 @@ export const projects = [
       },
       "screenshots": [
         {
-          "src": "/assets/projects/ledgerflow/painel-1440.png",
+          "src": "/assets/projects/ledgerflow/1-painel-1440.png",
           "alt": "Painel do LedgerFlow com indicadores e gráficos de lançamentos",
           "caption": "Captura real da interface do LedgerFlow com dados sintéticos."
         },
         {
-          "src": "/assets/projects/ledgerflow/conciliacao-1440.png",
+          "src": "/assets/projects/ledgerflow/2-conciliacao-1440.png",
           "alt": "Tela de conciliação bancária do LedgerFlow com critérios explicados",
           "caption": "Captura real da interface do LedgerFlow com dados sintéticos."
         },
         {
-          "src": "/assets/projects/ledgerflow/equipe-1440.png",
+          "src": "/assets/projects/ledgerflow/3-equipe-1440.png",
           "alt": "Tela de equipe e papéis do LedgerFlow",
           "caption": "Captura real da interface do LedgerFlow com dados sintéticos."
         }
@@ -1475,17 +1475,17 @@ export const projects = [
       },
       "screenshots": [
         {
-          "src": "/assets/projects/ledgerflow/painel-1440.png",
+          "src": "/assets/projects/ledgerflow/1-painel-1440.png",
           "alt": "Dashboard do LedgerFlow with ledger indicators and charts",
           "caption": "Real LedgerFlow interface screenshot with synthetic data."
         },
         {
-          "src": "/assets/projects/ledgerflow/conciliacao-1440.png",
+          "src": "/assets/projects/ledgerflow/2-conciliacao-1440.png",
           "alt": "LedgerFlow bank reconciliation screen with explained criteria",
           "caption": "Real LedgerFlow interface screenshot with synthetic data."
         },
         {
-          "src": "/assets/projects/ledgerflow/equipe-1440.png",
+          "src": "/assets/projects/ledgerflow/3-equipe-1440.png",
           "alt": "LedgerFlow team and roles screen",
           "caption": "Real LedgerFlow interface screenshot with synthetic data."
         }
