@@ -1235,326 +1235,323 @@ export const projects = [
     }
   },
   {
-    "id": "pratoja",
-    "name": "PratoJá",
+    "id": "ledgerflow",
+    "name": "LedgerFlow",
     "group": "featured",
     "category": "backend",
     "applicationCategory": "BusinessApplication",
-    "accent": "#fb923c",
+    "accent": "#38bdf8",
     "isPrivate": false,
-    "hasCompactAccess": true,
-    "coverSource": "pratoja/inicio.png",
+    "hasCompactAccess": false,
+    "coverSource": "ledgerflow/painel-1440.png",
     "appAccess": false,
     "links": {
-      "repo": "https://github.com/oenzoalmeida/pratoja",
-      "live": "https://18.220.70.13.sslip.io",
-      "liveLabel": {
-        "pt": "Demonstração",
-        "en": "Demo"
-      }
+      "repo": "https://github.com/oenzoalmeida/ledgerflow"
     },
     "cardTags": [
-      "Java",
+      "Java 21",
       "Spring Boot",
-      "Thymeleaf",
+      "PostgreSQL",
       "Flyway"
     ],
     "tags": [
-      "Java",
+      "Java 21",
       "Spring Boot",
       "Thymeleaf",
-      "Flyway",
-      "PostgreSQL"
+      "PostgreSQL",
+      "Flyway"
     ],
     "pt": {
-      "coverSubtitle": "Pedidos multiloja",
+      "coverSubtitle": "Livro-razão e conciliação",
       "status": null,
-      "tagline": "Pedidos e operação multiloja",
-      "summary": "Cardápio digital com personalização de pedidos, checkout e painéis de gestão para diferentes restaurantes.",
-      "metaDesc": "Cardápio digital com personalização de pedidos, checkout e painéis de gestão para diferentes restaurantes.",
-      "ogDesc": "Cardápio digital com personalização de pedidos, checkout e painéis de gestão para diferentes restaurantes.",
+      "tagline": "Livro-razão e conciliação bancária",
+      "summary": "Plataforma de livro-razão com partidas dobradas, importação de extratos e conciliação bancária baseada em regras, com isolamento de dados entre organizações.",
+      "metaDesc": "LedgerFlow: livro-razão em partidas dobradas, importação de extratos, conciliação bancária por regras, relatórios, exportação e controle de permissões. Projeto pessoal em Java 21, Spring Boot e PostgreSQL.",
+      "ogDesc": "Livro-razão em partidas dobradas e conciliação bancária por regras. Projeto pessoal em Java 21, Spring Boot e PostgreSQL.",
       "eyebrow": "Backend & produto · ESTUDO DE CASO",
-      "lead": "Cardápio digital com personalização de pedidos, checkout e painéis de gestão para diferentes restaurantes.",
+      "lead": "Projeto pessoal para aplicar engenharia de software, bancos de dados, segurança e processamento de transações financeiras. Evoluído a partir do PratoJá, com histórico preservado. Roda com dados sintéticos, sem dinheiro real.",
       "sections": [
         {
           "heading": "O desafio",
           "paragraphs": [
-            "Atender diferentes restaurantes na mesma aplicação preservando configurações, dados e permissões separados."
+            "Registrar lançamentos financeiros com integridade, conciliar extratos bancários com o razão e manter dados de organizações diferentes isolados na mesma aplicação."
           ]
         },
         {
           "heading": "A solução",
           "paragraphs": [
-            "Fluxo completo de cardápio, personalização, sacola, pedidos e administração, com separação por loja nas consultas e entidades."
+            "Razão em partidas dobradas no PostgreSQL, importação de extratos CSV e OFX com prévia e deduplicação, conciliação baseada em regras com critérios explicados na tela, relatórios e exportação."
           ]
         },
         {
           "heading": "Principais funcionalidades",
           "items": [
-            "Cardápio com categorias, montagem de pratos e adicionais.",
-            "Sacola, entrega ou retirada, acompanhamento e histórico de pedidos.",
-            "Painéis de loja e plataforma para configurações, produtos e relatórios."
+            "Lançamentos em partidas dobradas, com idempotência por chave, estorno único e imutabilidade por triggers.",
+            "Importação de extratos e conciliação bancária baseada em regras, com confirmação manual e em lote.",
+            "Relatórios, exportação CSV, auditoria somente de inclusão e controle de permissões por papel.",
+            "Isolamento de dados entre organizações."
           ]
         },
         {
           "heading": "Arquitetura",
           "paragraphs": [
-            "Monólito Java/Spring Boot MVC com Thymeleaf, PostgreSQL, Flyway e controles de acesso para clientes, administradores de loja e plataforma."
+            "Monólito Java 21 e Spring Boot MVC com Thymeleaf, PostgreSQL e Flyway. Uma fila persistente no próprio PostgreSQL processa importações e confirmações em lote."
           ],
           "flow": [
-            "Cliente / administrador",
+            "Navegador",
             "Spring MVC + Thymeleaf",
-            "Regras por loja",
-            "PostgreSQL"
+            "Serviços (razão, conciliação, importação)",
+            "PostgreSQL + fila de jobs"
           ]
         },
         {
           "heading": "Decisões e aprendizados",
           "items": [
-            "O identificador da loja é usado para isolar consultas e entidades operacionais.",
-            "Migrações versionadas apoiam a evolução dos dados.",
-            "Pagamentos são simulados na demonstração, sem cobrança real."
+            "Valores em NUMERIC(19,2) e triggers garantem integridade no banco, não só na aplicação.",
+            "A pontuação da conciliação é uma heurística de similaridade, não uma probabilidade.",
+            "Migrações versionadas com Flyway e testes com PostgreSQL real."
           ]
         },
         {
           "heading": "Escopo e limitações",
           "paragraphs": [
-            "O isolamento entre lojas é lógico e não implica bancos físicos separados. Os pagamentos da demonstração são simulados."
+            "Projeto pessoal com dados sintéticos. Não há demonstração online, banco de produção nem uso comercial. Para executar, use Docker Compose ou o modo local descrito no README."
           ]
         }
       ],
       "evidence": {
         "items": [
-          "Testes de fluxo automatizados no CI",
-          "Capturas reais documentadas no repositório",
-          "Cadastro de avaliação previsto na demonstração"
+          "Testes automatizados e integração contínua pelo GitHub Actions",
+          "Verificações de acessibilidade e ambiente com Docker Compose",
+          "Capturas reais e documentação técnica no repositório"
         ]
       },
       "screenshots": [
         {
-          "src": "/assets/projects/pratoja/inicio.png",
-          "alt": "Página inicial do PratoJá com a chamada \"Seu cardápio, do seu jeito\" e foto de prato",
-          "caption": "Captura da interface do PratoJá."
+          "src": "/assets/projects/ledgerflow/painel-1440.png",
+          "alt": "Painel do LedgerFlow com indicadores e gráficos de lançamentos",
+          "caption": "Captura real da interface do LedgerFlow com dados sintéticos."
         },
         {
-          "src": "/assets/projects/pratoja/cardapio.png",
-          "alt": "Cardápio do PratoJá com três pratos, preços e botões de personalizar e adicionar",
-          "caption": "Captura da interface do PratoJá."
+          "src": "/assets/projects/ledgerflow/conciliacao-1440.png",
+          "alt": "Tela de conciliação bancária do LedgerFlow com critérios explicados",
+          "caption": "Captura real da interface do LedgerFlow com dados sintéticos."
         },
         {
-          "src": "/assets/projects/pratoja/monte-seu-prato.png",
-          "alt": "Tela \"Monte seu prato\" do PratoJá com escolha de base, proteína e acompanhamentos",
-          "caption": "Captura da interface do PratoJá."
+          "src": "/assets/projects/ledgerflow/equipe-1440.png",
+          "alt": "Tela de equipe e papéis do LedgerFlow",
+          "caption": "Captura real da interface do LedgerFlow com dados sintéticos."
         }
       ],
       "asideBlocks": [
         {
           "type": "link",
           "variant": "main",
-          "href": "https://18.220.70.13.sslip.io",
-          "label": "Demonstração externa"
+          "href": "https://github.com/oenzoalmeida/ledgerflow",
+          "label": "Código no GitHub"
         },
         {
           "type": "link",
           "variant": "secondary",
-          "href": "https://github.com/oenzoalmeida/pratoja",
-          "label": "Código no GitHub"
+          "href": "https://github.com/oenzoalmeida/ledgerflow/tree/preserve/pratoja-original-bb94b63",
+          "label": "Estado original (PratoJá)"
         }
       ],
       "hasAsideCover": false,
       "caseStudy": {
-        "ctx": "Restaurantes pequenos dependem de apps de entrega que cobram comissão e escondem a identidade da loja. O PratoJá é uma base de cardápio digital e pedidos em que cada loja configura a própria marca, horários e taxa de entrega.",
+        "ctx": "Pequenas organizações precisam conferir o extrato do banco contra o que está no razão. O LedgerFlow é um projeto pessoal que trata esse problema com lançamentos em partidas dobradas, importação de extratos e conciliação por regras. Evoluiu do PratoJá, que tinha outro escopo.",
         "flow": [
-          "Cardápio da loja",
-          "Monte seu prato",
-          "Sacola com taxa de entrega",
-          "Checkout (entrega ou retirada)",
-          "Acompanhamento do status",
-          "Painel da loja"
+          "Plano de contas",
+          "Lançamento em partidas dobradas",
+          "Importação de extrato (CSV/OFX)",
+          "Conciliação por regras",
+          "Divergências",
+          "Relatórios e exportação"
         ],
         "rules": [
-          "Cada loja vive em /loja/{slug}. Operação (categorias, produtos, grupos de opções, pedidos) carrega store_id.",
-          "Três perfis: CUSTOMER, STORE_ADMIN e PLATFORM_ADMIN, este último com painel /platform para criar lojas e administradores.",
-          "Pagamentos PIX, cartão e dinheiro são simulados. Não há cobrança real."
+          "Valores em NUMERIC(19,2), idempotência por chave, estorno único e imutabilidade por triggers.",
+          "Papéis ORG_ADMIN, ANALYST e AUDITOR por organização; quem não é membro recebe 404 e papel insuficiente recebe 403.",
+          "Auditoria somente de inclusão e CSV com neutralização de fórmulas."
         ],
         "challenges": [
           [
-            "Várias lojas no mesmo sistema sem vazar dados.",
-            "Toda consulta é escopada por loja (findByIdAndStore_Id). Objeto de outra loja responde 404."
+            "Isolar dados entre organizações.",
+            "Consultas escopadas por organização e resposta 404 para quem não é membro."
           ],
           [
-            "Pratos com opções e adicionais.",
-            "Grupos de opções por produto e uma tela \"Monte seu prato\" que alimenta a sacola."
+            "Conciliar sem prometer certeza.",
+            "Heurística de similaridade com critérios explicados na tela e confirmação manual."
           ],
           [
-            "Mudar identidade da loja sem deploy.",
-            "Configuração visual e operacional guardada no banco e editada no painel."
+            "Processar importações grandes sem travar a tela.",
+            "Fila persistente no PostgreSQL com FOR UPDATE SKIP LOCKED e worker interno."
           ]
         ],
         "security": [
-          "Isolamento lógico por store_id, não banco separado por loja.",
-          "Exclusão de conta pela interface: dados pessoais apagados e histórico anonimizado.",
-          "Segundo o README, modo demo desligado por padrão, inclusive em produção."
+          "CSP restritiva, sem CDN nem fontes externas.",
+          "Sessões encerradas na troca de senha e auditoria imutável.",
+          "Dados sintéticos, sem dinheiro real."
         ],
         "tests": [
-          "Testes de fluxo automatizados executados pelo GitHub Actions a cada push."
+          "Testes automatizados com PostgreSQL real (inclusive concorrência e fila), integração contínua pelo GitHub Actions e verificação com Docker Compose em runner descartável."
         ],
         "learn": [
-          "Multitenancy lógico exige disciplina em todas as consultas. Um teste por fluxo evita esquecer um escopo.",
-          "Monólito com Thymeleaf entrega rápido o que o projeto precisa, sem separar frontend."
+          "Integridade financeira funciona melhor quando o banco também impõe as regras.",
+          "Documentar limitações com honestidade evita prometer mais do que o sistema faz."
         ],
-        "status": "Segundo o README (hospedagem não revalidada): demonstração publicada em servidor na AWS (Lightsail). As imagens de pratos da demo foram geradas por IA e servem só como ilustração. Os pagamentos são simulados.",
+        "status": "Projeto pessoal com dados sintéticos. Sem demonstração online e sem uso comercial. Execução local via Docker Compose ou PostgreSQL embutido, conforme o README.",
         "avail": [
           "Público",
           "Disponível",
-          "Disponível",
-          "Publicado"
+          "Indisponível",
+          "Execução local"
         ]
       }
     },
     "en": {
-      "coverSubtitle": "Multi-store ordering",
+      "coverSubtitle": "Ledger and reconciliation",
       "status": null,
-      "tagline": "Orders and multi-store operations",
-      "summary": "Digital menus with order customization, checkout and management dashboards for multiple restaurants.",
-      "metaDesc": "Digital menus with order customization, checkout and management dashboards for multiple restaurants.",
-      "ogDesc": "Digital menus with order customization, checkout and management dashboards for multiple restaurants.",
+      "tagline": "Ledger and bank reconciliation",
+      "summary": "Ledger platform with double-entry bookkeeping, statement import and rule-based bank reconciliation, with data isolation between organizations.",
+      "metaDesc": "LedgerFlow: double-entry ledger, statement import, rule-based bank reconciliation, reports, export and permission control. Personal project in Java 21, Spring Boot and PostgreSQL.",
+      "ogDesc": "Double-entry ledger and rule-based bank reconciliation. Personal project in Java 21, Spring Boot and PostgreSQL.",
       "eyebrow": "Backend & product · CASE STUDY",
-      "lead": "Digital menus with order customization, checkout and management dashboards for multiple restaurants.",
+      "lead": "Personal project to apply software engineering, databases, security and financial transaction processing. Evolved from PratoJá, with history preserved. Runs on synthetic data, no real money.",
       "sections": [
         {
           "heading": "The challenge",
           "paragraphs": [
-            "Support multiple restaurants in one application while keeping settings, data and permissions separate."
+            "Record financial entries with integrity, reconcile bank statements against the ledger and keep data from different organizations isolated in one application."
           ]
         },
         {
           "heading": "The solution",
           "paragraphs": [
-            "Complete menu, customization, cart, ordering and administration workflow, with store-level separation in queries and entities."
+            "Double-entry ledger in PostgreSQL, CSV and OFX statement import with preview and deduplication, rule-based reconciliation with criteria explained on screen, reports and export."
           ]
         },
         {
           "heading": "Main features",
           "items": [
-            "Menu categories, meal customization and add-ons.",
-            "Cart, delivery or pickup, order tracking and history.",
-            "Store and platform dashboards for settings, products and reports."
+            "Double-entry postings with idempotency keys, single reversal and trigger-enforced immutability.",
+            "Statement import and rule-based bank reconciliation, with manual and batch confirmation.",
+            "Reports, CSV export, append-only audit log and role-based permissions.",
+            "Data isolation between organizations."
           ]
         },
         {
           "heading": "Architecture",
           "paragraphs": [
-            "Java/Spring Boot MVC monolith with Thymeleaf, PostgreSQL, Flyway and access controls for customers, store administrators and platform administrators."
+            "Java 21 and Spring Boot MVC monolith with Thymeleaf, PostgreSQL and Flyway. A persistent queue inside PostgreSQL processes imports and batch confirmations."
           ],
           "flow": [
-            "Customer / administrator",
+            "Browser",
             "Spring MVC + Thymeleaf",
-            "Store-level rules",
-            "PostgreSQL"
+            "Services (ledger, reconciliation, import)",
+            "PostgreSQL + job queue"
           ]
         },
         {
           "heading": "Decisions and lessons learned",
           "items": [
-            "Store identifiers isolate queries and operational entities.",
-            "Versioned migrations support database evolution.",
-            "Payments are simulated in the demo; no real charges are made."
+            "NUMERIC(19,2) amounts and triggers enforce integrity in the database, not only in the application.",
+            "The reconciliation score is a similarity heuristic, not a probability.",
+            "Versioned Flyway migrations and tests against a real PostgreSQL."
           ]
         },
         {
           "heading": "Scope and limitations",
           "paragraphs": [
-            "Store isolation is logical rather than based on separate physical databases. Demo payments are simulated."
+            "Personal project on synthetic data. There is no online demo, production database or commercial use. To run it, use Docker Compose or the local mode described in the README."
           ]
         }
       ],
       "evidence": {
         "items": [
-          "Automated workflow tests in CI",
-          "Actual screenshots documented in the repository",
-          "Trial registration available in the demo"
+          "Automated tests and continuous integration with GitHub Actions",
+          "Accessibility checks and a Docker Compose environment",
+          "Real screenshots and technical documentation in the repository"
         ]
       },
       "screenshots": [
         {
-          "src": "/assets/projects/pratoja/inicio.png",
-          "alt": "PratoJá home page with the headline \"Seu cardápio, do seu jeito\" and a dish photo",
-          "caption": "Interface screenshot from PratoJá."
+          "src": "/assets/projects/ledgerflow/painel-1440.png",
+          "alt": "Dashboard do LedgerFlow with ledger indicators and charts",
+          "caption": "Real LedgerFlow interface screenshot with synthetic data."
         },
         {
-          "src": "/assets/projects/pratoja/cardapio.png",
-          "alt": "PratoJá menu with three dishes, prices and customize and add buttons",
-          "caption": "Interface screenshot from PratoJá."
+          "src": "/assets/projects/ledgerflow/conciliacao-1440.png",
+          "alt": "LedgerFlow bank reconciliation screen with explained criteria",
+          "caption": "Real LedgerFlow interface screenshot with synthetic data."
         },
         {
-          "src": "/assets/projects/pratoja/monte-seu-prato.png",
-          "alt": "PratoJá \"Monte seu prato\" screen with base, protein and side choices",
-          "caption": "Interface screenshot from PratoJá."
+          "src": "/assets/projects/ledgerflow/equipe-1440.png",
+          "alt": "LedgerFlow team and roles screen",
+          "caption": "Real LedgerFlow interface screenshot with synthetic data."
         }
       ],
       "asideBlocks": [
         {
           "type": "link",
           "variant": "main",
-          "href": "https://18.220.70.13.sslip.io",
-          "label": "External demo"
+          "href": "https://github.com/oenzoalmeida/ledgerflow",
+          "label": "Source on GitHub"
         },
         {
           "type": "link",
           "variant": "secondary",
-          "href": "https://github.com/oenzoalmeida/pratoja",
-          "label": "Source on GitHub"
+          "href": "https://github.com/oenzoalmeida/ledgerflow/tree/preserve/pratoja-original-bb94b63",
+          "label": "Original state (PratoJá)"
         }
       ],
       "hasAsideCover": false,
       "caseStudy": {
-        "ctx": "Small restaurants rely on delivery apps that charge commission and hide the store's identity. PratoJá is a digital menu and ordering base where each store configures its own brand, hours and delivery fee.",
+        "ctx": "Small organizations need to check the bank statement against what is in the ledger. LedgerFlow is a personal project that tackles this with double-entry postings, statement import and rule-based reconciliation. It evolved from PratoJá, which had a different scope.",
         "flow": [
-          "Store menu",
-          "Build your dish",
-          "Cart with delivery fee",
-          "Checkout (delivery or pickup)",
-          "Status tracking",
-          "Store dashboard"
+          "Chart of accounts",
+          "Double-entry posting",
+          "Statement import (CSV/OFX)",
+          "Rule-based reconciliation",
+          "Discrepancies",
+          "Reports and export"
         ],
         "rules": [
-          "Each store lives at /loja/{slug}. Operational data (categories, products, option groups, orders) carries store_id.",
-          "Three profiles: CUSTOMER, STORE_ADMIN and PLATFORM_ADMIN, the last with a /platform panel to create stores and administrators.",
-          "PIX, card and cash payments are simulated. There are no real charges."
+          "NUMERIC(19,2) amounts, idempotency keys, single reversal and trigger-enforced immutability.",
+          "ORG_ADMIN, ANALYST and AUDITOR roles per organization; non-members get 404 and insufficient roles get 403.",
+          "Append-only audit log and CSV with formula neutralization."
         ],
         "challenges": [
           [
-            "Several stores in one system without leaking data.",
-            "Every query is scoped by store (findByIdAndStore_Id). An object from another store returns 404."
+            "Isolating data between organizations.",
+            "Organization-scoped queries and a 404 response for non-members."
           ],
           [
-            "Dishes with options and extras.",
-            "Option groups per product and a \"Build your dish\" screen that feeds the cart."
+            "Reconciling without promising certainty.",
+            "Similarity heuristic with criteria explained on screen and manual confirmation."
           ],
           [
-            "Changing a store's identity without a deploy.",
-            "Visual and operational settings stored in the database and edited in the dashboard."
+            "Processing large imports without freezing the UI.",
+            "Persistent PostgreSQL queue using FOR UPDATE SKIP LOCKED and an internal worker."
           ]
         ],
         "security": [
-          "Logical isolation by store_id, not a separate database per store.",
-          "Account deletion from the UI: personal data erased and history anonymized.",
-          "Per the README, demo mode is off by default, including in production."
+          "Strict CSP, no CDN or external fonts.",
+          "Sessions ended on password change and an immutable audit log.",
+          "Synthetic data, no real money."
         ],
         "tests": [
-          "Automated flow tests run by GitHub Actions on every push."
+          "Automated tests against a real PostgreSQL (including concurrency and the queue), continuous integration with GitHub Actions and Docker Compose verification on a disposable runner."
         ],
         "learn": [
-          "Logical multitenancy demands discipline in every query. One test per flow keeps a scope from being forgotten.",
-          "A Thymeleaf monolith delivers what the project needs quickly, without a separate frontend."
+          "Financial integrity works better when the database also enforces the rules.",
+          "Documenting limitations honestly avoids promising more than the system does."
         ],
-        "status": "Per the README (hosting not re-verified): demo published on an AWS server (Lightsail). The dish images in the demo were AI-generated and are illustrative only. Payments are simulated.",
+        "status": "Personal project on synthetic data. No online demo and no commercial use. Run locally with Docker Compose or embedded PostgreSQL, as described in the README.",
         "avail": [
           "Public",
           "Available",
-          "Available",
-          "Published"
+          "Unavailable",
+          "Local run"
         ]
       }
     }
