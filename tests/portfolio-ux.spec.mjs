@@ -15,13 +15,13 @@ for (const lang of ['pt', 'en']) {
     const search = page.locator('#project-search');
     await search.fill('QueueFlow');
     await expect(page.locator('#estudo-queueflow')).toBeVisible();
-    await expect(page.locator('#estudo-pratoja')).toBeHidden();
+    await expect(page.locator('#estudo-ledgerflow')).toBeHidden();
     await expect(count).toContainText('1');
 
     // Limpar via botão
     await page.locator('#clear-filters').click();
     await expect(count).toContainText('14');
-    await expect(page.locator('#estudo-pratoja')).toBeVisible();
+    await expect(page.locator('#estudo-ledgerflow')).toBeVisible();
 
     // Filtros combináveis: categoria IA + acesso privado (PenteFino)
     await page.locator('[data-filter-category="ia"]').click();
@@ -51,7 +51,7 @@ for (const lang of ['pt', 'en']) {
       await expect(springBtn).toHaveAttribute('aria-pressed', 'true');
       await expect(page.locator('#active-tech-pill')).toContainText('Spring Boot');
       await expect(page.locator('#estudo-queueflow')).toBeVisible();
-      await expect(page.locator('#estudo-pratoja')).toBeVisible();
+      await expect(page.locator('#estudo-ledgerflow')).toBeVisible();
       await expect(page.locator('#estudo-pentefino')).toBeVisible();
       await expect(page.locator('#estudo-autociclo')).toBeHidden();
 
@@ -59,7 +59,7 @@ for (const lang of ['pt', 'en']) {
       const evidence = page.locator('#skill-evidence-panel');
       await expect(evidence).toBeVisible();
       await expect(evidence).toContainText('QueueFlow');
-      await expect(evidence).toContainText('PratoJá');
+      await expect(evidence).toContainText('LedgerFlow');
       await expect(evidence).toContainText('PenteFino');
     }
   );
@@ -199,7 +199,7 @@ test('Command Palette preserva o texto digitado antes de o índice de busca term
 
   await page.goto('/');
   await page.keyboard.press('Control+k');
-  await page.fill('#cmdk-input', 'PratoJ');
+  await page.fill('#cmdk-input', 'LedgerFl');
 
   // Enquanto o indice nao chega: mensagem de carregamento, sem resultados e sem "nenhum resultado".
   await expect(page.locator('#cmdk-results [role="option"]')).toHaveCount(0);
@@ -207,8 +207,8 @@ test('Command Palette preserva o texto digitado antes de o índice de busca term
 
   releaseIndex();
   await expect(page.locator('#cmdk-results [role="option"]')).toHaveCount(1);
-  await expect(page.locator('#cmdk-results [role="option"]').first()).toContainText('PratoJá');
-  await expect(page.locator('#cmdk-input')).toHaveValue('PratoJ');
+  await expect(page.locator('#cmdk-results [role="option"]').first()).toContainText('LedgerFlow');
+  await expect(page.locator('#cmdk-input')).toHaveValue('LedgerFl');
 });
 
 test('página 404 personalizada retorna HTTP 404, acessibilidade WCAG 2.1 AA e links de retorno', async ({
