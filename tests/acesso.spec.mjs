@@ -6,7 +6,7 @@ const dests={
  queueflow:{name:'QueueFlow',system:'https://queueflow-backend-oe.azurewebsites.net',github:'https://github.com/oenzoalmeida/queueflow'},
  conferevision:{name:'ConfereVision',system:'https://conferevision.vercel.app',github:'https://github.com/oenzoalmeida/ConfereVision'},
  eventpass:{name:'EventPass',system:'https://eventpass.3.149.24.102.sslip.io/demo',github:'https://github.com/oenzoalmeida/eventpass'},
- pratoja:{name:'PratoJá',system:'https://18.220.70.13.sslip.io',github:'https://github.com/oenzoalmeida/pratoja'},
+ 
  autociclo:{name:'AutoCiclo',system:'https://autociclo.vercel.app',github:'https://github.com/oenzoalmeida/autociclo'}};
 for(const [slug,d] of Object.entries(dests)){
  for(const en of [false,true]){
