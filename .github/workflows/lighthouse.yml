@@ -60,7 +60,19 @@ jobs:
               for device in mobile desktop; do
                 args=()
                 if [ "$device" = desktop ]; then args+=(--preset=desktop); fi
-                /tmp/lighthouse-audit/node_modules/.bin/lighthouse "http://127.0.0.1:8000/$path" "${args[@]}" --chrome-flags="--headless=new --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="lighthouse-reports/$lang-$page-$device.json" --quiet
+                ok=0
+                for attempt in 1 2 3; do
+                  if /tmp/lighthouse-audit/node_modules/.bin/lighthouse "http://127.0.0.1:8000/$path" "${args[@]}" --chrome-flags="--headless=new --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="lighthouse-reports/$lang-$page-$device.json" --quiet; then
+                    ok=1
+                    break
+                  fi
+                  echo "Auditoria $lang-$page-$device falhou na tentativa $attempt de 3; tentando novamente"
+                  sleep 3
+                done
+                if [ "$ok" != 1 ]; then
+                  echo "Auditoria $lang-$page-$device falhou em 3 tentativas"
+                  exit 1
+                fi
               done
             done
           done
