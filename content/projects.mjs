@@ -457,7 +457,7 @@ export const projects = [
           "Tempo real pede um desenho de eventos, não só endpoints: definir quais telas ouvem quais eventos simplificou o resto.",
           "Migrações Flyway e E2E tornam a demonstração reproduzível."
         ],
-        "status": "Segundo o README (hospedagem não revalidada): publicada no Azure App Service com PostgreSQL gerenciado (Aiven). Os dados da demonstração podem ser redefinidos. O endereço antigo no Firebase Hosting apenas redireciona.",
+        "status": "Hospedagem conforme a documentação do repositório: publicada no Azure App Service com PostgreSQL gerenciado (Aiven). Os dados da demonstração podem ser redefinidos.",
         "avail": [
           "Público",
           "Acesso com login",
@@ -603,7 +603,7 @@ export const projects = [
           "Real time calls for an event design, not just endpoints: deciding which screens listen to which events simplified the rest.",
           "Flyway migrations and E2E tests make the demo reproducible."
         ],
-        "status": "Per the README (hosting not re-verified): published on Azure App Service with managed PostgreSQL (Aiven). Demo data may be reset. The old Firebase Hosting address only redirects.",
+        "status": "Hosting as documented in the repository: published on Azure App Service with managed PostgreSQL (Aiven). Demo data may be reset.",
         "avail": [
           "Public",
           "Sign-in required",
@@ -1277,7 +1277,7 @@ export const projects = [
       "metaDesc": "LedgerFlow: plataforma multiorganização de livro-razão em partidas dobradas e conciliação bancária. Java 21, Spring Boot, PostgreSQL e Flyway. Demonstração pública disponível.",
       "ogDesc": "Plataforma multiorganização de livro-razão em partidas dobradas e conciliação bancária. Java 21, Spring Boot, PostgreSQL e Flyway.",
       "eyebrow": "Backend & produto · ESTUDO DE CASO",
-      "lead": "Plataforma multiorganização de livro-razão em partidas dobradas e conciliação bancária, para pequenas organizações. Demonstração pública com dados de exemplo; a hospedagem tem cota diária de CPU e de saída de dados, e o primeiro acesso após um período parado pode demorar.",
+      "lead": "Plataforma multiorganização de livro-razão em partidas dobradas e conciliação bancária, para pequenas organizações. Demonstração pública com dados de exemplo; o primeiro acesso após um período parado pode demorar.",
       "sections": [
         {
           "heading": "O desafio",
@@ -1323,7 +1323,7 @@ export const projects = [
         {
           "heading": "Escopo e limitações",
           "paragraphs": [
-            "A demonstração pública roda com dados de exemplo, restaurados a cada reinício e a cada 3 horas; lançamentos feitos por visitantes são apagados e as áreas de equipe, senha e plataforma ficam somente leitura. A hospedagem tem cota diária de CPU e de saída de dados, e o primeiro acesso após um período parado pode demorar. Não há uso comercial nem dinheiro real."
+            "A demonstração pública roda com dados de exemplo, restaurados a cada reinício e a cada 3 horas; lançamentos feitos por visitantes são apagados e as áreas de equipe, senha e plataforma ficam somente leitura. O primeiro acesso após um período parado pode demorar. Não há uso comercial nem dinheiro real."
           ]
         }
       ],
@@ -1424,7 +1424,7 @@ export const projects = [
       "metaDesc": "LedgerFlow: multi-organization double-entry ledger and bank reconciliation platform. Java 21, Spring Boot, PostgreSQL and Flyway. Public demo available.",
       "ogDesc": "Multi-organization double-entry ledger and bank reconciliation platform. Java 21, Spring Boot, PostgreSQL and Flyway.",
       "eyebrow": "Backend & product · CASE STUDY",
-      "lead": "Multi-organization double-entry ledger and bank reconciliation platform for small organizations. Public demo with sample data; hosting has a daily CPU and egress quota, and the first visit after an idle period can take longer.",
+      "lead": "Multi-organization double-entry ledger and bank reconciliation platform for small organizations. Public demo with sample data; the first visit after an idle period can take longer.",
       "sections": [
         {
           "heading": "The challenge",
@@ -1470,7 +1470,7 @@ export const projects = [
         {
           "heading": "Scope and limitations",
           "paragraphs": [
-            "The public demo runs on sample data, restored on every restart and every 3 hours; entries made by visitors are erased, and team, password and platform areas are read-only. Hosting has a daily CPU and egress quota, and the first visit after an idle period can take longer. No commercial use and no real money."
+            "The public demo runs on sample data, restored on every restart and every 3 hours; entries made by visitors are erased, and team, password and platform areas are read-only. The first visit after an idle period can take longer. No commercial use and no real money."
           ]
         }
       ],
@@ -1728,7 +1728,7 @@ export const projects = [
           "Política de acesso no banco reduz o que o frontend precisa acertar.",
           "Cálculo de datas tem casos de borda que merecem teste próprio."
         ],
-        "status": "Segundo o README (hospedagem não revalidada): publicado na Vercel e no Supabase. O primeiro acesso pode ser lento e os dados de demonstração podem ser removidos. PWA instalável.",
+        "status": "Hospedagem conforme a documentação do repositório: publicado na Vercel e no Supabase. O primeiro acesso pode ser lento e os dados de demonstração podem ser removidos. PWA instalável.",
         "avail": [
           "Público",
           "Página de apresentação",
@@ -1870,7 +1870,7 @@ export const projects = [
           "Access policies in the database reduce what the frontend must get right.",
           "Date arithmetic has edge cases that deserve their own tests."
         ],
-        "status": "Per the README (hosting not re-verified): published on Vercel and Supabase. The first load may be slow and demo data may be removed. Installable PWA.",
+        "status": "Hosting as documented in the repository: published on Vercel and Supabase. The first load may be slow and demo data may be removed. Installable PWA.",
         "avail": [
           "Public",
           "Public overview",
@@ -2017,7 +2017,7 @@ export const projects = [
           "Privacidade começa pelo que o sistema decide não expor, inclusive para o administrador.",
           "Documentar o que a segurança não cobre é parte do trabalho."
         ],
-        "status": "Projeto de portfólio. Segundo o README (hospedagem não revalidada): frontend no Firebase Hosting, API na Vercel e PostgreSQL no Neon. Login e sincronização exigem conexão. Não substitui acompanhamento médico.",
+        "status": "Projeto de portfólio. Hospedagem conforme a documentação do repositório: frontend no Firebase Hosting, API na Vercel e PostgreSQL no Neon. Login e sincronização exigem conexão. Não substitui acompanhamento médico.",
         "avail": [
           "Privado",
           "Existe, divulgação pública não validada",
@@ -2135,7 +2135,7 @@ export const projects = [
           "Privacy starts with what the system chooses not to expose, including to the administrator.",
           "Documenting what the security does not cover is part of the work."
         ],
-        "status": "Portfolio project. Per the README (hosting not re-verified): frontend on Firebase Hosting, API on Vercel and PostgreSQL on Neon. Login and sync need a connection. It does not replace medical care.",
+        "status": "Portfolio project. Hosting as documented in the repository: frontend on Firebase Hosting, API on Vercel and PostgreSQL on Neon. Login and sync need a connection. It does not replace medical care.",
         "avail": [
           "Private",
           "Exists, public listing not cleared",
@@ -2807,7 +2807,7 @@ export const projects = [
         "learn": [
           "Um projeto pequeno é um bom espaço para praticar segurança de verdade."
         ],
-        "status": "Segundo o README (hospedagem e disponibilidade não revalidadas): frontend no Firebase Hosting, backend serverless na Vercel e PostgreSQL no Neon. O README informa que o acesso de demonstração está temporariamente indisponível.",
+        "status": "Hospedagem conforme a documentação do repositório: frontend no Firebase Hosting, backend serverless na Vercel e PostgreSQL no Neon. A documentação do repositório informa que o acesso de demonstração está temporariamente indisponível.",
         "avail": [
           "Público",
           "Aplicação no ar, sem conta demo",
@@ -2939,7 +2939,7 @@ export const projects = [
         "learn": [
           "A small project is a good place to practice real security."
         ],
-        "status": "Per the README (hosting and availability not re-verified): frontend on Firebase Hosting, serverless backend on Vercel and PostgreSQL on Neon. The README states that the demo login is temporarily unavailable.",
+        "status": "Hosting as documented in the repository: frontend on Firebase Hosting, serverless backend on Vercel and PostgreSQL on Neon. The repository documentation states that the demo login is temporarily unavailable.",
         "avail": [
           "Public",
           "App online, no demo account",
@@ -3286,13 +3286,14 @@ export const projects = [
       "repo": "https://github.com/oenzoalmeida/routelab"
     },
     "cardTags": [
-      "JavaScript",
+      "TypeScript",
       "Grafos",
       "Algoritmos",
       "Educacional"
     ],
     "tags": [
-      "JavaScript",
+      "TypeScript",
+      "React",
       "Grafos",
       "Dijkstra",
       "A*",
@@ -3332,7 +3333,7 @@ export const projects = [
         {
           "heading": "Arquitetura",
           "paragraphs": [
-            "Aplicação estática em HTML, CSS e JavaScript, sem servidor nem conta. Toda a execução acontece no navegador."
+            "Aplicação estática em React, TypeScript e Vite, sem servidor nem conta. Toda a execução acontece no navegador."
           ],
           "flow": [
             "Cenário ou grafo próprio",
@@ -3461,7 +3462,7 @@ export const projects = [
         {
           "heading": "Architecture",
           "paragraphs": [
-            "Static application in HTML, CSS and JavaScript, with no server and no account. All execution happens in the browser."
+            "Static application in React, TypeScript and Vite, with no server and no account. All execution happens in the browser."
           ],
           "flow": [
             "Scenario or custom graph",
@@ -3704,7 +3705,7 @@ export const projects = [
         "learn": [
           "Separar regra de negócio da interface permitiu reaproveitar a lógica em outro ambiente."
         ],
-        "status": "Projeto acadêmico preservado e evoluído. Código público, com a versão original em Python e a web, que segundo o README está no Firebase Hosting (não revalidado).",
+        "status": "Projeto acadêmico preservado e evoluído. Código público, com a versão original em Python e a web, que, conforme a documentação do repositório, está no Firebase Hosting.",
         "avail": [
           "Público",
           "Disponível",
@@ -3831,7 +3832,7 @@ export const projects = [
         "learn": [
           "Separating business rules from the interface allowed reusing the logic in another environment."
         ],
-        "status": "Academic project preserved and evolved. Public code, with the original Python version and the web version, which per the README is on Firebase Hosting (not re-verified).",
+        "status": "Academic project preserved and evolved. Public code, with the original Python version and the web version, which, as documented in the repository, is on Firebase Hosting.",
         "avail": [
           "Public",
           "Available",
@@ -3994,7 +3995,7 @@ export const projects = [
         "learn": [
           "Cálculo puro e testável deixa a interface fina."
         ],
-        "status": "Projeto acadêmico evoluído. Segundo o README (hospedagem e disponibilidade não revalidadas): frontend no Firebase Hosting, backend na Vercel e PostgreSQL no Neon. O README informa que a conta de demonstração está temporariamente indisponível.",
+        "status": "Projeto acadêmico evoluído. Hospedagem conforme a documentação do repositório: frontend no Firebase Hosting, backend na Vercel e PostgreSQL no Neon. A documentação do repositório informa que a conta de demonstração está temporariamente indisponível.",
         "avail": [
           "Público",
           "Aplicação no ar, sem conta demo",
@@ -4125,7 +4126,7 @@ export const projects = [
         "learn": [
           "Pure, testable calculation keeps the interface thin."
         ],
-        "status": "Academic project evolved. Per the README (hosting and availability not re-verified): frontend on Firebase Hosting, backend on Vercel and PostgreSQL on Neon. The README states that the demo account is temporarily unavailable.",
+        "status": "Academic project evolved. Hosting as documented in the repository: frontend on Firebase Hosting, backend on Vercel and PostgreSQL on Neon. The repository documentation states that the demo account is temporarily unavailable.",
         "avail": [
           "Public",
           "App online, no demo account",
@@ -4278,7 +4279,7 @@ export const projects = [
         "learn": [
           "Preservar o original ao lado da evolução mostra o que mudou e o que não mudou."
         ],
-        "status": "Projeto acadêmico preservado e evoluído. Código público, com a versão desktop e a web, que segundo o README está no Firebase Hosting (não revalidado).",
+        "status": "Projeto acadêmico preservado e evoluído. Código público, com a versão desktop e a web, que, conforme a documentação do repositório, está no Firebase Hosting.",
         "avail": [
           "Público",
           "Disponível",
@@ -4401,7 +4402,7 @@ export const projects = [
         "learn": [
           "Keeping the original beside its evolution shows what changed and what did not."
         ],
-        "status": "Academic project preserved and evolved. Public code, with the desktop version and the web version, which per the README is on Firebase Hosting (not re-verified).",
+        "status": "Academic project preserved and evolved. Public code, with the desktop version and the web version, which, as documented in the repository, is on Firebase Hosting.",
         "avail": [
           "Public",
           "Available",
