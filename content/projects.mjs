@@ -2407,7 +2407,7 @@ export const projects = [
     "accent": "#60a5fa",
     "isPrivate": true,
     "hasCompactAccess": false,
-    "coverSource": "cofre/login.png",
+    "coverSource": "cofre/1-login.png",
     "appAccess": false,
     "links": {
       "repo": null,
@@ -2482,8 +2482,8 @@ export const projects = [
         ]
       },
       "screenshots": [
-        {"src": "/assets/projects/cofre/login.png", "alt": "Tela de login do Cofre, com campos de e-mail e senha", "caption": "Tela de login, captura de ambiente de teste isolado, sem dados reais."},
-        {"src": "/assets/projects/cofre/projetos.png", "alt": "Catálogo de projetos do Cofre vazio, com menu lateral e botão Novo projeto", "caption": "Catálogo de projetos vazio, captura de ambiente de teste isolado, sem dados reais."}
+        {"src": "/assets/projects/cofre/1-login.png", "alt": "Tela de login do Cofre, com campos de e-mail e senha", "caption": "Tela de login, captura de ambiente de teste isolado, sem dados reais."},
+        {"src": "/assets/projects/cofre/2-projetos.png", "alt": "Catálogo de projetos do Cofre vazio, com menu lateral e botão Novo projeto", "caption": "Catálogo de projetos vazio, captura de ambiente de teste isolado, sem dados reais."}
       ],
       "asideBlocks": [
         {
@@ -2598,8 +2598,8 @@ export const projects = [
         ]
       },
       "screenshots": [
-        {"src": "/assets/projects/cofre/login.png", "alt": "Cofre login screen with email and password fields", "caption": "Login screen, captured in an isolated test environment, no real data."},
-        {"src": "/assets/projects/cofre/projetos.png", "alt": "Empty Cofre project catalog with side menu and New project button", "caption": "Empty project catalog, captured in an isolated test environment, no real data."}
+        {"src": "/assets/projects/cofre/1-login.png", "alt": "Cofre login screen with email and password fields", "caption": "Login screen, captured in an isolated test environment, no real data."},
+        {"src": "/assets/projects/cofre/2-projetos.png", "alt": "Empty Cofre project catalog with side menu and New project button", "caption": "Empty project catalog, captured in an isolated test environment, no real data."}
       ],
       "asideBlocks": [
         {
