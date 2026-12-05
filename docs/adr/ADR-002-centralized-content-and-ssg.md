@@ -5,7 +5,7 @@
 
 ## Contexto
 
-Na versão anterior, os dados dos 14 projetos estavam duplicados em mais de 10 arquivos manuais (`index.html`, `en/index.html`, 28 páginas de estudos de caso, `content/cases.mjs`, `scripts/build-site.mjs`, `scripts/covers.mjs`, `scripts/validate-site.mjs`, `scripts/check-demos.mjs`, `assets/site.js` e `sitemap.xml`). Além de dificultar a inclusão de novos projetos, a duplicação gerou divergências reais (como rótulos de currículo distintos entre home e estudos de caso) e exigia mutação de HTML via regex no build.
+Na versão anterior, os dados dos 15 projetos estavam duplicados em mais de 10 arquivos manuais (`index.html`, `en/index.html`, 28 páginas de estudos de caso, `content/cases.mjs`, `scripts/build-site.mjs`, `scripts/covers.mjs`, `scripts/validate-site.mjs`, `scripts/check-demos.mjs`, `assets/site.js` e `sitemap.xml`). Além de dificultar a inclusão de novos projetos, a duplicação gerou divergências reais (como rótulos de currículo distintos entre home e estudos de caso) e exigia mutação de HTML via regex no build.
 
 ## Decisão
 
