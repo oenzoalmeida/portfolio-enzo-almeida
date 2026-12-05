@@ -10,7 +10,7 @@ import {
 } from '../../assets/js/core/filter-engine.mjs';
 
 test('normalizeText remove acentos, maiusculas e espacos extras', () => {
-  assert.equal(normalizeText('  PratoJá  '), 'pratoja');
+  assert.equal(normalizeText('  Coração  '), 'coracao');
   assert.equal(normalizeText('Código Aberto'), 'codigo aberto');
   assert.equal(normalizeText(null), '');
 });
