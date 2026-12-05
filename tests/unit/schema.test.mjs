@@ -4,8 +4,8 @@ import { projects } from '../../content/projects.mjs';
 import { experienceSteps, siteConfig, skillGroups, translations } from '../../content/site.mjs';
 import { validateProjectsData, validateSiteData } from '../../content/schema.mjs';
 
-test('catalogo centralizado de 14 projetos e dados do site passam sem erros de schema', () => {
-  assert.equal(projects.length, 14);
+test('catalogo centralizado de 15 projetos e dados do site passam sem erros de schema', () => {
+  assert.equal(projects.length, 15);
   assert.deepEqual(validateProjectsData(projects), []);
   assert.deepEqual(validateSiteData(siteConfig, translations, experienceSteps, skillGroups), []);
 
@@ -13,7 +13,7 @@ test('catalogo centralizado de 14 projetos e dados do site passam sem erros de s
     acc[p.group] = (acc[p.group] || 0) + 1;
     return acc;
   }, {});
-  assert.deepEqual(counts, { featured: 6, complementary: 5, academic: 3 });
+  assert.deepEqual(counts, { featured: 6, complementary: 6, academic: 3 });
 });
 
 test('validador detecta violacao de privacidade em projeto privado', () => {
