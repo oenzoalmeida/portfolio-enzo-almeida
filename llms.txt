@@ -1,10 +1,10 @@
 # Enzo Almeida
 
-> Desenvolvedor de Software Júnior na Zé Registra e estudante de Ciência da Computação (UNIP). Portfólio bilíngue (PT-BR e EN) com 14 estudos de caso de projetos pessoais e acadêmicos em desenvolvimento Full Stack, backend e IA aplicada.
+> Desenvolvedor de Software Júnior na Zé Registra e estudante de Ciência da Computação (UNIP). Portfólio bilíngue (PT-BR e EN) com 15 estudos de caso de projetos pessoais e acadêmicos em desenvolvimento Full Stack, backend e IA aplicada.
 
 ## Páginas principais
-- [Portfólio (PT-BR)](https://portfolio-enzo-almeida.vercel.app/): Página inicial com os 14 projetos, trajetória profissional, competências técnicas e contato.
-- [Portfolio (EN)](https://portfolio-enzo-almeida.vercel.app/en/): English version with all 14 case studies, career summary, technical skills and contact.
+- [Portfólio (PT-BR)](https://portfolio-enzo-almeida.vercel.app/): Página inicial com os 15 projetos, trajetória profissional, competências técnicas e contato.
+- [Portfolio (EN)](https://portfolio-enzo-almeida.vercel.app/en/): English version with all 15 case studies, career summary, technical skills and contact.
 - [Currículo profissional (PT-BR PDF)](https://portfolio-enzo-almeida.vercel.app/assets/curriculo-enzo-almeida.pdf)
 - [Professional Resume (EN PDF)](https://portfolio-enzo-almeida.vercel.app/assets/curriculo-enzo-almeida-en.pdf)
 - [Versão completa para leitura técnica (llms-full.txt)](https://portfolio-enzo-almeida.vercel.app/llms-full.txt)
@@ -15,7 +15,7 @@
 - Ciência da Computação · UNIP (DESDE 2024): Graduação em andamento.
 - Tecnologia na operação de um negócio familiar (INÍCIO DA TRAJETÓRIA): Uso de ferramentas digitais para organizar atividades e resolver problemas operacionais no setor alimentício.
 
-## Estudos de caso (14 projetos)
+## Estudos de caso (15 projetos)
 - [PenteFino](https://portfolio-enzo-almeida.vercel.app/projetos/pentefino/) ([EN](https://portfolio-enzo-almeida.vercel.app/en/projetos/pentefino/)): Ferramenta em desenvolvimento para identificar inconsistências em PDFs com análise assistida por IA. (Java, Spring Boot, React, Gemini; projeto privado, apenas informações técnicas autorizadas)
 - [QueueFlow](https://portfolio-enzo-almeida.vercel.app/projetos/queueflow/) ([EN](https://portfolio-enzo-almeida.vercel.app/en/projetos/queueflow/)): Sistema de filas e guichês com atualização instantânea entre atendimento, totem e display público. (Java, Spring Boot, WebSocket, React, PostgreSQL; código-fonte público)
 - [ConfereVision](https://portfolio-enzo-almeida.vercel.app/projetos/conferevision/) ([EN](https://portfolio-enzo-almeida.vercel.app/en/projetos/conferevision/)): Conferência de kits por imagem e vídeo, comparando objetos detectados com quantidades esperadas. (Python, Django, OpenCV, YOLOX, PostgreSQL; código-fonte público)
