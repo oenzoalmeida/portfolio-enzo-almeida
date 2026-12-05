@@ -252,7 +252,7 @@ export function renderCaseStudyPage(project, allProjects, lang) {
   // 6. Indice de secoes (TOC) gerado a partir dos h2 coletados
   const tocHtml =
     headings.length >= 4
-      ? `<nav class="case-toc" aria-label="${escAttr(cs.tocAria)}"><p class="case-toc-title">${esc(cs.tocTitle)}</p><ol>${headings.map((item) => `<li><a href="#${escAttr(item.id)}">${esc(item.text)}</a></li>`).join('')}</ol></nav>`
+      ? `<nav class="case-toc" aria-label="${escAttr(cs.tocAria)}"><details open data-case-toc><summary class="case-toc-title">${esc(cs.tocTitle)}</summary><ol>${headings.map((item) => `<li><a href="#${escAttr(item.id)}">${esc(item.text)}</a></li>`).join('')}</ol></details></nav>`
       : '';
 
   // 7. Aside lateral
@@ -266,8 +266,8 @@ export function renderCaseStudyPage(project, allProjects, lang) {
     })
     .join('');
 
-  const asideCoverHtml = loc.hasAsideCover
-    ? `<figure class="aside-cover"><button type="button" class="screenshot-trigger" data-lightbox-trigger data-lightbox-index="0" data-lightbox-src="${escAttr(coverUrl(project.id, lang))}" data-lightbox-alt="${escAttr(coverAlt(project, lang))}" data-lightbox-caption="${escAttr(coverAlt(project, lang))}" data-lightbox-kind="illustrative" aria-label="${escAttr(cs.galleryZoomHint + ': ' + coverAlt(project, lang))}"><img alt="${escAttr(coverAlt(project, lang))}" src="${escAttr(coverUrl(project.id, lang))}" width="1200" height="630" loading="lazy" decoding="async"/><span class="screenshot-zoom-hint" aria-hidden="true">${esc(cs.galleryIllustrativeBadge)} ⤢</span></button></figure>`
+  const asideCoverHtml = loc.hasAsideCover && project.coverSource
+    ? `<figure class="aside-cover"><button type="button" class="screenshot-trigger" data-lightbox-trigger data-lightbox-index="0" data-lightbox-src="${escAttr(coverUrl(project.id, lang))}" data-lightbox-alt="${escAttr(coverAlt(project, lang))}" data-lightbox-caption="${escAttr(coverAlt(project, lang))}" data-lightbox-kind="real" aria-label="${escAttr(cs.galleryZoomHint + ': ' + coverAlt(project, lang))}"><img alt="${escAttr(coverAlt(project, lang))}" src="${escAttr(coverUrl(project.id, lang))}" width="1200" height="630" loading="lazy" decoding="async"/><span class="screenshot-zoom-hint" aria-hidden="true">${esc(cs.galleryZoomHint)} ⤢</span></button></figure>`
     : '';
 
   const asideHtml = `<aside><h3>${esc(cs.asideTitle)}</h3>${asideBlocksHtml}${asideCoverHtml}</aside>`;

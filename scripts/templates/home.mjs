@@ -30,8 +30,8 @@ export function coverAlt(project, lang) {
       : `${project.name} cover: real application screenshot`;
   }
   return lang === 'pt'
-    ? `Capa ilustrativa de ${project.name}: ilustração conceitual, não é uma captura da aplicação`
-    : `Illustrative cover for ${project.name}: conceptual illustration, not an application screenshot`;
+    ? `Capa de ${project.name}: identificação tipográfica do projeto, sem captura da aplicação`
+    : `${project.name} cover: typographic project identification, no application screenshot`;
 }
 
 export function renderProjectCard(project, lang) {
