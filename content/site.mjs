@@ -278,7 +278,7 @@ export const translations = {
       heading: 'Página não encontrada',
       lead: 'O endereço acessado não existe ou foi movido. Use os atalhos abaixo ou a busca global (Ctrl+K) para localizar projetos e estudos de caso.',
       backHome: 'Voltar para o início',
-      viewProjects: 'Ver os 14 projetos',
+      viewProjects: 'Ver os 15 projetos',
       englishHome: 'English version',
       openSearch: 'Buscar no portfólio (Ctrl+K)',
       featuredHeading: 'Acessos rápidos'
@@ -417,7 +417,7 @@ export const translations = {
       heading: 'Page not found',
       lead: 'The requested page does not exist or has moved. Use the links below or global search (Ctrl+K) to locate projects and case studies.',
       backHome: 'Back to home',
-      viewProjects: 'Browse all 14 projects',
+      viewProjects: 'Browse all 15 projects',
       englishHome: 'Versão em português',
       openSearch: 'Search portfolio (Ctrl+K)',
       featuredHeading: 'Quick links'
