@@ -9,10 +9,11 @@ const ids = [
   'devjourney',
   'queueflow',
   'conferevision',
-  'eventpass',
+  'syncflow',
   'ledgerflow',
   'autociclo',
   'taskflow',
+  'routelab',
   'sistema-estoque',
   'consumo-energia',
   'calculadora-python'
