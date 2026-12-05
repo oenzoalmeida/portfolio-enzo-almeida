@@ -49,28 +49,28 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio-enzo-almeida.vercel.app/projetos/conferevision/"/>
   </url>
   <url>
-    <loc>https://portfolio-enzo-almeida.vercel.app/projetos/eventpass/</loc>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio-enzo-almeida.vercel.app/projetos/eventpass/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-enzo-almeida.vercel.app/en/projetos/eventpass/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio-enzo-almeida.vercel.app/projetos/eventpass/"/>
+    <loc>https://portfolio-enzo-almeida.vercel.app/projetos/syncflow/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio-enzo-almeida.vercel.app/projetos/syncflow/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-enzo-almeida.vercel.app/en/projetos/syncflow/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio-enzo-almeida.vercel.app/projetos/syncflow/"/>
   </url>
   <url>
-    <loc>https://portfolio-enzo-almeida.vercel.app/en/projetos/eventpass/</loc>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio-enzo-almeida.vercel.app/projetos/eventpass/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-enzo-almeida.vercel.app/en/projetos/eventpass/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio-enzo-almeida.vercel.app/projetos/eventpass/"/>
+    <loc>https://portfolio-enzo-almeida.vercel.app/en/projetos/syncflow/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio-enzo-almeida.vercel.app/projetos/syncflow/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-enzo-almeida.vercel.app/en/projetos/syncflow/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio-enzo-almeida.vercel.app/projetos/syncflow/"/>
   </url>
   <url>
-    <loc>https://portfolio-enzo-almeida.vercel.app/projetos/pratoja/</loc>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio-enzo-almeida.vercel.app/projetos/pratoja/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-enzo-almeida.vercel.app/en/projetos/pratoja/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio-enzo-almeida.vercel.app/projetos/pratoja/"/>
+    <loc>https://portfolio-enzo-almeida.vercel.app/projetos/ledgerflow/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio-enzo-almeida.vercel.app/projetos/ledgerflow/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-enzo-almeida.vercel.app/en/projetos/ledgerflow/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio-enzo-almeida.vercel.app/projetos/ledgerflow/"/>
   </url>
   <url>
-    <loc>https://portfolio-enzo-almeida.vercel.app/en/projetos/pratoja/</loc>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio-enzo-almeida.vercel.app/projetos/pratoja/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-enzo-almeida.vercel.app/en/projetos/pratoja/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio-enzo-almeida.vercel.app/projetos/pratoja/"/>
+    <loc>https://portfolio-enzo-almeida.vercel.app/en/projetos/ledgerflow/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio-enzo-almeida.vercel.app/projetos/ledgerflow/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-enzo-almeida.vercel.app/en/projetos/ledgerflow/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio-enzo-almeida.vercel.app/projetos/ledgerflow/"/>
   </url>
   <url>
     <loc>https://portfolio-enzo-almeida.vercel.app/projetos/autociclo/</loc>
@@ -143,6 +143,18 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio-enzo-almeida.vercel.app/projetos/devjourney/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-enzo-almeida.vercel.app/en/projetos/devjourney/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio-enzo-almeida.vercel.app/projetos/devjourney/"/>
+  </url>
+  <url>
+    <loc>https://portfolio-enzo-almeida.vercel.app/projetos/routelab/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio-enzo-almeida.vercel.app/projetos/routelab/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-enzo-almeida.vercel.app/en/projetos/routelab/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio-enzo-almeida.vercel.app/projetos/routelab/"/>
+  </url>
+  <url>
+    <loc>https://portfolio-enzo-almeida.vercel.app/en/projetos/routelab/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio-enzo-almeida.vercel.app/projetos/routelab/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-enzo-almeida.vercel.app/en/projetos/routelab/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio-enzo-almeida.vercel.app/projetos/routelab/"/>
   </url>
   <url>
     <loc>https://portfolio-enzo-almeida.vercel.app/projetos/sistema-estoque/</loc>
