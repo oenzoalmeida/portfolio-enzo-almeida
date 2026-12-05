@@ -174,9 +174,9 @@ for (const lang of ['pt', 'en']) {
       await expect(dialog).toBeHidden();
       await expect(firstTrigger).toBeFocused();
 
-      // Projeto sem captura publicável não exibe capa lateral nem selo ilustrativo
+      // Projeto privado com capturas de ambiente isolado: sem selo ilustrativo
       await page.goto(cofreUrl);
-      await expect(page.locator('[data-lightbox-trigger]')).toHaveCount(0);
+      await expect(page.locator('[data-lightbox-trigger]').first()).toBeAttached();
       await expect(page.locator('body')).not.toContainText(
         lang === 'en' ? 'Illustrative representation' : 'Representação ilustrativa'
       );
