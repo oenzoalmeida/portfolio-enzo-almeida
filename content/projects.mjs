@@ -2407,7 +2407,7 @@ export const projects = [
     "accent": "#60a5fa",
     "isPrivate": true,
     "hasCompactAccess": false,
-    "coverSource": null,
+    "coverSource": "cofre/login.png",
     "appAccess": false,
     "links": {
       "repo": null,
@@ -2481,7 +2481,10 @@ export const projects = [
           "A arquitetura e os controles descritos estão documentados no repositório privado. Esta apresentação não constitui certificação ou auditoria independente de segurança."
         ]
       },
-      "screenshots": [],
+      "screenshots": [
+        {"src": "/assets/projects/cofre/login.png", "alt": "Tela de login do Cofre, com campos de e-mail e senha", "caption": "Tela de login, captura de ambiente de teste isolado, sem dados reais."},
+        {"src": "/assets/projects/cofre/projetos.png", "alt": "Catálogo de projetos do Cofre vazio, com menu lateral e botão Novo projeto", "caption": "Catálogo de projetos vazio, captura de ambiente de teste isolado, sem dados reais."}
+      ],
       "asideBlocks": [
         {
           "type": "note",
@@ -2594,7 +2597,10 @@ export const projects = [
           "The architecture and controls are documented in the private repository. This case study is not an independent security audit or certification."
         ]
       },
-      "screenshots": [],
+      "screenshots": [
+        {"src": "/assets/projects/cofre/login.png", "alt": "Cofre login screen with email and password fields", "caption": "Login screen, captured in an isolated test environment, no real data."},
+        {"src": "/assets/projects/cofre/projetos.png", "alt": "Empty Cofre project catalog with side menu and New project button", "caption": "Empty project catalog, captured in an isolated test environment, no real data."}
+      ],
       "asideBlocks": [
         {
           "type": "note",
