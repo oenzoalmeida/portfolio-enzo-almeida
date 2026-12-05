@@ -1,4 +1,4 @@
-// Fonte unica de verdade dos 14 projetos do portfolio (PT-BR e EN).
+// Fonte unica de verdade dos 15 projetos do portfolio (PT-BR e EN).
 // A partir deste modulo, o build gera:
 // - os cartoes da pagina inicial (/ e /en/);
 // - as 28 paginas individuais de estudos de caso (/projetos/<id>/ e /en/projetos/<id>/);
@@ -921,315 +921,318 @@ export const projects = [
     }
   },
   {
-    "id": "eventpass",
-    "name": "EventPass",
+    "id": "syncflow",
+    "name": "SyncFlow",
     "group": "featured",
     "category": "web",
     "applicationCategory": "BusinessApplication",
-    "accent": "#8b5cf6",
+    "accent": "#f59e0b",
     "isPrivate": false,
     "hasCompactAccess": true,
-    "coverSource": "eventpass/area-publica.png",
+    "coverSource": "syncflow/desktop-visao-geral.png",
     "appAccess": false,
     "links": {
-      "repo": "https://github.com/oenzoalmeida/eventpass",
-      "live": "https://eventpass.3.149.24.102.sslip.io/demo",
+      "repo": "https://github.com/oenzoalmeida/syncflow",
+      "live": "https://syncflow-demo-oe-bzgygpc9h0hub0h5.brazilsouth-01.azurewebsites.net",
       "liveLabel": {
         "pt": "Demonstração",
         "en": "Demo"
       }
     },
     "cardTags": [
-      "React",
-      "TypeScript",
       "Node.js",
-      "QR Code"
+      "TypeScript",
+      "React",
+      "PostgreSQL"
     ],
     "tags": [
-      "React",
-      "TypeScript",
       "Node.js",
-      "QR Code"
+      "TypeScript",
+      "React",
+      "PostgreSQL",
+      "Filas"
     ],
     "pt": {
-      "coverSubtitle": "Inscrições e presença",
+      "coverSubtitle": "Fila de tarefas distribuída",
       "status": null,
-      "tagline": "Inscrição, QR Code e presença",
-      "summary": "Inscrições em eventos, ingressos com QR Code, check-in e pontuação após presença validada.",
-      "metaDesc": "Inscrições em eventos, ingressos com QR Code, check-in e pontuação após presença validada.",
-      "ogDesc": "Inscrições em eventos, ingressos com QR Code, check-in e pontuação após presença validada.",
-      "eyebrow": "Eventos & experiência · ESTUDO DE CASO",
-      "lead": "Inscrições em eventos, ingressos com QR Code, check-in e pontuação após presença validada.",
+      "tagline": "Processamento de tarefas com Postgres",
+      "summary": "Plataforma distribuída de processamento de tarefas: filas com prioridades, agendamento, retentativas com backoff e workers em múltiplos processos, usando o PostgreSQL como única infraestrutura de fila.",
+      "metaDesc": "SyncFlow: plataforma distribuída de processamento de tarefas com Node, TypeScript, React e PostgreSQL como fila. Filas com prioridades, agendamento, retentativas, DLQ e painel responsivo. Demonstração pública.",
+      "ogDesc": "Plataforma distribuída de processamento de tarefas com PostgreSQL como única infraestrutura de fila. Node, TypeScript e React.",
+      "eyebrow": "Backend & produto · ESTUDO DE CASO",
+      "lead": "Plataforma distribuída de processamento de tarefas, com o PostgreSQL como única infraestrutura de fila (FOR UPDATE SKIP LOCKED, sem Redis nem RabbitMQ). Demonstração pública com contas de operação e leitura; a primeira requisição após um período parado pode demorar.",
       "sections": [
         {
           "heading": "O desafio",
           "paragraphs": [
-            "Organizar inscrições e controlar a presença dos participantes, reduzindo etapas manuais para os organizadores."
+            "Processar tarefas em segundo plano com garantias claras de entrega, concorrência controlada e recuperação de falhas, sem adicionar infraestrutura além do banco de dados."
           ]
         },
         {
           "heading": "A solução",
           "paragraphs": [
-            "Área pública de eventos, inscrições e ranking, com painel protegido, check-in por QR Code e relatórios."
+            "Fila persistente no próprio PostgreSQL com FOR UPDATE SKIP LOCKED, workers em múltiplos processos e um painel web para criar, acompanhar e reprocessar tarefas."
           ]
         },
         {
           "heading": "Principais funcionalidades",
           "items": [
-            "Publicação de eventos, controle de vagas e emissão de ingressos.",
-            "Check-in por QR Code ou código do ingresso, com aviso de leitura repetida.",
-            "Ranking, relatórios de presença e exportação CSV."
+            "Filas com prioridades, agendamento e limite de concorrência por fila.",
+            "Chave de idempotência, retentativas com backoff exponencial, timeout e heartbeat com lease.",
+            "Recuperação de tarefas abandonadas, fila de falhas (DLQ) e reprocessamento controlado.",
+            "Histórico de execuções, logs estruturados, usuários com papéis e isolamento por organização.",
+            "API documentada (OpenAPI) e painel responsivo."
           ]
         },
         {
           "heading": "Arquitetura",
           "paragraphs": [
-            "React e TypeScript no frontend, Node.js na API, testes e verificações automatizadas no CI."
+            "API em Node e TypeScript, painel em React e PostgreSQL como fila e banco de dados. A entrega é pelo menos uma vez (at-least-once); a idempotência do efeito depende do handler, e isso está documentado."
           ],
           "flow": [
-            "React",
-            "API Node.js",
-            "Inscrição + check-in",
-            "Validação da presença"
+            "Painel React",
+            "API Node + TypeScript",
+            "Fila no PostgreSQL (SKIP LOCKED)",
+            "Workers em múltiplos processos"
           ]
         },
         {
           "heading": "Decisões e aprendizados",
           "items": [
-            "A pontuação é concedida somente após check-in válido.",
-            "A página /demo simula o fluxo com dados fictícios sem alterar a produção.",
-            "Ingressos são acessados pelo link emitido, sem recuperação automática por e-mail."
+            "Postgres como única infraestrutura de fila reduz peças móveis sem abrir mão de concorrência segura.",
+            "A garantia declarada é at-least-once; exactly-once não é prometido.",
+            "Somente tipos de tarefa predefinidos e seguros são executados; nenhum código arbitrário roda na plataforma."
           ]
         },
         {
           "heading": "Escopo e limitações",
           "paragraphs": [
-            "A demonstração simula o fluxo com dados fictícios. Ingressos reais dependem do link emitido, sem recuperação automática por e-mail."
+            "A demonstração pública roda com dados de exemplo, apagados após 6 horas, e troca de senha, usuários e chaves de API ficam desativados. A hospedagem suspende a aplicação após um período parado, e a primeira requisição seguinte pode demorar. Detalhes e limites estão documentados no repositório."
           ]
         }
       ],
       "evidence": {
         "items": [
-          "Demonstração pública do fluxo em /demo",
-          "CI com lint, testes, typecheck e build",
-          "Capturas documentadas"
+          "Demonstração pública com contas de operação e leitura, publicadas no README",
+          "Testes unitários, de integração com PostgreSQL real e experimentos reproduzíveis",
+          "Capturas reais do painel em desktop e mobile no repositório"
         ]
       },
       "screenshots": [
         {
-          "src": "/assets/projects/eventpass/area-publica.png",
-          "alt": "Área pública do EventPass com a lista de próximos eventos, vazia na captura",
-          "caption": "Captura da interface do EventPass."
+          "src": "/assets/projects/syncflow/desktop-visao-geral.png",
+          "alt": "Visão geral do painel do SyncFlow com indicadores das filas",
+          "caption": "Captura real do painel do SyncFlow com dados de demonstração."
         },
         {
-          "src": "/assets/projects/eventpass/entrada-painel.png",
-          "alt": "Tela de entrada no painel do organizador do EventPass",
-          "caption": "Captura da interface do EventPass."
+          "src": "/assets/projects/syncflow/desktop-tarefas.png",
+          "alt": "Lista de tarefas do SyncFlow com estados e prioridades",
+          "caption": "Captura real do painel do SyncFlow com dados de demonstração."
+        },
+        {
+          "src": "/assets/projects/syncflow/desktop-filas.png",
+          "alt": "Filas do SyncFlow com limites de concorrência",
+          "caption": "Captura real do painel do SyncFlow com dados de demonstração."
         }
       ],
       "asideBlocks": [
         {
           "type": "link",
           "variant": "main",
-          "href": "https://eventpass.3.149.24.102.sslip.io/demo",
-          "label": "Demonstração externa"
+          "href": "https://syncflow-demo-oe-bzgygpc9h0hub0h5.brazilsouth-01.azurewebsites.net",
+          "label": "Demonstração pública"
         },
         {
           "type": "link",
           "variant": "secondary",
-          "href": "https://github.com/oenzoalmeida/eventpass",
+          "href": "https://github.com/oenzoalmeida/syncflow",
           "label": "Código no GitHub"
         }
       ],
       "hasAsideCover": false,
       "caseStudy": {
-        "ctx": "Organizadores de eventos pequenos controlam inscrições e presença em planilhas e listas de papel. O EventPass cobre o caminho completo: publicar o evento, inscrever, emitir ingresso com QR Code e validar a presença no celular.",
+        "ctx": "Sistemas precisam executar trabalhos em segundo plano: relatórios, integrações e rotinas pesadas. O SyncFlow atende esse caso com uma fila persistente no PostgreSQL, workers escaláveis e um painel de operação, sem exigir Redis ou RabbitMQ.",
         "flow": [
-          "Organizador publica o evento",
-          "Participante se inscreve",
-          "Ingresso com QR Code",
-          "Check-in pela câmera",
-          "Pontos e ranking"
+          "Tarefa criada no painel ou pela API",
+          "Fila no PostgreSQL",
+          "Worker executa com lease e heartbeat",
+          "Resultado, retentativa ou DLQ"
         ],
         "rules": [
-          "Uma inscrição por participante em cada evento, com controle de vagas.",
-          "Um check-in por inscrição e um lançamento de pontos por check-in. Pontos só existem após check-in válido.",
-          "Evento passa por rascunho, publicado e encerrado. Só rascunho sem inscrições pode ser excluído.",
-          "Cancelamento libera a vaga, mas só antes do check-in."
+          "Entrega pelo menos uma vez (at-least-once); a idempotência do efeito depende do handler.",
+          "Somente tipos de tarefa predefinidos e seguros; nenhum comando arbitrário é executado.",
+          "Isolamento por organização e papéis: proprietário, admin, operador e leitor."
         ],
         "challenges": [
           [
-            "Vagas e check-ins simultâneos sem corrida.",
-            "Inscrição e check-in rodam em transação BEGIN IMMEDIATE, e as regras críticas também são constraints do banco (UNIQUE por evento e participante)."
+            "Concorrência segura sem infraestrutura extra.",
+            "FOR UPDATE SKIP LOCKED no PostgreSQL como mecanismo único de fila."
           ],
           [
-            "Validar no cliente e no servidor sem duplicar regras.",
-            "Schemas Zod num pacote compartilhado usados pelo formulário e pela API."
-          ],
-          [
-            "Ingresso sem e-mail.",
-            "O link do ingresso é a única forma de acesso, e a página orienta guardá-lo. A recuperação por e-mail ficou como etapa futura."
+            "Recuperar tarefas abandonadas.",
+            "Heartbeat com lease e reenfileiramento automático de tarefas presas."
           ]
         ],
         "security": [
-          "Painel administrativo com sessão segura, senhas com scrypt e limite de 10 tentativas por 15 minutos por IP.",
-          "Ranking com nomes abreviados e limite de requisições na inscrição.",
-          "Segundo o README, a câmera do check-in exige HTTPS e o cookie de sessão é Secure em produção."
+          "Usuários com papéis e isolamento por organização.",
+          "Chaves de API e escopo mínimo na demonstração pública.",
+          "Tipos de tarefa predefinidos; nenhum código arbitrário."
         ],
         "tests": [
-          "Vitest na API e no frontend, incluindo teste de concorrência. O CI roda typecheck, lint com regras de acessibilidade (jsx-a11y), testes e build em cada pull request."
+          "Testes unitários e de integração com PostgreSQL real, incluindo encerramento abrupto de worker (kill -9), e experimentos de desempenho reproduzíveis documentados no repositório."
         ],
         "learn": [
-          "Constraints no banco são a última linha de defesa das regras de negócio.",
-          "Uma página de demonstração com dados fictícios no navegador mostra o fluxo mesmo sem eventos abertos."
+          "Um banco relacional maduro cobre mais casos de fila do que a prática sugere.",
+          "Declarar a garantia real (at-least-once) evita promessas que o sistema não cumpre."
         ],
-        "status": "Segundo o README (hospedagem não revalidada): publicado em servidor próprio com SQLite. Há uma variante em homologação com PostgreSQL (Neon) e Netlify Functions, documentada à parte e fora desta página. Ingressos por e-mail não existem.",
+        "status": "Demonstração pública com dados de exemplo, apagados após 6 horas. Contas de operação e leitura publicadas no README. A primeira requisição após um período parado pode demorar.",
         "avail": [
           "Público",
           "Disponível",
-          "Disponível",
-          "Publicado"
+          "Indisponível",
+          "Demonstração online"
         ]
       }
     },
     "en": {
-      "coverSubtitle": "Registration and attendance",
+      "coverSubtitle": "Distributed task queue",
       "status": null,
-      "tagline": "Registration, QR codes and attendance",
-      "summary": "Event registration, QR-code tickets, check-in and points awarded after attendance is verified.",
-      "metaDesc": "Event registration, QR-code tickets, check-in and points awarded after attendance is verified.",
-      "ogDesc": "Event registration, QR-code tickets, check-in and points awarded after attendance is verified.",
-      "eyebrow": "Events & experience · CASE STUDY",
-      "lead": "Event registration, QR-code tickets, check-in and points awarded after attendance is verified.",
+      "tagline": "Task processing on Postgres",
+      "summary": "Distributed task processing platform: queues with priorities, scheduling, backoff retries and multi-process workers, using PostgreSQL as the only queue infrastructure.",
+      "metaDesc": "SyncFlow: distributed task processing platform with Node, TypeScript, React and PostgreSQL as the queue. Priority queues, scheduling, retries, DLQ and a responsive dashboard. Public demo.",
+      "ogDesc": "Distributed task processing platform with PostgreSQL as the only queue infrastructure. Node, TypeScript and React.",
+      "eyebrow": "Backend & product · CASE STUDY",
+      "lead": "Distributed task processing platform, with PostgreSQL as the only queue infrastructure (FOR UPDATE SKIP LOCKED, no Redis or RabbitMQ). Public demo with operator and reader accounts; the first request after an idle period can take longer.",
       "sections": [
         {
           "heading": "The challenge",
           "paragraphs": [
-            "Organize registrations and track attendance while reducing manual steps for organizers."
+            "Run background work with clear delivery guarantees, controlled concurrency and failure recovery, without adding infrastructure beyond the database."
           ]
         },
         {
           "heading": "The solution",
           "paragraphs": [
-            "Public event listings, registration and rankings, with a protected dashboard, QR-code check-in and reports."
+            "A persistent queue in PostgreSQL itself with FOR UPDATE SKIP LOCKED, multi-process workers and a web dashboard to create, track and reprocess tasks."
           ]
         },
         {
           "heading": "Main features",
           "items": [
-            "Event publishing, capacity control and ticket issuance.",
-            "QR code or ticket code check-in with duplicate-scan warnings.",
-            "Rankings, attendance reports and CSV export."
+            "Queues with priorities, scheduling and per-queue concurrency limits.",
+            "Idempotency key, exponential backoff retries, timeout and lease-based heartbeat.",
+            "Recovery of abandoned tasks, dead-letter queue (DLQ) and controlled reprocessing.",
+            "Execution history, structured logs, role-based users and organization isolation.",
+            "Documented API (OpenAPI) and a responsive dashboard."
           ]
         },
         {
           "heading": "Architecture",
           "paragraphs": [
-            "React and TypeScript frontend, Node.js API, automated tests and CI checks."
+            "Node and TypeScript API, React dashboard and PostgreSQL as both queue and database. Delivery is at least once (at-least-once); effect idempotency depends on the handler, and that is documented."
           ],
           "flow": [
-            "React",
-            "Node.js API",
-            "Registration + check-in",
-            "Attendance verification"
+            "React dashboard",
+            "Node + TypeScript API",
+            "PostgreSQL queue (SKIP LOCKED)",
+            "Multi-process workers"
           ]
         },
         {
-          "heading": "Decisions and lessons learned",
+          "heading": "Decisions and lessons",
           "items": [
-            "Points are awarded only after a valid check-in.",
-            "The /demo page simulates the workflow using fictional data without modifying production.",
-            "Tickets are accessed through their issued link, without automatic email recovery."
+            "Postgres as the only queue infrastructure reduces moving parts without giving up safe concurrency.",
+            "The stated guarantee is at-least-once; exactly-once is not promised.",
+            "Only predefined, safe task types run; no arbitrary code executes on the platform."
           ]
         },
         {
           "heading": "Scope and limitations",
           "paragraphs": [
-            "The demo simulates the flow using fictional data. Real tickets rely on the issued link, without automatic email recovery."
+            "The public demo runs on sample data, erased after 6 hours, and password change, users and API keys are disabled. Hosting suspends the app after an idle period, and the next first request can take longer. Details and limits are documented in the repository."
           ]
         }
       ],
       "evidence": {
         "items": [
-          "Public workflow demo at /demo",
-          "CI with linting, tests, type checking and build",
-          "Documented screenshots"
+          "Public demo with operator and reader accounts, published in the README",
+          "Unit and integration tests with real PostgreSQL and reproducible experiments",
+          "Real dashboard captures on desktop and mobile in the repository"
         ]
       },
       "screenshots": [
         {
-          "src": "/assets/projects/eventpass/area-publica.png",
-          "alt": "EventPass public area with the upcoming events list, empty in this capture",
-          "caption": "Interface screenshot from EventPass."
+          "src": "/assets/projects/syncflow/desktop-visao-geral.png",
+          "alt": "SyncFlow dashboard overview with queue indicators",
+          "caption": "Real capture of the SyncFlow dashboard with demo data."
         },
         {
-          "src": "/assets/projects/eventpass/entrada-painel.png",
-          "alt": "EventPass organizer panel sign-in screen",
-          "caption": "Interface screenshot from EventPass."
+          "src": "/assets/projects/syncflow/desktop-tarefas.png",
+          "alt": "SyncFlow task list with states and priorities",
+          "caption": "Real capture of the SyncFlow dashboard with demo data."
+        },
+        {
+          "src": "/assets/projects/syncflow/desktop-filas.png",
+          "alt": "SyncFlow queues with concurrency limits",
+          "caption": "Real capture of the SyncFlow dashboard with demo data."
         }
       ],
       "asideBlocks": [
         {
           "type": "link",
           "variant": "main",
-          "href": "https://eventpass.3.149.24.102.sslip.io/demo",
-          "label": "External demo"
+          "href": "https://syncflow-demo-oe-bzgygpc9h0hub0h5.brazilsouth-01.azurewebsites.net",
+          "label": "Public demo"
         },
         {
           "type": "link",
           "variant": "secondary",
-          "href": "https://github.com/oenzoalmeida/eventpass",
-          "label": "Source on GitHub"
+          "href": "https://github.com/oenzoalmeida/syncflow",
+          "label": "Code on GitHub"
         }
       ],
       "hasAsideCover": false,
       "caseStudy": {
-        "ctx": "Small event organizers track sign-ups and attendance on spreadsheets and paper lists. EventPass covers the whole path: publish the event, register people, issue a QR ticket and validate attendance on a phone.",
+        "ctx": "Systems need to run background work: reports, integrations and heavy routines. SyncFlow covers that with a persistent queue in PostgreSQL, scalable workers and an operations dashboard, without requiring Redis or RabbitMQ.",
         "flow": [
-          "Organizer publishes the event",
-          "Attendee registers",
-          "Ticket with QR code",
-          "Camera check-in",
-          "Points and ranking"
+          "Task created on the dashboard or API",
+          "PostgreSQL queue",
+          "Worker runs with lease and heartbeat",
+          "Result, retry or DLQ"
         ],
         "rules": [
-          "One registration per attendee per event, with seat limits.",
-          "One check-in per registration and one points entry per check-in. Points exist only after a valid check-in.",
-          "Events move through draft, published and closed. Only a draft with no registrations can be deleted.",
-          "Cancelling frees the seat, but only before check-in."
+          "At-least-once delivery; effect idempotency depends on the handler.",
+          "Only predefined, safe task types; no arbitrary code runs.",
+          "Organization isolation and roles: owner, admin, operator and reader."
         ],
         "challenges": [
           [
-            "Simultaneous registrations and check-ins without races.",
-            "Registration and check-in run in BEGIN IMMEDIATE transactions, and critical rules are also database constraints (UNIQUE per event and attendee)."
+            "Safe concurrency without extra infrastructure.",
+            "FOR UPDATE SKIP LOCKED in PostgreSQL as the single queue mechanism."
           ],
           [
-            "Validating on client and server without duplicating rules.",
-            "Zod schemas in a shared package used by both the form and the API."
-          ],
-          [
-            "Tickets without e-mail.",
-            "The ticket link is the only way in, and the page tells people to keep it. E-mail recovery was left as a future step."
+            "Recovering abandoned tasks.",
+            "Lease-based heartbeat with automatic requeue of stuck tasks."
           ]
         ],
         "security": [
-          "Admin panel with secure sessions, scrypt passwords and a limit of 10 attempts per 15 minutes per IP.",
-          "Leaderboard with abbreviated names and rate limiting on registration.",
-          "Per the README, the check-in camera requires HTTPS and the session cookie is Secure in production."
+          "Role-based users and organization isolation.",
+          "API keys and minimal scope in the public demo.",
+          "Predefined task types; no arbitrary code."
         ],
         "tests": [
-          "Vitest on the API and frontend, including a concurrency test. CI runs typecheck, lint with accessibility rules (jsx-a11y), tests and build on every pull request."
+          "Unit and integration tests with real PostgreSQL, including abrupt worker termination (kill -9), and reproducible performance experiments documented in the repository."
         ],
         "learn": [
-          "Database constraints are the last line of defense for business rules.",
-          "A demo page with fictitious in-browser data shows the flow even when no events are open."
+          "A mature relational database covers more queue use cases than common practice suggests.",
+          "Stating the real guarantee (at-least-once) avoids promises the system cannot keep."
         ],
-        "status": "Per the README (hosting not re-verified): published on a dedicated server with SQLite. A PostgreSQL (Neon) and Netlify Functions variant is in staging, documented separately and out of scope here. E-mailed tickets do not exist.",
+        "status": "Public demo with sample data, erased after 6 hours. Operator and reader accounts published in the README. The first request after an idle period can take longer.",
         "avail": [
           "Public",
           "Available",
-          "Available",
-          "Published"
+          "Unavailable",
+          "Online demo"
         ]
       }
     }
@@ -1242,11 +1245,16 @@ export const projects = [
     "applicationCategory": "BusinessApplication",
     "accent": "#38bdf8",
     "isPrivate": false,
-    "hasCompactAccess": false,
+    "hasCompactAccess": true,
     "coverSource": "ledgerflow/1-painel-1440.png",
     "appAccess": false,
     "links": {
-      "repo": "https://github.com/oenzoalmeida/ledgerflow"
+      "repo": "https://github.com/oenzoalmeida/ledgerflow",
+      "live": "https://ledgerflow-demo-oe-ecbweqg6engeg4hx.brazilsouth-01.azurewebsites.net",
+      "liveLabel": {
+        "pt": "Demonstração",
+        "en": "Demo"
+      }
     },
     "cardTags": [
       "Java 21",
@@ -1265,11 +1273,11 @@ export const projects = [
       "coverSubtitle": "Livro-razão e conciliação",
       "status": null,
       "tagline": "Livro-razão e conciliação bancária",
-      "summary": "Plataforma de livro-razão com partidas dobradas, importação de extratos e conciliação bancária baseada em regras, com isolamento de dados entre organizações.",
-      "metaDesc": "LedgerFlow: livro-razão em partidas dobradas, importação de extratos, conciliação bancária por regras, relatórios, exportação e controle de permissões. Projeto pessoal em Java 21, Spring Boot e PostgreSQL.",
-      "ogDesc": "Livro-razão em partidas dobradas e conciliação bancária por regras. Projeto pessoal em Java 21, Spring Boot e PostgreSQL.",
+      "summary": "Plataforma multiorganização de livro-razão em partidas dobradas e conciliação bancária. Java 21, Spring Boot, PostgreSQL e Flyway.",
+      "metaDesc": "LedgerFlow: plataforma multiorganização de livro-razão em partidas dobradas e conciliação bancária. Java 21, Spring Boot, PostgreSQL e Flyway. Demonstração pública disponível.",
+      "ogDesc": "Plataforma multiorganização de livro-razão em partidas dobradas e conciliação bancária. Java 21, Spring Boot, PostgreSQL e Flyway.",
       "eyebrow": "Backend & produto · ESTUDO DE CASO",
-      "lead": "Projeto pessoal para aplicar engenharia de software, bancos de dados, segurança e processamento de transações financeiras. Evoluído a partir do PratoJá, com histórico preservado. Roda com dados sintéticos, sem dinheiro real.",
+      "lead": "Plataforma multiorganização de livro-razão em partidas dobradas e conciliação bancária, para pequenas organizações. Demonstração pública com dados de exemplo; a hospedagem tem cota diária de CPU e de saída de dados, e o primeiro acesso após um período parado pode demorar.",
       "sections": [
         {
           "heading": "O desafio",
@@ -1315,14 +1323,14 @@ export const projects = [
         {
           "heading": "Escopo e limitações",
           "paragraphs": [
-            "Projeto pessoal com dados sintéticos. Não há demonstração online, banco de produção nem uso comercial. Para executar, use Docker Compose ou o modo local descrito no README."
+            "A demonstração pública roda com dados de exemplo, restaurados a cada reinício e a cada 3 horas; lançamentos feitos por visitantes são apagados e as áreas de equipe, senha e plataforma ficam somente leitura. A hospedagem tem cota diária de CPU e de saída de dados, e o primeiro acesso após um período parado pode demorar. Não há uso comercial nem dinheiro real."
           ]
         }
       ],
       "evidence": {
         "items": [
-          "Testes automatizados e integração contínua pelo GitHub Actions",
-          "Verificações de acessibilidade e ambiente com Docker Compose",
+          "Demonstração pública no Azure, com conta de acesso publicada no README",
+          "Testes automatizados com PostgreSQL real e integração contínua pelo GitHub Actions",
           "Capturas reais e documentação técnica no repositório"
         ]
       },
@@ -1347,19 +1355,19 @@ export const projects = [
         {
           "type": "link",
           "variant": "main",
-          "href": "https://github.com/oenzoalmeida/ledgerflow",
-          "label": "Código no GitHub"
+          "href": "https://ledgerflow-demo-oe-ecbweqg6engeg4hx.brazilsouth-01.azurewebsites.net",
+          "label": "Demonstração pública"
         },
         {
           "type": "link",
           "variant": "secondary",
-          "href": "https://github.com/oenzoalmeida/ledgerflow/tree/preserve/pratoja-original-bb94b63",
-          "label": "Estado original (PratoJá)"
+          "href": "https://github.com/oenzoalmeida/ledgerflow",
+          "label": "Código no GitHub"
         }
       ],
       "hasAsideCover": false,
       "caseStudy": {
-        "ctx": "Pequenas organizações precisam conferir o extrato do banco contra o que está no razão. O LedgerFlow é um projeto pessoal que trata esse problema com lançamentos em partidas dobradas, importação de extratos e conciliação por regras. Evoluiu do PratoJá, que tinha outro escopo.",
+        "ctx": "Pequenas organizações precisam conferir o extrato do banco contra o que está no razão. O LedgerFlow trata esse problema com lançamentos em partidas dobradas, importação de extratos e conciliação por regras, com isolamento de dados entre organizações.",
         "flow": [
           "Plano de contas",
           "Lançamento em partidas dobradas",
@@ -1399,12 +1407,12 @@ export const projects = [
           "Integridade financeira funciona melhor quando o banco também impõe as regras.",
           "Documentar limitações com honestidade evita prometer mais do que o sistema faz."
         ],
-        "status": "Projeto pessoal com dados sintéticos. Sem demonstração online e sem uso comercial. Execução local via Docker Compose ou PostgreSQL embutido, conforme o README.",
+        "status": "Demonstração pública com dados de exemplo, restaurados a cada reinício e a cada 3 horas. Acesso pelo link, com a conta publicada no README. Sem uso comercial e sem dinheiro real.",
         "avail": [
           "Público",
           "Disponível",
           "Indisponível",
-          "Execução local"
+          "Demonstração online"
         ]
       }
     },
@@ -1412,11 +1420,11 @@ export const projects = [
       "coverSubtitle": "Ledger and reconciliation",
       "status": null,
       "tagline": "Ledger and bank reconciliation",
-      "summary": "Ledger platform with double-entry bookkeeping, statement import and rule-based bank reconciliation, with data isolation between organizations.",
-      "metaDesc": "LedgerFlow: double-entry ledger, statement import, rule-based bank reconciliation, reports, export and permission control. Personal project in Java 21, Spring Boot and PostgreSQL.",
-      "ogDesc": "Double-entry ledger and rule-based bank reconciliation. Personal project in Java 21, Spring Boot and PostgreSQL.",
+      "summary": "Multi-organization double-entry ledger and bank reconciliation platform. Java 21, Spring Boot, PostgreSQL and Flyway.",
+      "metaDesc": "LedgerFlow: multi-organization double-entry ledger and bank reconciliation platform. Java 21, Spring Boot, PostgreSQL and Flyway. Public demo available.",
+      "ogDesc": "Multi-organization double-entry ledger and bank reconciliation platform. Java 21, Spring Boot, PostgreSQL and Flyway.",
       "eyebrow": "Backend & product · CASE STUDY",
-      "lead": "Personal project to apply software engineering, databases, security and financial transaction processing. Evolved from PratoJá, with history preserved. Runs on synthetic data, no real money.",
+      "lead": "Multi-organization double-entry ledger and bank reconciliation platform for small organizations. Public demo with sample data; hosting has a daily CPU and egress quota, and the first visit after an idle period can take longer.",
       "sections": [
         {
           "heading": "The challenge",
@@ -1462,15 +1470,15 @@ export const projects = [
         {
           "heading": "Scope and limitations",
           "paragraphs": [
-            "Personal project on synthetic data. There is no online demo, production database or commercial use. To run it, use Docker Compose or the local mode described in the README."
+            "The public demo runs on sample data, restored on every restart and every 3 hours; entries made by visitors are erased, and team, password and platform areas are read-only. Hosting has a daily CPU and egress quota, and the first visit after an idle period can take longer. No commercial use and no real money."
           ]
         }
       ],
       "evidence": {
         "items": [
-          "Automated tests and continuous integration with GitHub Actions",
-          "Accessibility checks and a Docker Compose environment",
-          "Real screenshots and technical documentation in the repository"
+          "Public demo on Azure, with the access account published in the README",
+          "Automated tests with real PostgreSQL and continuous integration on GitHub Actions",
+          "Real captures and technical documentation in the repository"
         ]
       },
       "screenshots": [
@@ -1494,19 +1502,19 @@ export const projects = [
         {
           "type": "link",
           "variant": "main",
-          "href": "https://github.com/oenzoalmeida/ledgerflow",
-          "label": "Source on GitHub"
+          "href": "https://ledgerflow-demo-oe-ecbweqg6engeg4hx.brazilsouth-01.azurewebsites.net",
+          "label": "Public demo"
         },
         {
           "type": "link",
           "variant": "secondary",
-          "href": "https://github.com/oenzoalmeida/ledgerflow/tree/preserve/pratoja-original-bb94b63",
-          "label": "Original state (PratoJá)"
+          "href": "https://github.com/oenzoalmeida/ledgerflow",
+          "label": "Code on GitHub"
         }
       ],
       "hasAsideCover": false,
       "caseStudy": {
-        "ctx": "Small organizations need to check the bank statement against what is in the ledger. LedgerFlow is a personal project that tackles this with double-entry postings, statement import and rule-based reconciliation. It evolved from PratoJá, which had a different scope.",
+        "ctx": "Small organizations need to check the bank statement against the ledger. LedgerFlow addresses that with double-entry entries, statement import and rule-based reconciliation, with data isolation between organizations.",
         "flow": [
           "Chart of accounts",
           "Double-entry posting",
@@ -1546,12 +1554,12 @@ export const projects = [
           "Financial integrity works better when the database also enforces the rules.",
           "Documenting limitations honestly avoids promising more than the system does."
         ],
-        "status": "Personal project on synthetic data. No online demo and no commercial use. Run locally with Docker Compose or embedded PostgreSQL, as described in the README.",
+        "status": "Public demo with sample data, restored on every restart and every 3 hours. Access through the link, with the account published in the README. No commercial use and no real money.",
         "avail": [
           "Public",
           "Available",
           "Unavailable",
-          "Local run"
+          "Online demo"
         ]
       }
     }
@@ -1720,7 +1728,7 @@ export const projects = [
           "Política de acesso no banco reduz o que o frontend precisa acertar.",
           "Cálculo de datas tem casos de borda que merecem teste próprio."
         ],
-        "status": "Segundo o README (hospedagem não revalidada): publicado em planos gratuitos (Vercel e Supabase). O primeiro acesso pode ser lento e os dados de demonstração podem ser removidos. PWA instalável.",
+        "status": "Segundo o README (hospedagem não revalidada): publicado na Vercel e no Supabase. O primeiro acesso pode ser lento e os dados de demonstração podem ser removidos. PWA instalável.",
         "avail": [
           "Público",
           "Página de apresentação",
@@ -1862,7 +1870,7 @@ export const projects = [
           "Access policies in the database reduce what the frontend must get right.",
           "Date arithmetic has edge cases that deserve their own tests."
         ],
-        "status": "Per the README (hosting not re-verified): published on free plans (Vercel and Supabase). The first load may be slow and demo data may be removed. Installable PWA.",
+        "status": "Per the README (hosting not re-verified): published on Vercel and Supabase. The first load may be slow and demo data may be removed. Installable PWA.",
         "avail": [
           "Public",
           "Public overview",
@@ -2977,11 +2985,11 @@ export const projects = [
       "coverSubtitle": "Aprendizado interativo",
       "status": null,
       "tagline": "Aprendizado interativo",
-      "summary": "Plataforma educacional gratuita com 12 trilhas e 60 desafios de programação e Ciência da Computação, com correção automática e execução real no navegador.",
-      "metaDesc": "Plataforma educacional gratuita com 12 trilhas e 60 desafios de programação e Ciência da Computação, com correção automática e execução real no navegador.",
-      "ogDesc": "Plataforma educacional gratuita com trilhas, desafios corrigidos na hora, laboratórios e visualizadores. Tudo roda no navegador, sem conta e offline.",
+      "summary": "Plataforma educacional com 12 trilhas e 60 desafios de programação e Ciência da Computação, com correção automática e execução real no navegador.",
+      "metaDesc": "Plataforma educacional com 12 trilhas e 60 desafios de programação e Ciência da Computação, com correção automática e execução real no navegador.",
+      "ogDesc": "Plataforma educacional com trilhas, desafios corrigidos na hora, laboratórios e visualizadores. Tudo roda no navegador, sem conta e offline.",
       "eyebrow": "Aprendizado interativo · ESTUDO DE CASO",
-      "lead": "Plataforma educacional gratuita e estática para aprender programação e Ciência da Computação praticando: 12 trilhas, 60 desafios com correção automática, laboratórios e visualizadores, tudo no navegador.",
+      "lead": "Plataforma educacional estática para aprender programação e Ciência da Computação praticando: 12 trilhas, 60 desafios com correção automática, laboratórios e visualizadores, tudo no navegador.",
       "sections": [
         {
           "heading": "O desafio",
@@ -3119,11 +3127,11 @@ export const projects = [
       "coverSubtitle": "Interactive learning",
       "status": null,
       "tagline": "Interactive learning",
-      "summary": "Free educational platform with 12 tracks and 60 programming and Computer Science challenges, with automatic grading and real in-browser execution.",
-      "metaDesc": "Free educational platform with 12 tracks and 60 programming and Computer Science challenges, with automatic grading and real in-browser execution.",
-      "ogDesc": "Free educational platform with tracks, instantly graded challenges, labs and visualizers. Everything runs in the browser, with no account and offline.",
+      "summary": "Educational platform with 12 tracks and 60 programming and Computer Science challenges, with automatic grading and real in-browser execution.",
+      "metaDesc": "Educational platform with 12 tracks and 60 programming and Computer Science challenges, with automatic grading and real in-browser execution.",
+      "ogDesc": "Educational platform with tracks, instantly graded challenges, labs and visualizers. Everything runs in the browser, with no account and offline.",
       "eyebrow": "Interactive learning · CASE STUDY",
-      "lead": "Free static educational platform for learning programming and Computer Science by doing: 12 tracks, 60 challenges with automatic grading, labs and visualizers, all in the browser.",
+      "lead": "Static educational platform for learning programming and Computer Science by doing: 12 tracks, 60 challenges with automatic grading, labs and visualizers, all in the browser.",
       "sections": [
         {
           "heading": "The challenge",
@@ -3254,6 +3262,297 @@ export const projects = [
           "Open access, no account",
           "Available",
           "Published"
+        ]
+      }
+    }
+  },
+  {
+    "id": "routelab",
+    "name": "RouteLab",
+    "group": "complementary",
+    "category": "web",
+    "applicationCategory": "EducationalApplication",
+    "accent": "#a3e635",
+    "isPrivate": false,
+    "hasCompactAccess": true,
+    "coverSource": "routelab/home-desktop.png",
+    "appAccess": false,
+    "links": {
+      "live": "https://routelab-self.vercel.app",
+      "liveLabel": {
+        "pt": "Acessar o laboratório",
+        "en": "Open the lab"
+      },
+      "repo": "https://github.com/oenzoalmeida/passaporte-area-51/pull/15"
+    },
+    "cardTags": [
+      "JavaScript",
+      "Grafos",
+      "Algoritmos",
+      "Educacional"
+    ],
+    "tags": [
+      "JavaScript",
+      "Grafos",
+      "Dijkstra",
+      "A*",
+      "Bellman-Ford"
+    ],
+    "pt": {
+      "coverSubtitle": "Laboratório de grafos e rotas",
+      "status": "Em desenvolvimento",
+      "tagline": "Algoritmos de rotas em grafos",
+      "summary": "Laboratório interativo de rotas em grafos: BFS, DFS, Dijkstra, A* e Bellman-Ford executados no navegador, com cenários prontos e edição de grafos próprios.",
+      "metaDesc": "RouteLab: laboratório interativo de rotas em grafos no navegador. BFS, DFS, Dijkstra, A* e Bellman-Ford com cenários prontos, grafo próprio, exportação e importação em JSON.",
+      "ogDesc": "Laboratório interativo de rotas em grafos no navegador: BFS, DFS, Dijkstra, A* e Bellman-Ford.",
+      "eyebrow": "Algoritmos & visualização · PROJETO",
+      "lead": "Laboratório interativo de rotas em grafos que roda inteiro no navegador. BFS, DFS, Dijkstra, A* e Bellman-Ford sobre cenários prontos ou grafos criados pelo visitante, com exportação e importação em JSON. Projeto em desenvolvimento ativo.",
+      "sections": [
+        {
+          "heading": "O desafio",
+          "paragraphs": [
+            "Tornar observável o comportamento dos algoritmos clássicos de caminho em grafos, comparando expansões, custos e limites de cada um."
+          ]
+        },
+        {
+          "heading": "A solução",
+          "paragraphs": [
+            "Um laboratório estático no navegador: o visitante escolhe um cenário ou desenha o próprio grafo, define origem e destino e observa cada algoritmo trabalhar."
+          ]
+        },
+        {
+          "heading": "Principais funcionalidades",
+          "items": [
+            "BFS, DFS, Dijkstra, A* e Bellman-Ford, com explicação curta de cada um.",
+            "Cenários prontos: mapa de cidade, atalho caro, pesos negativos, ciclo negativo, grafo desconexo, direcionado com ciclos e grade com obstáculos.",
+            "Edição de grafo próprio com vértices e arestas, geração aleatória e exportação e importação em JSON.",
+            "Grafos direcionados ou não, com peso representando distância, tempo ou custo."
+          ]
+        },
+        {
+          "heading": "Arquitetura",
+          "paragraphs": [
+            "Aplicação estática em HTML, CSS e JavaScript, sem servidor nem conta. Toda a execução acontece no navegador."
+          ],
+          "flow": [
+            "Cenário ou grafo próprio",
+            "Algoritmo escolhido",
+            "Execução no navegador",
+            "Resultado e comparação"
+          ]
+        },
+        {
+          "heading": "Decisões e aprendizados",
+          "items": [
+            "Bellman-Ford aceita pesos negativos e detecta ciclos negativos alcançáveis; Dijkstra exige pesos não negativos.",
+            "A* tem o mesmo custo mínimo de Dijkstra; o ganho em expansões depende da heurística e do grafo."
+          ]
+        },
+        {
+          "heading": "Escopo e limitações",
+          "paragraphs": [
+            "Projeto em desenvolvimento ativo. Laboratório educacional, sem backend, sem conta e sem persistência fora do navegador."
+          ]
+        }
+      ],
+      "evidence": {
+        "items": [
+          "Site público e utilizável",
+          "Cenários prontos documentados na própria interface",
+          "Execução integral no navegador, sem backend"
+        ]
+      },
+      "screenshots": [
+        {
+          "src": "/assets/projects/routelab/home-desktop.png",
+          "alt": "Tela inicial do RouteLab com o grafo do cenário de demonstração",
+          "caption": "Captura real do RouteLab."
+        },
+        {
+          "src": "/assets/projects/routelab/resultado-desktop.png",
+          "alt": "Resultado de uma execução de algoritmo no RouteLab",
+          "caption": "Captura real do RouteLab."
+        }
+      ],
+      "asideBlocks": [
+        {
+          "type": "link",
+          "variant": "main",
+          "href": "https://routelab-self.vercel.app",
+          "label": "Acessar o laboratório"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
+          "href": "https://github.com/oenzoalmeida/passaporte-area-51/pull/15",
+          "label": "Código em revisão (PR aberto)"
+        }
+      ],
+      "hasAsideCover": false,
+      "caseStudy": {
+        "ctx": "Algoritmos de caminho em grafos aparecem em rotas, redes e jogos, mas o comportamento deles fica abstrato sem uma visualização. O RouteLab torna essa execução observável e comparável no navegador.",
+        "flow": [
+          "Escolha do cenário ou grafo próprio",
+          "Origem e destino",
+          "Execução do algoritmo",
+          "Comparação de custo e expansões"
+        ],
+        "rules": [
+          "BFS minimiza o número de arestas e ignora pesos.",
+          "Dijkstra e A* retornam o custo mínimo com pesos não negativos.",
+          "Bellman-Ford aceita pesos negativos e detecta ciclos negativos alcançáveis."
+        ],
+        "challenges": [
+          [
+            "Mostrar diferenças reais entre algoritmos.",
+            "Cenários prontos que isolam cada caso: pesos negativos, ciclo negativo, grafo desconexo e obstáculos."
+          ]
+        ],
+        "security": [
+          "Aplicação estática, sem conta e sem envio de dados.",
+          "Importação e exportação de grafos em JSON, local no navegador."
+        ],
+        "tests": [
+          "Validação manual dos cenários prontos e das execuções no navegador."
+        ],
+        "learn": [
+          "A heurística do A* só ajuda quando os pesos acompanham a geometria do grafo."
+        ],
+        "status": "Em desenvolvimento ativo. Site público e utilizável.",
+        "avail": [
+          "Público",
+          "Disponível",
+          "Indisponível",
+          "Site público"
+        ]
+      }
+    },
+    "en": {
+      "coverSubtitle": "Graph and route lab",
+      "status": "In development",
+      "tagline": "Graph route algorithms",
+      "summary": "Interactive graph route lab: BFS, DFS, Dijkstra, A* and Bellman-Ford running in the browser, with ready-made scenarios and custom graph editing.",
+      "metaDesc": "RouteLab: interactive graph route lab in the browser. BFS, DFS, Dijkstra, A* and Bellman-Ford with ready-made scenarios, custom graphs and JSON export and import.",
+      "ogDesc": "Interactive graph route lab in the browser: BFS, DFS, Dijkstra, A* and Bellman-Ford.",
+      "eyebrow": "Algorithms & visualization · PROJECT",
+      "lead": "Interactive graph route lab that runs entirely in the browser. BFS, DFS, Dijkstra, A* and Bellman-Ford over ready-made scenarios or visitor-drawn graphs, with JSON export and import. Project in active development.",
+      "sections": [
+        {
+          "heading": "The challenge",
+          "paragraphs": [
+            "Make the behavior of classic graph path algorithms observable, comparing expansions, costs and the limits of each one."
+          ]
+        },
+        {
+          "heading": "The solution",
+          "paragraphs": [
+            "A static lab in the browser: the visitor picks a scenario or draws their own graph, sets origin and destination and watches each algorithm work."
+          ]
+        },
+        {
+          "heading": "Main features",
+          "items": [
+            "BFS, DFS, Dijkstra, A* and Bellman-Ford, each with a short explanation.",
+            "Ready-made scenarios: city map, expensive shortcut, negative weights, negative cycle, disconnected graph, directed with cycles and obstacle grid.",
+            "Custom graph editing with vertices and edges, random generation and JSON export and import.",
+            "Directed or undirected graphs, with weight as distance, time or cost."
+          ]
+        },
+        {
+          "heading": "Architecture",
+          "paragraphs": [
+            "Static application in HTML, CSS and JavaScript, with no server and no account. All execution happens in the browser."
+          ],
+          "flow": [
+            "Scenario or custom graph",
+            "Chosen algorithm",
+            "Browser execution",
+            "Result and comparison"
+          ]
+        },
+        {
+          "heading": "Decisions and lessons",
+          "items": [
+            "Bellman-Ford accepts negative weights and detects reachable negative cycles; Dijkstra requires non-negative weights.",
+            "A* reaches the same minimum cost as Dijkstra; the expansion gain depends on the heuristic and the graph."
+          ]
+        },
+        {
+          "heading": "Scope and limitations",
+          "paragraphs": [
+            "Project in active development. Educational lab with no backend, no account and no persistence outside the browser."
+          ]
+        }
+      ],
+      "evidence": {
+        "items": [
+          "Public, usable site",
+          "Ready-made scenarios documented in the interface itself",
+          "Full in-browser execution, no backend"
+        ]
+      },
+      "screenshots": [
+        {
+          "src": "/assets/projects/routelab/home-desktop.png",
+          "alt": "RouteLab home screen with the demo scenario graph",
+          "caption": "Real capture of RouteLab."
+        },
+        {
+          "src": "/assets/projects/routelab/resultado-desktop.png",
+          "alt": "Result of an algorithm run in RouteLab",
+          "caption": "Real capture of RouteLab."
+        }
+      ],
+      "asideBlocks": [
+        {
+          "type": "link",
+          "variant": "main",
+          "href": "https://routelab-self.vercel.app",
+          "label": "Open the lab"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
+          "href": "https://github.com/oenzoalmeida/passaporte-area-51/pull/15",
+          "label": "Code under review (open PR)"
+        }
+      ],
+      "hasAsideCover": false,
+      "caseStudy": {
+        "ctx": "Graph path algorithms show up in routing, networks and games, but their behavior stays abstract without visualization. RouteLab makes that execution observable and comparable in the browser.",
+        "flow": [
+          "Scenario or custom graph",
+          "Origin and destination",
+          "Algorithm run",
+          "Cost and expansion comparison"
+        ],
+        "rules": [
+          "BFS minimizes edge count and ignores weights.",
+          "Dijkstra and A* return the minimum cost with non-negative weights.",
+          "Bellman-Ford accepts negative weights and detects reachable negative cycles."
+        ],
+        "challenges": [
+          [
+            "Showing real differences between algorithms.",
+            "Ready-made scenarios that isolate each case: negative weights, negative cycle, disconnected graph and obstacles."
+          ]
+        ],
+        "security": [
+          "Static application, no account and no data sent anywhere.",
+          "JSON graph import and export, local in the browser."
+        ],
+        "tests": [
+          "Manual validation of the ready-made scenarios and browser runs."
+        ],
+        "learn": [
+          "The A* heuristic only helps when weights follow the graph geometry."
+        ],
+        "status": "In active development. Public, usable site.",
+        "avail": [
+          "Public",
+          "Available",
+          "Unavailable",
+          "Public site"
         ]
       }
     }
