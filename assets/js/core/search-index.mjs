@@ -15,7 +15,7 @@ export function buildSearchEntries({ projects, experienceSteps, skillGroups, lan
       type: 'section',
       group: isEn ? 'Sections' : 'Seções',
       title: isEn ? 'Projects' : 'Projetos',
-      subtitle: isEn ? 'All 14 personal and academic projects' : 'Todos os 14 projetos pessoais e acadêmicos',
+      subtitle: isEn ? 'All 15 personal and academic projects' : 'Todos os 15 projetos pessoais e acadêmicos',
       href: homePrefix + '#projetos',
       keywords: isEn ? 'projects portfolio systems' : 'projetos portfolio sistemas'
     },

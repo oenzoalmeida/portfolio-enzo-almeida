@@ -7,7 +7,7 @@ const dests={
  conferevision:{name:'ConfereVision',system:'https://conferevision.vercel.app',github:'https://github.com/oenzoalmeida/ConfereVision'},
  syncflow:{name:'SyncFlow',system:'https://syncflow-demo-oe-bzgygpc9h0hub0h5.brazilsouth-01.azurewebsites.net',github:'https://github.com/oenzoalmeida/syncflow'},
  ledgerflow:{name:'LedgerFlow',system:'https://ledgerflow-demo-oe-ecbweqg6engeg4hx.brazilsouth-01.azurewebsites.net',github:'https://github.com/oenzoalmeida/ledgerflow'},
- routelab:{name:'RouteLab',system:'https://routelab-self.vercel.app',github:null},
+ routelab:{name:'RouteLab',system:'https://routelab-self.vercel.app',github:'https://github.com/oenzoalmeida/routelab'},
  devjourney:{name:'DevJourney',system:'https://devjourney-app.netlify.app',github:'https://github.com/oenzoalmeida/devjourney'},
  autociclo:{name:'AutoCiclo',system:'https://autociclo.vercel.app',github:'https://github.com/oenzoalmeida/autociclo'}};
 for(const [slug,d] of Object.entries(dests)){

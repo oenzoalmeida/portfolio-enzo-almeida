@@ -5,16 +5,16 @@ Este documento descreve a organização do repositório, o fluxo de geração es
 ## Princípios arquiteturais
 
 1. **Entrega estática sem frameworks de runtime**: o navegador recebe HTML estático, uma folha de estilo consolidada (`assets/site.css`) e um script adiado (`assets/site.js`), além de `/assets/acesso.css` nas páginas compactas de acesso.
-2. **Fonte única de verdade**: dados dos 14 projetos (`content/projects.mjs`) e configurações/traduções globais (`content/site.mjs`) alimentam todas as páginas, capas, imagens OG, busca global, projetos relacionados, `sitemap.xml` e `llms.txt`.
+2. **Fonte única de verdade**: dados dos 15 projetos (`content/projects.mjs`) e configurações/traduções globais (`content/site.mjs`) alimentam todas as páginas, capas, imagens OG, busca global, projetos relacionados, `sitemap.xml` e `llms.txt`.
 3. **Separação entre lógica pura e DOM**: regras de filtragem, ranqueamento de busca e cálculo de projetos relacionados ficam em `assets/js/core/` para permitir testes unitários diretos em Node.js sem navegador.
 4. **Falha antecipada no build**: `scripts/build-site.mjs` valida schema, paridade PT-BR/EN e fronteiras de privacidade antes de gerar qualquer artefato.
-5. **Degradação graciosa**: os 14 projetos, os 28 estudos de caso, o índice interno (TOC), os breadcrumbs, os projetos relacionados e as 12 páginas de acesso funcionam integralmente sem JavaScript.
+5. **Degradação graciosa**: os 15 projetos, os 30 estudos de caso, o índice interno (TOC), os breadcrumbs, os projetos relacionados e as 12 páginas de acesso funcionam integralmente sem JavaScript.
 
 ## Estrutura de diretórios
 
 ```text
 content/
-  projects.mjs        Fonte única dos 14 projetos (PT-BR e EN)
+  projects.mjs        Fonte única dos 15 projetos (PT-BR e EN)
   site.mjs            Identidade, experiência, competências e dicionário i18n
   cases.mjs           Visão de compatibilidade derivada de projects.mjs
   schema.mjs          Validação estrutural, paridade bilíngue e privacidade

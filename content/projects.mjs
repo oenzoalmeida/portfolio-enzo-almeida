@@ -3283,7 +3283,7 @@ export const projects = [
         "pt": "Acessar o laboratório",
         "en": "Open the lab"
       },
-      "repo": "https://github.com/oenzoalmeida/passaporte-area-51/pull/15"
+      "repo": "https://github.com/oenzoalmeida/routelab"
     },
     "cardTags": [
       "JavaScript",
@@ -3384,8 +3384,8 @@ export const projects = [
         {
           "type": "link",
           "variant": "secondary",
-          "href": "https://github.com/oenzoalmeida/passaporte-area-51/pull/15",
-          "label": "Código em revisão (PR aberto)"
+          "href": "https://github.com/oenzoalmeida/routelab",
+          "label": "Código-fonte"
         }
       ],
       "hasAsideCover": false,
@@ -3513,8 +3513,8 @@ export const projects = [
         {
           "type": "link",
           "variant": "secondary",
-          "href": "https://github.com/oenzoalmeida/passaporte-area-51/pull/15",
-          "label": "Code under review (open PR)"
+          "href": "https://github.com/oenzoalmeida/routelab",
+          "label": "Source code"
         }
       ],
       "hasAsideCover": false,

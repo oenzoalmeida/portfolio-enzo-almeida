@@ -11,7 +11,8 @@ import {
   renderFooter,
   renderHead,
   renderHeader,
-  slugify
+  slugify,
+  tagLabel
 } from './html.mjs';
 import { coverAlt, coverUrl } from './home.mjs';
 
@@ -227,7 +228,7 @@ export function renderCaseStudyPage(project, allProjects, lang) {
           `<span class="related-summary">${esc(relLoc.summary)}</span>`,
           `<span class="related-tags">${rel.cardTags
             .slice(0, 3)
-            .map((tag) => `<span>${esc(tag)}</span>`)
+            .map((tag) => `<span>${esc(tagLabel(tag, lang))}</span>`)
             .join('')}</span>`,
           '</a>'
         ].join('');
@@ -295,7 +296,7 @@ export function renderCaseStudyPage(project, allProjects, lang) {
     `<h1>${esc(project.name)}</h1>`,
     `<p class="lead">${esc(loc.lead)}</p>`,
     '<div class="case-intro">',
-    `<div class="tags">${project.tags.map((tag) => `<a class="tag-link" href="${escAttr(t.homeUrl + '?tech=' + encodeURIComponent(tag) + '#projetos')}"><span>${esc(tag)}</span></a>`).join('')}</div>`,
+    `<div class="tags">${project.tags.map((tag) => `<a class="tag-link" href="${escAttr(t.homeUrl + '?tech=' + encodeURIComponent(tag) + '#projetos')}"><span>${esc(tagLabel(tag, lang))}</span></a>`).join('')}</div>`,
     '</div>',
     '</div>'
   ].join('');

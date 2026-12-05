@@ -1,6 +1,6 @@
 # Portfólio de Enzo Almeida
 
-Site de apresentação profissional de Enzo Almeida, desenvolvedor de software júnior na Zé Registra e estudante de Ciência da Computação (UNIP). Reúne 14 estudos de caso de projetos pessoais e acadêmicos em português (`pt-BR`) e inglês (`en`), 12 páginas compactas de acesso (`/acesso/`), currículos nos dois idiomas e arquitetura estática sem frameworks de runtime.
+Site de apresentação profissional de Enzo Almeida, desenvolvedor de software júnior na Zé Registra e estudante de Ciência da Computação (UNIP). Reúne 15 estudos de caso de projetos pessoais e acadêmicos em português (`pt-BR`) e inglês (`en`), 12 páginas compactas de acesso (`/acesso/`), currículos nos dois idiomas e arquitetura estática sem frameworks de runtime.
 
 Produção: https://portfolio-enzo-almeida.vercel.app/
 
@@ -8,7 +8,7 @@ Produção: https://portfolio-enzo-almeida.vercel.app/
 
 O projeto preserva HTML, CSS e JavaScript estáticos no navegador (zero dependências de runtime) com geração determinística em Node.js ESM:
 
-- `content/projects.mjs`: fonte única de verdade dos 14 projetos (metadados, links, stack, estudos de caso PT-BR e EN, capturas e fronteiras de privacidade).
+- `content/projects.mjs`: fonte única de verdade dos 15 projetos (metadados, links, stack, estudos de caso PT-BR e EN, capturas e fronteiras de privacidade).
 - `content/site.mjs`: identidade profissional, experiência, competências técnicas com evidências práticas e dicionário de traduções PT-BR/EN.
 - `content/schema.mjs`: validação automatizada de schema, paridade bilíngue, regras editoriais e privacidade.
 - `scripts/templates/`: templates reutilizáveis para home (`/` e `/en/`), estudos de caso (28 páginas), página `404.html`, Style Guide interno (`/style-guide/`, `noindex`) e feeds (`sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, `assets/search-index.json`).

@@ -16,7 +16,7 @@ Valida `content/`, `scripts/`, `assets/js/` e `tests/` com ESLint 9 (`no-var`, `
 npm run test:unit
 ```
 Executa testes rápidos e determinísticos da lógica pura em `tests/unit/`:
-- `schema.test.mjs`: integridade dos 14 projetos, paridade PT-BR/EN, detecção de violações de privacidade, travessões e URLs inseguras.
+- `schema.test.mjs`: integridade dos 15 projetos, paridade PT-BR/EN, detecção de violações de privacidade, travessões e URLs inseguras.
 - `filter-engine.test.mjs`: normalização sem acentos, filtros combináveis (categoria, acesso, tecnologia, busca) e serialização/leitura de parâmetros de URL.
 - `search-index.test.mjs`: geração do índice bilíngue e ranqueamento da Command Palette.
 - `related.test.mjs`: seleção determinística de projetos relacionados por categoria e sobreposição de stack.
@@ -34,9 +34,9 @@ Valida o conteúdo gerado em `dist/`:
 Executa Playwright contra `dist/` servido por `scripts/serve-dist.mjs` (com CSP estrita e HTTP 404 real) nos perfis `desktop` (`1440x900`), `mobile` (`375x812`) e viewports dedicados (`320px`, `700px`, `720px`, `768px`, `820px`, `900px`):
 - `tests/site.spec.mjs`: carregamento de todas as 30 páginas, `axe-core` WCAG 2.1 AA, zero erros de página, zero requisições externas, orçamento `< 2 MB`, links legados `/#estudo-*`, currículos PDF e fronteiras privadas.
 - `tests/portfolio-ux.spec.mjs`: busca e filtros combináveis, persistência de filtros no retorno de estudos de caso, competências com evidências práticas, Command Palette (`Ctrl+K`, navegação por teclado, `Escape`, foco), Lightbox de capturas (ampliação, setas, `Escape`, foco), breadcrumbs, retorno à categoria, projetos relacionados, página 404 (status HTTP 404), funcionamento sem JavaScript e tablet `768x1024`.
-- `tests/portfolio-quality.spec.mjs`: moldura `1200x630` das 14 capas, estrutura dos 28 estudos de caso, validação do `/style-guide/` (`noindex`, `axe-core`, zero overflow), cabeçalhos de segurança/CSP e checagem visual em desktop, tablet e mobile.
+- `tests/portfolio-quality.spec.mjs`: moldura `1200x630` das 15 capas, estrutura dos 30 estudos de caso, validação do `/style-guide/` (`noindex`, `axe-core`, zero overflow), cabeçalhos de segurança/CSP e checagem visual em desktop, tablet e mobile.
 - `tests/efeitos-visuais.spec.mjs`: efeitos nativos `#221`, desligamento em `prefers-reduced-motion: reduce` e navegação responsiva em tablet.
-- `tests/estudos-enriquecidos.spec.mjs`: 14 estudos enriquecidos, equivalência PT/EN, rótulos de acesso e ausência de segredos ou travessões.
+- `tests/estudos-enriquecidos.spec.mjs`: 15 estudos enriquecidos, equivalência PT/EN, rótulos de acesso e ausência de segredos ou travessões.
 - `tests/acesso.spec.mjs`: 12 páginas compactas `/acesso/` sem scripts, sem recursos externos e com `axe-core` limpo.
 
 ### 5. Desempenho e monitoramento externo

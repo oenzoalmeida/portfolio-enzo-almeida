@@ -8,7 +8,7 @@ LinkedIn: https://www.linkedin.com/in/enzolara/
 E-mail profissional: enzoalmeida.dev@gmail.com
 
 ## Perfil profissional
-Atua como Desenvolvedor de Software Júnior na Zé Registra e cursa Ciência da Computação na UNIP (desde 2024). Os 14 projetos listados neste portfólio são iniciativas pessoais e acadêmicas independentes da atuação na Zé Registra.
+Atua como Desenvolvedor de Software Júnior na Zé Registra e cursa Ciência da Computação na UNIP (desde 2024). Os 15 projetos listados neste portfólio são iniciativas pessoais e acadêmicas independentes da atuação na Zé Registra.
 
 ## Experiência e formação
 - **Desenvolvedor de Software Júnior · Zé Registra** (ATUALMENTE): Desenvolvimento e manutenção de sistemas internos, novas funcionalidades, correção de bugs, testes e melhorias de usabilidade. Tecnologias que fazem parte da minha atuação incluem Java, Spring Boot, JavaScript, React e PostgreSQL.
@@ -190,7 +190,7 @@ Atua como Desenvolvedor de Software Júnior na Zé Registra e cursa Ciência da 
 - URL EN: https://portfolio-enzo-almeida.vercel.app/en/projetos/routelab/
 - Categoria: web | Grupo: complementary
 - Tecnologias: JavaScript, Grafos, Dijkstra, A*, Bellman-Ford
-- Código-fonte: https://github.com/oenzoalmeida/passaporte-area-51/pull/15
+- Código-fonte: https://github.com/oenzoalmeida/routelab
 - Endereço público documentado: https://routelab-self.vercel.app
 - Resumo: Laboratório interativo de rotas em grafos: BFS, DFS, Dijkstra, A* e Bellman-Ford executados no navegador, com cenários prontos e edição de grafos próprios.
 - Contexto: Algoritmos de caminho em grafos aparecem em rotas, redes e jogos, mas o comportamento deles fica abstrato sem uma visualização. O RouteLab torna essa execução observável e comparável no navegador.

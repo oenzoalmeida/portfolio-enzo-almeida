@@ -67,8 +67,11 @@ export function validateProjectsData(projects) {
         errors.push(`${id}: projeto privado nao pode expor links.live`);
       }
     } else {
-      if (!project.links?.repo || !project.links.repo.startsWith('https://github.com/oenzoalmeida/')) {
-        errors.push(`${id}: projeto publico deve ter links.repo valido em https://github.com/oenzoalmeida/`);
+      if (!project.links?.repo && !project.links?.live) {
+        errors.push(`${id}: projeto publico deve ter links.repo ou links.live`);
+      }
+      if (project.links?.repo && !project.links.repo.startsWith('https://github.com/oenzoalmeida/')) {
+        errors.push(`${id}: links.repo deve apontar para https://github.com/oenzoalmeida/`);
       }
       if (project.links?.live) {
         if (!project.links.live.startsWith('https://')) {
