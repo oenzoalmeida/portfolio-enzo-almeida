@@ -122,3 +122,9 @@ function initVisualEffects() {
     window.addEventListener('resize', trace, { passive: true });
   }
 }
+
+// Indice de secoes: recolhido por padrao em telas estreitas.
+(function collapseCaseToc() {
+  const toc = document.querySelector('[data-case-toc]');
+  if (toc && window.matchMedia('(max-width: 720px)').matches) toc.removeAttribute('open');
+})();
