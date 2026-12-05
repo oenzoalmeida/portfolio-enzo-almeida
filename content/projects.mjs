@@ -935,8 +935,8 @@ export const projects = [
       "repo": "https://github.com/oenzoalmeida/syncflow",
       "live": "https://syncflow-demo-oe-bzgygpc9h0hub0h5.brazilsouth-01.azurewebsites.net",
       "liveLabel": {
-        "pt": "Demonstração",
-        "en": "Demo"
+        "pt": "Acessar aplicação",
+        "en": "Open application"
       }
     },
     "cardTags": [
@@ -1007,7 +1007,7 @@ export const projects = [
         {
           "heading": "Escopo e limitações",
           "paragraphs": [
-            "A demonstração pública roda com dados de exemplo, apagados após 6 horas, e troca de senha, usuários e chaves de API ficam desativados. A hospedagem suspende a aplicação após um período parado, e a primeira requisição seguinte pode demorar. Detalhes e limites estão documentados no repositório."
+            "A demonstração pública usa dados de exemplo, que são reiniciados periodicamente. A primeira requisição após um período parado pode demorar. Detalhes estão documentados no repositório."
           ]
         }
       ],
@@ -1040,7 +1040,7 @@ export const projects = [
           "type": "link",
           "variant": "main",
           "href": "https://syncflow-demo-oe-bzgygpc9h0hub0h5.brazilsouth-01.azurewebsites.net",
-          "label": "Demonstração pública"
+          "label": "Acessar aplicação"
         },
         {
           "type": "link",
@@ -1085,7 +1085,7 @@ export const projects = [
           "Um banco relacional maduro cobre mais casos de fila do que a prática sugere.",
           "Declarar a garantia real (at-least-once) evita promessas que o sistema não cumpre."
         ],
-        "status": "Demonstração pública com dados de exemplo, apagados após 6 horas. Contas de operação e leitura publicadas no README. A primeira requisição após um período parado pode demorar.",
+        "status": "Demonstração pública com dados de exemplo, reiniciados periodicamente. A primeira requisição após um período parado pode demorar.",
         "avail": [
           "Público",
           "Disponível",
@@ -1149,7 +1149,7 @@ export const projects = [
         {
           "heading": "Scope and limitations",
           "paragraphs": [
-            "The public demo runs on sample data, erased after 6 hours, and password change, users and API keys are disabled. Hosting suspends the app after an idle period, and the next first request can take longer. Details and limits are documented in the repository."
+            "The public demo uses sample data, which is restarted periodically. The first request after an idle period can take longer. Details are documented in the repository."
           ]
         }
       ],
@@ -1227,7 +1227,7 @@ export const projects = [
           "A mature relational database covers more queue use cases than common practice suggests.",
           "Stating the real guarantee (at-least-once) avoids promises the system cannot keep."
         ],
-        "status": "Public demo with sample data, erased after 6 hours. Operator and reader accounts published in the README. The first request after an idle period can take longer.",
+        "status": "Public demo with sample data, restarted periodically. The first request after an idle period can take longer.",
         "avail": [
           "Public",
           "Available",
@@ -1252,8 +1252,8 @@ export const projects = [
       "repo": "https://github.com/oenzoalmeida/ledgerflow",
       "live": "https://ledgerflow-demo-oe-ecbweqg6engeg4hx.brazilsouth-01.azurewebsites.net",
       "liveLabel": {
-        "pt": "Demonstração",
-        "en": "Demo"
+        "pt": "Acessar aplicação",
+        "en": "Open application"
       }
     },
     "cardTags": [
@@ -1323,7 +1323,7 @@ export const projects = [
         {
           "heading": "Escopo e limitações",
           "paragraphs": [
-            "A demonstração pública roda com dados de exemplo, restaurados a cada reinício e a cada 3 horas; lançamentos feitos por visitantes são apagados e as áreas de equipe, senha e plataforma ficam somente leitura. O primeiro acesso após um período parado pode demorar. Não há uso comercial nem dinheiro real."
+            "A demonstração pública usa dados de exemplo, que são reiniciados periodicamente. O primeiro acesso após um período parado pode demorar. Os dados de exemplo não representam registros comerciais reais."
           ]
         }
       ],
@@ -1356,7 +1356,7 @@ export const projects = [
           "type": "link",
           "variant": "main",
           "href": "https://ledgerflow-demo-oe-ecbweqg6engeg4hx.brazilsouth-01.azurewebsites.net",
-          "label": "Demonstração pública"
+          "label": "Acessar aplicação"
         },
         {
           "type": "link",
@@ -1407,7 +1407,7 @@ export const projects = [
           "Integridade financeira funciona melhor quando o banco também impõe as regras.",
           "Documentar limitações com honestidade evita prometer mais do que o sistema faz."
         ],
-        "status": "Demonstração pública com dados de exemplo, restaurados a cada reinício e a cada 3 horas. Acesso pelo link, com a conta publicada no README. Sem uso comercial e sem dinheiro real.",
+        "status": "Demonstração pública com dados de exemplo, reiniciados periodicamente. O primeiro acesso após um período parado pode demorar.",
         "avail": [
           "Público",
           "Disponível",
@@ -1470,7 +1470,7 @@ export const projects = [
         {
           "heading": "Scope and limitations",
           "paragraphs": [
-            "The public demo runs on sample data, restored on every restart and every 3 hours; entries made by visitors are erased, and team, password and platform areas are read-only. The first visit after an idle period can take longer. No commercial use and no real money."
+            "The public demo uses sample data, which is restarted periodically. The first visit after an idle period can take longer. The sample data does not represent real commercial records."
           ]
         }
       ],
@@ -1554,7 +1554,7 @@ export const projects = [
           "Financial integrity works better when the database also enforces the rules.",
           "Documenting limitations honestly avoids promising more than the system does."
         ],
-        "status": "Public demo with sample data, restored on every restart and every 3 hours. Access through the link, with the account published in the README. No commercial use and no real money.",
+        "status": "Public demo with sample data, restarted periodically. The first visit after an idle period can take longer.",
         "avail": [
           "Public",
           "Available",
@@ -1579,8 +1579,8 @@ export const projects = [
       "repo": "https://github.com/oenzoalmeida/autociclo",
       "live": "https://autociclo.vercel.app",
       "liveLabel": {
-        "pt": "Conhecer o projeto",
-        "en": "Explore the project"
+        "pt": "Acessar aplicação",
+        "en": "Open application"
       }
     },
     "cardTags": [
@@ -1676,7 +1676,7 @@ export const projects = [
           "type": "link",
           "variant": "main",
           "href": "https://autociclo.vercel.app",
-          "label": "Conhecer o projeto"
+          "label": "Acessar aplicação"
         },
         {
           "type": "link",
@@ -1818,7 +1818,7 @@ export const projects = [
           "type": "link",
           "variant": "main",
           "href": "https://autociclo.vercel.app",
-          "label": "Explore the project"
+          "label": "Open application"
         },
         {
           "type": "link",
@@ -2759,11 +2759,11 @@ export const projects = [
           "type": "link",
           "variant": "secondary",
           "href": "https://github.com/oenzoalmeida/taskflow",
-          "label": "Código-fonte"
+          "label": "Código no GitHub"
         },
         {
           "type": "link",
-          "variant": "secondary",
+          "variant": "main",
           "href": "https://taskflow-backend-rosy.vercel.app",
           "label": "Acessar aplicação"
         },
@@ -2891,11 +2891,11 @@ export const projects = [
           "type": "link",
           "variant": "secondary",
           "href": "https://github.com/oenzoalmeida/taskflow",
-          "label": "Source code"
+          "label": "Code on GitHub"
         },
         {
           "type": "link",
-          "variant": "secondary",
+          "variant": "main",
           "href": "https://taskflow-backend-rosy.vercel.app",
           "label": "Open application"
         },
@@ -3280,8 +3280,8 @@ export const projects = [
     "links": {
       "live": "https://routelab-self.vercel.app",
       "liveLabel": {
-        "pt": "Acessar o laboratório",
-        "en": "Open the lab"
+        "pt": "Acessar aplicação",
+        "en": "Open application"
       },
       "repo": "https://github.com/oenzoalmeida/routelab"
     },
@@ -3380,13 +3380,13 @@ export const projects = [
           "type": "link",
           "variant": "main",
           "href": "https://routelab-self.vercel.app",
-          "label": "Acessar o laboratório"
+          "label": "Acessar aplicação"
         },
         {
           "type": "link",
           "variant": "secondary",
           "href": "https://github.com/oenzoalmeida/routelab",
-          "label": "Código-fonte"
+          "label": "Código no GitHub"
         }
       ],
       "hasAsideCover": false,
@@ -3509,13 +3509,13 @@ export const projects = [
           "type": "link",
           "variant": "main",
           "href": "https://routelab-self.vercel.app",
-          "label": "Open the lab"
+          "label": "Open application"
         },
         {
           "type": "link",
           "variant": "secondary",
           "href": "https://github.com/oenzoalmeida/routelab",
-          "label": "Source code"
+          "label": "Code on GitHub"
         }
       ],
       "hasAsideCover": false,
@@ -3573,8 +3573,8 @@ export const projects = [
       "repo": "https://github.com/oenzoalmeida/sistema-estoque-python",
       "live": "https://oenzoa-estoque.web.app",
       "liveLabel": {
-        "pt": "Demonstração",
-        "en": "Demo"
+        "pt": "Acessar aplicação",
+        "en": "Open application"
       }
     },
     "cardTags": [
@@ -3662,13 +3662,13 @@ export const projects = [
           "type": "link",
           "variant": "secondary",
           "href": "https://github.com/oenzoalmeida/sistema-estoque-python",
-          "label": "Código-fonte"
+          "label": "Código no GitHub"
         },
         {
           "type": "link",
-          "variant": "secondary",
+          "variant": "main",
           "href": "https://oenzoa-estoque.web.app",
-          "label": "Demonstração"
+          "label": "Acessar aplicação"
         }
       ],
       "hasAsideCover": true,
@@ -3789,13 +3789,13 @@ export const projects = [
           "type": "link",
           "variant": "secondary",
           "href": "https://github.com/oenzoalmeida/sistema-estoque-python",
-          "label": "Source code"
+          "label": "Code on GitHub"
         },
         {
           "type": "link",
-          "variant": "secondary",
+          "variant": "main",
           "href": "https://oenzoa-estoque.web.app",
-          "label": "Demo"
+          "label": "Open application"
         }
       ],
       "hasAsideCover": true,
@@ -3948,11 +3948,11 @@ export const projects = [
           "type": "link",
           "variant": "secondary",
           "href": "https://github.com/oenzoalmeida/consumo-energia",
-          "label": "Código-fonte"
+          "label": "Código no GitHub"
         },
         {
           "type": "link",
-          "variant": "secondary",
+          "variant": "main",
           "href": "https://consumo-energia-backend.vercel.app",
           "label": "Acessar aplicação"
         },
@@ -4079,11 +4079,11 @@ export const projects = [
           "type": "link",
           "variant": "secondary",
           "href": "https://github.com/oenzoalmeida/consumo-energia",
-          "label": "Source code"
+          "label": "Code on GitHub"
         },
         {
           "type": "link",
-          "variant": "secondary",
+          "variant": "main",
           "href": "https://consumo-energia-backend.vercel.app",
           "label": "Open application"
         },
@@ -4151,8 +4151,8 @@ export const projects = [
       "repo": "https://github.com/oenzoalmeida/calculadora-python",
       "live": "https://oenzoa-calculadora.web.app",
       "liveLabel": {
-        "pt": "Demonstração",
-        "en": "Demo"
+        "pt": "Acessar aplicação",
+        "en": "Open application"
       }
     },
     "cardTags": [
@@ -4240,13 +4240,13 @@ export const projects = [
           "type": "link",
           "variant": "secondary",
           "href": "https://github.com/oenzoalmeida/calculadora-python",
-          "label": "Código-fonte"
+          "label": "Código no GitHub"
         },
         {
           "type": "link",
-          "variant": "secondary",
+          "variant": "main",
           "href": "https://oenzoa-calculadora.web.app",
-          "label": "Demonstração"
+          "label": "Acessar aplicação"
         }
       ],
       "hasAsideCover": true,
@@ -4363,13 +4363,13 @@ export const projects = [
           "type": "link",
           "variant": "secondary",
           "href": "https://github.com/oenzoalmeida/calculadora-python",
-          "label": "Source code"
+          "label": "Code on GitHub"
         },
         {
           "type": "link",
-          "variant": "secondary",
+          "variant": "main",
           "href": "https://oenzoa-calculadora.web.app",
-          "label": "Demo"
+          "label": "Open application"
         }
       ],
       "hasAsideCover": true,
