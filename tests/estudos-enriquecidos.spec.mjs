@@ -3,7 +3,7 @@ import {cases} from '../content/cases.mjs';
 const ids=Object.keys(cases);
 const ptHeadings=['Disponibilidade','Contexto e problema','Fluxo de funcionamento','Regras de negócio','Desafios técnicos e soluções','Segurança e privacidade','Testes e evidências','Aprendizados','Situação atual'];
 const enHeadings=['Availability','Context and problem','How it works','Business rules','Technical challenges and solutions','Security and privacy','Tests and evidence','Lessons learned','Current status'];
-test('14 projetos documentados', () => { expect(ids).toHaveLength(14); });
+test('15 projetos documentados', () => { expect(ids).toHaveLength(15); });
 for(const id of ids){
  test('equivalência PT/EN '+id, () => {
   const a=cases[id].pt,b=cases[id].en;
