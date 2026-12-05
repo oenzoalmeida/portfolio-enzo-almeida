@@ -22,7 +22,7 @@ Garantir conformidade WCAG 2.1 AA sem violações em todas as páginas e compone
 3. Em todas as imagens, forneça `alt` descritivo coerente com o idioma da página, diferenciando capturas reais de ilustrações conceituais.
 4. Garanta foco visível (`:focus-visible` com `3px solid var(--mint)`), área mínima de toque de `44px` no mobile e contraste mínimo WCAG 2.1 AA.
 5. Preserve o desligamento completo de animações e movimentos em `@media (prefers-reduced-motion: reduce)` e a compatibilidade com `@media (forced-colors: active)`.
-6. Valide que o conteúdo principal e os 14 estudos de caso permanecem acessíveis com JavaScript desativado.
+6. Valide que o conteúdo principal e os 15 estudos de caso permanecem acessíveis com JavaScript desativado.
 
 ## Referências
 - `assets/css/02-base.css`, `assets/css/06-overlays.css`, `assets/css/07-effects.css`
