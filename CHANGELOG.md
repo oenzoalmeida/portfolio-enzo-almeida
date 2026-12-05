@@ -2,6 +2,12 @@
 
 Todas as alterações relevantes do portfólio são registradas neste documento.
 
+## [Não lançado]
+
+### Conteúdo
+- Catálogo com 15 projetos. RouteLab passa a apontar para o repositório público `github.com/oenzoalmeida/routelab`, na página do projeto e na página de acesso (PT e EN).
+- Rótulos de tag em inglês (Graphs, Algorithms, Educational, Queues); as chaves de filtro continuam as mesmas.
+
 ## [2.1.0] - 2026-12-02
 
 ### Arquitetura e manutenção
