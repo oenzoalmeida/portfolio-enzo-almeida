@@ -252,7 +252,7 @@ export function renderStyleGuidePage(projects) {
     '<li>Área mínima de toque de <code>44px</code> em botões e links no mobile.</li>',
     '<li>Suporte integral a <code>prefers-reduced-motion: reduce</code> e <code>forced-colors: active</code>.</li>',
     '<li>Contraste WCAG 2.1 AA validado automaticamente com <code>axe-core</code>.</li>',
-    '<li>Funcionamento dos 14 projetos e estudos de caso preservado mesmo sem JavaScript.</li>',
+    '<li>Funcionamento dos 15 projetos e estudos de caso preservado mesmo sem JavaScript.</li>',
     '</ul>',
     '</div>',
     '</section>',
