@@ -3301,7 +3301,7 @@ export const projects = [
     ],
     "pt": {
       "coverSubtitle": "Laboratório de grafos e rotas",
-      "status": "Em desenvolvimento",
+      "status": "Aplicação pública",
       "tagline": "Algoritmos de rotas em grafos",
       "summary": "Laboratório interativo de rotas em grafos: BFS, DFS, Dijkstra, A* e Bellman-Ford executados no navegador, com cenários prontos e edição de grafos próprios.",
       "metaDesc": "RouteLab: laboratório interativo de rotas em grafos no navegador. BFS, DFS, Dijkstra, A* e Bellman-Ford com cenários prontos, grafo próprio, exportação e importação em JSON.",
@@ -3352,7 +3352,7 @@ export const projects = [
         {
           "heading": "Escopo e limitações",
           "paragraphs": [
-            "Projeto em desenvolvimento ativo. Laboratório educacional, sem backend, sem conta e sem persistência fora do navegador."
+            "Laboratório educacional, sem backend, sem conta e sem persistência fora do navegador."
           ]
         }
       ],
@@ -3419,7 +3419,7 @@ export const projects = [
         "learn": [
           "A heurística do A* só ajuda quando os pesos acompanham a geometria do grafo."
         ],
-        "status": "Em desenvolvimento ativo. Site público e utilizável.",
+        "status": "Site público e utilizável.",
         "avail": [
           "Público",
           "Disponível",
@@ -3430,7 +3430,7 @@ export const projects = [
     },
     "en": {
       "coverSubtitle": "Graph and route lab",
-      "status": "In development",
+      "status": "Public application",
       "tagline": "Graph route algorithms",
       "summary": "Interactive graph route lab: BFS, DFS, Dijkstra, A* and Bellman-Ford running in the browser, with ready-made scenarios and custom graph editing.",
       "metaDesc": "RouteLab: interactive graph route lab in the browser. BFS, DFS, Dijkstra, A* and Bellman-Ford with ready-made scenarios, custom graphs and JSON export and import.",
@@ -3481,7 +3481,7 @@ export const projects = [
         {
           "heading": "Scope and limitations",
           "paragraphs": [
-            "Project in active development. Educational lab with no backend, no account and no persistence outside the browser."
+            "Educational lab with no backend, no account and no persistence outside the browser."
           ]
         }
       ],
@@ -3548,7 +3548,7 @@ export const projects = [
         "learn": [
           "The A* heuristic only helps when weights follow the graph geometry."
         ],
-        "status": "In active development. Public, usable site.",
+        "status": "Public, usable site.",
         "avail": [
           "Public",
           "Available",
