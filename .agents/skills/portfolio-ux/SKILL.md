@@ -7,7 +7,7 @@ version: 2.0.0
 # Skill: portfolio-ux
 
 ## Objetivo
-Oferecer navegação fluida, descoberta rápida de projetos e leitura aprofundada dos estudos de caso em português e inglês, preservando operação completa por teclado, dispositivos móveis e acesso integral aos 14 projetos sem JavaScript.
+Oferecer navegação fluida, descoberta rápida de projetos e leitura aprofundada dos estudos de caso em português e inglês, preservando operação completa por teclado, dispositivos móveis e acesso integral aos 15 projetos sem JavaScript.
 
 ## Quando aplicar
 - Ao evoluir busca global (Command Palette), filtros combináveis, contagem de resultados, estado vazio ou persistência de filtros na URL/`sessionStorage`.
