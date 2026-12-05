@@ -2,7 +2,7 @@
 // Nao edite diretamente; altere os modulos em assets/js/core/ ou assets/js/modules/.
 (function () {
   'use strict';
-  const PORTFOLIO_PROJECT_IDS = ["pentefino","queueflow","conferevision","eventpass","pratoja","autociclo","mountrack","dona-joana","cofre","taskflow","devjourney","sistema-estoque","consumo-energia","calculadora-python"];
+  const PORTFOLIO_PROJECT_IDS = ["pentefino","queueflow","conferevision","syncflow","ledgerflow","autociclo","mountrack","dona-joana","cofre","taskflow","devjourney","routelab","sistema-estoque","consumo-energia","calculadora-python"];
 
 // Logica pura de normalizacao, filtragem combinavel e serializacao de estado na URL.
 function normalizeText(value) {
