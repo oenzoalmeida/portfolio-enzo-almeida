@@ -68,35 +68,35 @@ Atua como Desenvolvedor de Software Júnior na Zé Registra e cursa Ciência da 
 - Testes e evidências: 16 testes de aplicação e segurança (python manage.py test core) e testes de visão com fluxo geométrico, segundo o README. Os exemplos do repositório são pontuais e não representam uma medida de precisão.
 - Situação atual: Aplicação publicada e com endpoint de saúde. Não há validação de precisão para uso comercial. A detecção depende das classes reconhecidas pelo modelo.
 
-### EventPass
-- URL PT-BR: https://portfolio-enzo-almeida.vercel.app/projetos/eventpass/
-- URL EN: https://portfolio-enzo-almeida.vercel.app/en/projetos/eventpass/
+### SyncFlow
+- URL PT-BR: https://portfolio-enzo-almeida.vercel.app/projetos/syncflow/
+- URL EN: https://portfolio-enzo-almeida.vercel.app/en/projetos/syncflow/
 - Categoria: web | Grupo: featured
-- Tecnologias: React, TypeScript, Node.js, QR Code
-- Código-fonte: https://github.com/oenzoalmeida/eventpass
-- Endereço público documentado: https://eventpass.3.149.24.102.sslip.io/demo
-- Resumo: Inscrições em eventos, ingressos com QR Code, check-in e pontuação após presença validada.
-- Contexto: Organizadores de eventos pequenos controlam inscrições e presença em planilhas e listas de papel. O EventPass cobre o caminho completo: publicar o evento, inscrever, emitir ingresso com QR Code e validar a presença no celular.
-- Fluxo: Organizador publica o evento -> Participante se inscreve -> Ingresso com QR Code -> Check-in pela câmera -> Pontos e ranking
-- Regras de negócio: Uma inscrição por participante em cada evento, com controle de vagas. Um check-in por inscrição e um lançamento de pontos por check-in. Pontos só existem após check-in válido. Evento passa por rascunho, publicado e encerrado. Só rascunho sem inscrições pode ser excluído. Cancelamento libera a vaga, mas só antes do check-in.
-- Segurança e privacidade: Painel administrativo com sessão segura, senhas com scrypt e limite de 10 tentativas por 15 minutos por IP. Ranking com nomes abreviados e limite de requisições na inscrição. Segundo o README, a câmera do check-in exige HTTPS e o cookie de sessão é Secure em produção.
-- Testes e evidências: Vitest na API e no frontend, incluindo teste de concorrência. O CI roda typecheck, lint com regras de acessibilidade (jsx-a11y), testes e build em cada pull request.
-- Situação atual: Segundo o README (hospedagem não revalidada): publicado em servidor próprio com SQLite. Há uma variante em homologação com PostgreSQL (Neon) e Netlify Functions, documentada à parte e fora desta página. Ingressos por e-mail não existem.
+- Tecnologias: Node.js, TypeScript, React, PostgreSQL, Filas
+- Código-fonte: https://github.com/oenzoalmeida/syncflow
+- Endereço público documentado: https://syncflow-demo-oe-bzgygpc9h0hub0h5.brazilsouth-01.azurewebsites.net
+- Resumo: Plataforma distribuída de processamento de tarefas: filas com prioridades, agendamento, retentativas com backoff e workers em múltiplos processos, usando o PostgreSQL como única infraestrutura de fila.
+- Contexto: Sistemas precisam executar trabalhos em segundo plano: relatórios, integrações e rotinas pesadas. O SyncFlow atende esse caso com uma fila persistente no PostgreSQL, workers escaláveis e um painel de operação, sem exigir Redis ou RabbitMQ.
+- Fluxo: Tarefa criada no painel ou pela API -> Fila no PostgreSQL -> Worker executa com lease e heartbeat -> Resultado, retentativa ou DLQ
+- Regras de negócio: Entrega pelo menos uma vez (at-least-once); a idempotência do efeito depende do handler. Somente tipos de tarefa predefinidos e seguros; nenhum comando arbitrário é executado. Isolamento por organização e papéis: proprietário, admin, operador e leitor.
+- Segurança e privacidade: Usuários com papéis e isolamento por organização. Chaves de API e escopo mínimo na demonstração pública. Tipos de tarefa predefinidos; nenhum código arbitrário.
+- Testes e evidências: Testes unitários e de integração com PostgreSQL real, incluindo encerramento abrupto de worker (kill -9), e experimentos de desempenho reproduzíveis documentados no repositório.
+- Situação atual: Demonstração pública com dados de exemplo, apagados após 6 horas. Contas de operação e leitura publicadas no README. A primeira requisição após um período parado pode demorar.
 
-### PratoJá
-- URL PT-BR: https://portfolio-enzo-almeida.vercel.app/projetos/pratoja/
-- URL EN: https://portfolio-enzo-almeida.vercel.app/en/projetos/pratoja/
+### LedgerFlow
+- URL PT-BR: https://portfolio-enzo-almeida.vercel.app/projetos/ledgerflow/
+- URL EN: https://portfolio-enzo-almeida.vercel.app/en/projetos/ledgerflow/
 - Categoria: backend | Grupo: featured
-- Tecnologias: Java, Spring Boot, Thymeleaf, Flyway, PostgreSQL
-- Código-fonte: https://github.com/oenzoalmeida/pratoja
-- Endereço público documentado: https://18.220.70.13.sslip.io
-- Resumo: Cardápio digital com personalização de pedidos, checkout e painéis de gestão para diferentes restaurantes.
-- Contexto: Restaurantes pequenos dependem de apps de entrega que cobram comissão e escondem a identidade da loja. O PratoJá é uma base de cardápio digital e pedidos em que cada loja configura a própria marca, horários e taxa de entrega.
-- Fluxo: Cardápio da loja -> Monte seu prato -> Sacola com taxa de entrega -> Checkout (entrega ou retirada) -> Acompanhamento do status -> Painel da loja
-- Regras de negócio: Cada loja vive em /loja/{slug}. Operação (categorias, produtos, grupos de opções, pedidos) carrega store_id. Três perfis: CUSTOMER, STORE_ADMIN e PLATFORM_ADMIN, este último com painel /platform para criar lojas e administradores. Pagamentos PIX, cartão e dinheiro são simulados. Não há cobrança real.
-- Segurança e privacidade: Isolamento lógico por store_id, não banco separado por loja. Exclusão de conta pela interface: dados pessoais apagados e histórico anonimizado. Segundo o README, modo demo desligado por padrão, inclusive em produção.
-- Testes e evidências: Testes de fluxo automatizados executados pelo GitHub Actions a cada push.
-- Situação atual: Segundo o README (hospedagem não revalidada): demonstração publicada em servidor na AWS (Lightsail). As imagens de pratos da demo foram geradas por IA e servem só como ilustração. Os pagamentos são simulados.
+- Tecnologias: Java 21, Spring Boot, Thymeleaf, PostgreSQL, Flyway
+- Código-fonte: https://github.com/oenzoalmeida/ledgerflow
+- Endereço público documentado: https://ledgerflow-demo-oe-ecbweqg6engeg4hx.brazilsouth-01.azurewebsites.net
+- Resumo: Plataforma multiorganização de livro-razão em partidas dobradas e conciliação bancária. Java 21, Spring Boot, PostgreSQL e Flyway.
+- Contexto: Pequenas organizações precisam conferir o extrato do banco contra o que está no razão. O LedgerFlow trata esse problema com lançamentos em partidas dobradas, importação de extratos e conciliação por regras, com isolamento de dados entre organizações.
+- Fluxo: Plano de contas -> Lançamento em partidas dobradas -> Importação de extrato (CSV/OFX) -> Conciliação por regras -> Divergências -> Relatórios e exportação
+- Regras de negócio: Valores em NUMERIC(19,2), idempotência por chave, estorno único e imutabilidade por triggers. Papéis ORG_ADMIN, ANALYST e AUDITOR por organização; quem não é membro recebe 404 e papel insuficiente recebe 403. Auditoria somente de inclusão e CSV com neutralização de fórmulas.
+- Segurança e privacidade: CSP restritiva, sem CDN nem fontes externas. Sessões encerradas na troca de senha e auditoria imutável. Dados sintéticos, sem dinheiro real.
+- Testes e evidências: Testes automatizados com PostgreSQL real (inclusive concorrência e fila), integração contínua pelo GitHub Actions e verificação com Docker Compose em runner descartável.
+- Situação atual: Demonstração pública com dados de exemplo, restaurados a cada reinício e a cada 3 horas. Acesso pelo link, com a conta publicada no README. Sem uso comercial e sem dinheiro real.
 
 ### AutoCiclo
 - URL PT-BR: https://portfolio-enzo-almeida.vercel.app/projetos/autociclo/
@@ -111,7 +111,7 @@ Atua como Desenvolvedor de Software Júnior na Zé Registra e cursa Ciência da 
 - Regras de negócio: Vários veículos por conta, com arquivar e excluir. Redução de quilometragem pede confirmação e fica no histórico. Vencimento mensal preserva o ajuste de calendário do JavaScript: 31/01 mais um mês cai em março quando fevereiro não tem o dia. O AutoCiclo Score (0 a 100) mede organização das manutenções cadastradas. Não é diagnóstico mecânico. Manutenções antigas sem vínculo ficam separadas do total, sem apagar nem vincular automaticamente.
 - Segurança e privacidade: RLS no banco, perfis cliente e admin e arquivos em storage privado. A service role key nunca é usada no frontend. O painel administrativo é de uso interno do autor.
 - Testes e evidências: Testes unitários com Vitest executados no CI. Os dados do aplicativo exigem conexão: não há modo offline.
-- Situação atual: Segundo o README (hospedagem não revalidada): publicado em planos gratuitos (Vercel e Supabase). O primeiro acesso pode ser lento e os dados de demonstração podem ser removidos. PWA instalável.
+- Situação atual: Segundo o README (hospedagem não revalidada): publicado na Vercel e no Supabase. O primeiro acesso pode ser lento e os dados de demonstração podem ser removidos. PWA instalável.
 
 ### MounTrack
 - URL PT-BR: https://portfolio-enzo-almeida.vercel.app/projetos/mountrack/
@@ -174,15 +174,31 @@ Atua como Desenvolvedor de Software Júnior na Zé Registra e cursa Ciência da 
 - URL PT-BR: https://portfolio-enzo-almeida.vercel.app/projetos/devjourney/
 - URL EN: https://portfolio-enzo-almeida.vercel.app/en/projetos/devjourney/
 - Categoria: web | Grupo: complementary
-- Tecnologias: HTML, CSS, JavaScript
-- Código-fonte: Privado (sem exposição de repositório ou ambiente interno)
-- Resumo: Protótipo educacional com missões, desafios e terminal simulado.
-- Contexto: Protótipo de jogo educativo para aprender tecnologia em missões curtas, com um laboratório de terminal guiado.
-- Fluxo: Escolher missão -> Desafio em etapas -> Terminal simulado -> XP e progresso local
-- Regras de negócio: Cinco missões com desafios em etapas e pontuação em XP. O laboratório usa comandos simulados. Nada executa no sistema nem roda Python ou SQL real.
-- Segurança e privacidade: Nenhum dado sai do navegador: o progresso fica no armazenamento local.
-- Testes e evidências: Cinco scripts de teste em Node (tests, tests-code, tests-languages, tests-selfhost e audit-tests). Existência confirmada pela listagem do repositório; os testes não foram executados nesta auditoria. O README lista a revisão funcional e de acessibilidade no navegador como pendência.
-- Situação atual: Protótipo v0.5 em desenvolvimento, com código privado. Sem sincronização entre dispositivos. Evoluir para execução real exigiria ambientes isolados.
+- Tecnologias: HTML, CSS, JavaScript, Python, PWA
+- Código-fonte: https://github.com/oenzoalmeida/devjourney
+- Endereço público documentado: https://devjourney-app.netlify.app
+- Resumo: Plataforma educacional com 12 trilhas e 60 desafios de programação e Ciência da Computação, com correção automática e execução real no navegador.
+- Contexto: Aprender a programar exige prática, mas ambientes de execução costumam pedir instalação, conta ou um servidor que receba o código do estudante. O DevJourney leva a prática para o navegador, com privacidade por desenho.
+- Fluxo: Escolher trilha -> Desafio com dicas progressivas -> Execução e correção automática -> XP, conquistas e progresso local
+- Regras de negócio: 12 trilhas com 60 desafios corrigidos na hora, com dicas progressivas e pontuação em XP. JavaScript, Python e SQL executam de verdade em workers isolados; os demais laboratórios são simulações identificadas. Nenhum dado sai do navegador: sem conta, sem servidor e sem envio de código.
+- Segurança e privacidade: Nenhum dado sai do navegador: o progresso fica no armazenamento local. CSP estrita por página, COOP same-origin, nosniff e Permissions-Policy restritiva, aplicados pela hospedagem via arquivo de cabeçalhos. Testes de segurança com navegador real confirmam que o worker não emite nenhuma requisição externa e que a pré-visualização bloqueia scripts, handlers e recursos remotos.
+- Testes e evidências: CI no GitHub Actions verde no commit do release v1.0.0. Nesta rodada, a suíte completa rodou contra a URL pública em Chromium e WebKit: 60 desafios de ponta a ponta, segurança, offline, layout em 6 larguras, acessibilidade (teclado, contraste, temas) e desempenho real de rede, sem falhas. Verificação HTTP da hospedagem: 17 checagens de cabeçalhos, tipos MIME de WebAssembly e políticas de cache, todas aprovadas.
+- Situação atual: Versão 1.0.0 publicada, com código aberto e demonstração pública no ar. O progresso não é sincronizado entre dispositivos.
+
+### RouteLab
+- URL PT-BR: https://portfolio-enzo-almeida.vercel.app/projetos/routelab/
+- URL EN: https://portfolio-enzo-almeida.vercel.app/en/projetos/routelab/
+- Categoria: web | Grupo: complementary
+- Tecnologias: JavaScript, Grafos, Dijkstra, A*, Bellman-Ford
+- Código-fonte: https://github.com/oenzoalmeida/passaporte-area-51/pull/15
+- Endereço público documentado: https://routelab-self.vercel.app
+- Resumo: Laboratório interativo de rotas em grafos: BFS, DFS, Dijkstra, A* e Bellman-Ford executados no navegador, com cenários prontos e edição de grafos próprios.
+- Contexto: Algoritmos de caminho em grafos aparecem em rotas, redes e jogos, mas o comportamento deles fica abstrato sem uma visualização. O RouteLab torna essa execução observável e comparável no navegador.
+- Fluxo: Escolha do cenário ou grafo próprio -> Origem e destino -> Execução do algoritmo -> Comparação de custo e expansões
+- Regras de negócio: BFS minimiza o número de arestas e ignora pesos. Dijkstra e A* retornam o custo mínimo com pesos não negativos. Bellman-Ford aceita pesos negativos e detecta ciclos negativos alcançáveis.
+- Segurança e privacidade: Aplicação estática, sem conta e sem envio de dados. Importação e exportação de grafos em JSON, local no navegador.
+- Testes e evidências: Validação manual dos cenários prontos e das execuções no navegador.
+- Situação atual: Em desenvolvimento ativo. Site público e utilizável.
 
 ### Sistema de Estoque
 - URL PT-BR: https://portfolio-enzo-almeida.vercel.app/projetos/sistema-estoque/
