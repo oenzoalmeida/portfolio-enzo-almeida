@@ -9,6 +9,7 @@ import {
   skillGroups
 } from '../../content/site.mjs';
 import {
+  tagLabel,
   esc,
   escAttr,
   personJsonLd,
@@ -70,7 +71,7 @@ export function renderProjectCard(project, lang) {
     `<span class="tagline">${esc(loc.tagline)}</span>`,
     `<h3>${esc(project.name)}</h3>`,
     `<p>${esc(loc.summary)}</p>`,
-    `<div class="tags">${project.cardTags.map((tag) => `<span>${esc(tag)}</span>`).join('')}</div>`,
+    `<div class="tags">${project.cardTags.map((tag) => `<span>${esc(tagLabel(tag, lang))}</span>`).join('')}</div>`,
     `<div class="tilelinks">${cardLinks.join('')}</div>`,
     '</div>',
     '</article>'
