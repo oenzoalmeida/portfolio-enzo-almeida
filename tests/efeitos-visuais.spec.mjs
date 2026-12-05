@@ -69,7 +69,7 @@ test('efeitos: sem rolagem horizontal e capas continuam carregadas em PT e EN', 
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
   await page.goto('/');
-  expect(await page.locator('.project-cover-link img').count()).toBe(14);
+  expect(await page.locator('.project-cover-link img').count()).toBe(15);
 });
 
 test('navegação em tablet: sem rolagem horizontal, menu até 767 px e uma linha a partir de 768 px', async ({

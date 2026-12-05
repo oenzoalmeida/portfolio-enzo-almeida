@@ -9,7 +9,7 @@ for (const lang of ['pt', 'en']) {
   test('busca, filtros combináveis, contagem, limpeza e estado vazio (' + lang + ')', async ({ page }) => {
     await page.goto(home);
     const count = page.locator('#results-count');
-    await expect(count).toContainText('14');
+    await expect(count).toContainText('15');
 
     // Busca por nome
     const search = page.locator('#project-search');
@@ -20,7 +20,7 @@ for (const lang of ['pt', 'en']) {
 
     // Limpar via botão
     await page.locator('#clear-filters').click();
-    await expect(count).toContainText('14');
+    await expect(count).toContainText('15');
     await expect(page.locator('#estudo-ledgerflow')).toBeVisible();
 
     // Filtros combináveis: categoria IA + acesso privado (PenteFino)
@@ -38,7 +38,7 @@ for (const lang of ['pt', 'en']) {
     // Limpar a partir do estado vazio
     await page.locator('#empty-projects [data-clear-filters]').click();
     await expect(page.locator('#empty-projects')).toBeHidden();
-    await expect(count).toContainText('14');
+    await expect(count).toContainText('15');
   });
 
   test(
@@ -226,11 +226,11 @@ test('página 404 personalizada retorna HTTP 404, acessibilidade WCAG 2.1 AA e l
   expect(audit.violations.map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.target) }))).toEqual([]);
 });
 
-test('acesso integral aos 14 projetos com JavaScript desativado', async ({ browser }) => {
+test('acesso integral aos 15 projetos com JavaScript desativado', async ({ browser }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false, baseURL: 'http://127.0.0.1:8000' });
   const page = await ctx.newPage();
   await page.goto('/');
-  await expect(page.locator('#projetos .tile')).toHaveCount(14);
+  await expect(page.locator('#projetos .tile')).toHaveCount(15);
   for (const tile of await page.locator('#projetos .tile').all()) {
     await expect(tile).toBeVisible();
   }

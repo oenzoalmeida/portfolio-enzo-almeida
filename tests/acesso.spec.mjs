@@ -1,11 +1,13 @@
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-// Cobertura especifica das 12 paginas de acesso (6 projetos, PT+EN).
+// Cobertura especifica das 16 paginas de acesso (8 projetos, PT+EN).
 const dests={
  pentefino:{name:'PenteFino',system:null,github:null},
  queueflow:{name:'QueueFlow',system:'https://queueflow-backend-oe.azurewebsites.net',github:'https://github.com/oenzoalmeida/queueflow'},
  conferevision:{name:'ConfereVision',system:'https://conferevision.vercel.app',github:'https://github.com/oenzoalmeida/ConfereVision'},
- eventpass:{name:'EventPass',system:'https://eventpass.3.149.24.102.sslip.io/demo',github:'https://github.com/oenzoalmeida/eventpass'},
+ syncflow:{name:'SyncFlow',system:'https://syncflow-demo-oe-bzgygpc9h0hub0h5.brazilsouth-01.azurewebsites.net',github:'https://github.com/oenzoalmeida/syncflow'},
+ ledgerflow:{name:'LedgerFlow',system:'https://ledgerflow-demo-oe-ecbweqg6engeg4hx.brazilsouth-01.azurewebsites.net',github:'https://github.com/oenzoalmeida/ledgerflow'},
+ routelab:{name:'RouteLab',system:'https://routelab-self.vercel.app',github:null},
  devjourney:{name:'DevJourney',system:'https://devjourney-app.netlify.app',github:'https://github.com/oenzoalmeida/devjourney'},
  autociclo:{name:'AutoCiclo',system:'https://autociclo.vercel.app',github:'https://github.com/oenzoalmeida/autociclo'}};
 for(const [slug,d] of Object.entries(dests)){
