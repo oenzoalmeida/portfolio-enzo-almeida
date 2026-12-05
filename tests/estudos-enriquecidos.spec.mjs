@@ -43,8 +43,8 @@ const applicationLinks = [
   [
     "autociclo",
     "https://autociclo.vercel.app",
-    "Conhecer o projeto",
-    "Explore the project",
+    "Acessar aplicação",
+    "Open application",
     "Página de apresentação",
     "Public overview"
   ]
