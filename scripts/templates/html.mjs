@@ -156,3 +156,14 @@ export function renderDocument({ lang, head, bodyClass = '', header, main, foote
   const bodyAttr = bodyClass ? ` class="${escAttr(bodyClass)}"` : '';
   return `<!DOCTYPE html>\n<html lang="${escAttr(langAttr)}">${head}<body${bodyAttr}>${header}${main}${footer}</body></html>\n`;
 }
+
+const tagLabelsEn = {
+  Grafos: 'Graphs',
+  Algoritmos: 'Algorithms',
+  Educacional: 'Educational',
+  Filas: 'Queues'
+};
+
+export function tagLabel(tag, lang) {
+  return lang === 'en' && tagLabelsEn[tag] ? tagLabelsEn[tag] : tag;
+}
