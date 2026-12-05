@@ -40,4 +40,4 @@ npm test
 - Entradas em `llms.txt`, `llms-full.txt` e `assets/search-index.json` (Command Palette).
 - Inclusão automática em `scripts/check-demos.mjs` (se público e com `links.live`) e redirecionamento legado `/#estudo-<slug>`.
 
-> Nota: caso o total de projetos deixe de ser 14 ou a distribuição por grupo (`6, 5, 3`) mude, atualize as asserções de contagem nos testes em `tests/site.spec.mjs`, `tests/portfolio-ux.spec.mjs`, `tests/portfolio-quality.spec.mjs` e `tests/estudos-enriquecidos.spec.mjs`.
+> Nota: caso o total de projetos deixe de ser 15 ou a distribuição por grupo (`6, 5, 3`) mude, atualize as asserções de contagem nos testes em `tests/site.spec.mjs`, `tests/portfolio-ux.spec.mjs`, `tests/portfolio-quality.spec.mjs` e `tests/estudos-enriquecidos.spec.mjs`.
