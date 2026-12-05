@@ -252,7 +252,7 @@ export function renderCaseStudyPage(project, allProjects, lang) {
   // 6. Indice de secoes (TOC) gerado a partir dos h2 coletados
   const tocHtml =
     headings.length >= 4
-      ? `<nav class="case-toc" aria-label="${escAttr(cs.tocAria)}"><p class="case-toc-title">${esc(cs.tocTitle)}</p><ol>${headings.map((item) => `<li><a href="#${escAttr(item.id)}">${esc(item.text)}</a></li>`).join('')}</ol></nav>`
+      ? `<nav class="case-toc" aria-label="${escAttr(cs.tocAria)}"><details open data-case-toc><summary class="case-toc-title">${esc(cs.tocTitle)}</summary><ol>${headings.map((item) => `<li><a href="#${escAttr(item.id)}">${esc(item.text)}</a></li>`).join('')}</ol></details></nav>`
       : '';
 
   // 7. Aside lateral
