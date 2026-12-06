@@ -2,7 +2,7 @@
 
 ## Publicação na Vercel
 
-Produção: https://portfolio-enzo-almeida.vercel.app/
+Produção: https://portfolio-enzo-almeida.pages.dev/
 
 A configuração em `vercel.json` define:
 - `framework: null` (site estático puro);
@@ -20,15 +20,15 @@ A configuração em `vercel.json` define:
 2. Valide localmente: `npm run check:all`, `npm test` e `npm audit --omit=dev --audit-level=high`.
 3. Envie a branch ao GitHub e aguarde o deploy de homologação (Preview) da Vercel e os workflows de CI (`ci.yml`, `codeql.yml`, `lighthouse.yml`).
 4. Inspecione a URL de homologação (rotas `/`, `/en/`, estudos de caso, `/acesso/`, `/404`, `/sitemap.xml`, `/llms.txt` e cabeçalhos HTTP).
-5. Integre à branch `main` e confirme que a produção em https://portfolio-enzo-almeida.vercel.app/ reflete o commit mais recente da `main`.
+5. Integre à branch `main` e confirme que a produção em https://portfolio-enzo-almeida.pages.dev/ reflete o commit mais recente da `main`.
 
 ## Integração gratuita com mecanismos de busca
 
 O repositório já entrega `sitemap.xml` (com `hreflang`), `robots.txt`, URLs canônicas, dados estruturados JSON-LD, `llms.txt` e `llms-full.txt`. Para ativar o acompanhamento oficial sem custos:
 
 1. **Google Search Console** (gratuito):
-   - Adicione a propriedade `https://portfolio-enzo-almeida.vercel.app/` usando verificação por tag HTML (via PR controlado) ou arquivo de verificação na raiz de `dist/`.
-   - Envie o sitemap `https://portfolio-enzo-almeida.vercel.app/sitemap.xml`.
+   - Adicione a propriedade `https://portfolio-enzo-almeida.pages.dev/` usando verificação por tag HTML (via PR controlado) ou arquivo de verificação na raiz de `dist/`.
+   - Envie o sitemap `https://portfolio-enzo-almeida.pages.dev/sitemap.xml`.
    - Acompanhe cobertura de indexação, erros 404 legítimos e dados reais de Core Web Vitals (CrUX), diferenciando-os das métricas de laboratório do Lighthouse.
 2. **Bing Webmaster Tools** (gratuito):
    - Permite importar a propriedade diretamente do Google Search Console após a verificação e enviar o mesmo `sitemap.xml`.

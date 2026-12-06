@@ -3284,7 +3284,7 @@ export const projects = [
     "coverSource": "routelab/home-desktop.png",
     "appAccess": false,
     "links": {
-      "live": "https://routelab-self.vercel.app",
+      "live": "https://routelab-c6r.pages.dev",
       "liveLabel": {
         "pt": "Acessar aplicação",
         "en": "Open application"
@@ -3385,7 +3385,7 @@ export const projects = [
         {
           "type": "link",
           "variant": "main",
-          "href": "https://routelab-self.vercel.app",
+          "href": "https://routelab-c6r.pages.dev",
           "label": "Acessar aplicação"
         },
         {
@@ -3514,7 +3514,7 @@ export const projects = [
         {
           "type": "link",
           "variant": "main",
-          "href": "https://routelab-self.vercel.app",
+          "href": "https://routelab-c6r.pages.dev",
           "label": "Open application"
         },
         {

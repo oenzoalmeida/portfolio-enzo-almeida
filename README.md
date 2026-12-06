@@ -2,7 +2,7 @@
 
 Site de apresentação profissional de Enzo Almeida, desenvolvedor de software júnior na Zé Registra e estudante de Ciência da Computação (UNIP). Reúne 15 estudos de caso de projetos pessoais e acadêmicos em português (`pt-BR`) e inglês (`en`), 12 páginas compactas de acesso (`/acesso/`), currículos nos dois idiomas e arquitetura estática sem frameworks de runtime.
 
-Produção: https://portfolio-enzo-almeida.vercel.app/
+Produção: https://portfolio-enzo-almeida.pages.dev/
 
 ## Arquitetura e fonte única de verdade
 

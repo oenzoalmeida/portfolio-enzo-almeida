@@ -106,7 +106,7 @@ for (const path of paths) {
   assert.ok(sitemap.includes(canonical), 'Canonical ausente do sitemap: ' + canonical);
 
   const og = html.match(
-    /property="og:image" content="https:\/\/portfolio-enzo-almeida\.vercel\.app([^"]+)"/
+    /property="og:image" content="https:\/\/portfolio-enzo-almeida\.pages\.dev([^"]+)"/
   )[1];
   assert.ok(existsSync('.' + og), 'OG image ausente: ' + og);
 
@@ -212,7 +212,7 @@ for (const id of acesso) {
     const html = readFileSync(p, 'utf8');
     assert.ok(html.includes('lang="' + (en ? 'en' : 'pt-BR') + '"'), p);
     assert.ok(
-      html.includes('rel="canonical" href="https://portfolio-enzo-almeida.vercel.app/' + p.replace('index.html', '') + '"'),
+      html.includes('rel="canonical" href="https://portfolio-enzo-almeida.pages.dev/' + p.replace('index.html', '') + '"'),
       p + ' canonical'
     );
     assert.ok(
@@ -221,7 +221,7 @@ for (const id of acesso) {
         html.includes('rel="alternate" hreflang="x-default"'),
       p + ' hreflang'
     );
-    const og = html.match(/property="og:image" content="https:\/\/portfolio-enzo-almeida\.vercel\.app([^"]+)"/);
+    const og = html.match(/property="og:image" content="https:\/\/portfolio-enzo-almeida\.pages\.dev([^"]+)"/);
     assert.ok(og, p + ' og:image');
     assert.ok(existsSync('.' + og[1]), og[1]);
     assert.ok(html.includes((en ? '/en' : '') + '/projetos/' + id + '/'), p + ' sem link de detalhes');
@@ -249,7 +249,7 @@ assert.doesNotMatch(styleGuide, /\sstyle="/, 'style-guide nao deve ter style inl
 validateInternalLinks(styleGuide, 'style-guide/index.html');
 assert.ok(!sitemap.includes('/style-guide/'), 'style-guide nao deve estar no sitemap');
 assert.ok(robots.includes('Disallow: /style-guide/'), 'robots.txt deve bloquear /style-guide/');
-assert.ok(robots.includes('Sitemap: https://portfolio-enzo-almeida.vercel.app/sitemap.xml'));
+assert.ok(robots.includes('Sitemap: https://portfolio-enzo-almeida.pages.dev/sitemap.xml'));
 
 for (const llmsFile of ['llms.txt', 'llms-full.txt']) {
   const txt = readFileSync(llmsFile, 'utf8');

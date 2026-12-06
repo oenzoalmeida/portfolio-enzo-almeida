@@ -15,7 +15,7 @@ Manter indexação limpa, metadados sociais completos, dados estruturados válid
 - Ao revisar requisitos para Google Search Console ou Bing Webmaster Tools.
 
 ## Procedimento
-1. Garanta que cada página pública possui exatamente um `<h1>`, `<title>`, `<meta name="description">`, `<link rel="canonical">` para `https://portfolio-enzo-almeida.vercel.app/...` e pares `<link rel="alternate" hreflang="pt-BR|en|x-default">`.
+1. Garanta que cada página pública possui exatamente um `<h1>`, `<title>`, `<meta name="description">`, `<link rel="canonical">` para `https://portfolio-enzo-almeida.pages.dev/...` e pares `<link rel="alternate" hreflang="pt-BR|en|x-default">`.
 2. Garanta metadados sociais completos: `og:type`, `og:site_name`, `og:locale`, `og:locale:alternate`, `og:title`, `og:description`, `og:url`, `og:image` (1200x630 existente em `dist/`), `og:image:alt`, `twitter:card`, `twitter:title`, `twitter:description`, `twitter:image` e `twitter:image:alt`.
 3. Nos blocos JSON-LD:
    - Home (`/` e `/en/`): `Person` (com `worksFor: Zé Registra` e `sameAs` para GitHub/LinkedIn) e `WebSite`.

@@ -1,8 +1,8 @@
 # Enzo Almeida | Referência pública completa do portfólio
 
 Este arquivo reúne exclusivamente informações públicas e autorizadas presentes no portfólio oficial de Enzo Almeida.
-Site oficial: https://portfolio-enzo-almeida.vercel.app/
-Versão em inglês: https://portfolio-enzo-almeida.vercel.app/en/
+Site oficial: https://portfolio-enzo-almeida.pages.dev/
+Versão em inglês: https://portfolio-enzo-almeida.pages.dev/en/
 GitHub: https://github.com/oenzoalmeida
 LinkedIn: https://www.linkedin.com/in/enzolara/
 E-mail profissional: enzoalmeida.dev@gmail.com
@@ -25,8 +25,8 @@ Atua como Desenvolvedor de Software Júnior na Zé Registra e cursa Ciência da 
 ## Estudos de caso detalhados
 
 ### PenteFino
-- URL PT-BR: https://portfolio-enzo-almeida.vercel.app/projetos/pentefino/
-- URL EN: https://portfolio-enzo-almeida.vercel.app/en/projetos/pentefino/
+- URL PT-BR: https://portfolio-enzo-almeida.pages.dev/projetos/pentefino/
+- URL EN: https://portfolio-enzo-almeida.pages.dev/en/projetos/pentefino/
 - Categoria: ia | Grupo: featured
 - Tecnologias: Java, Spring Boot, React, Gemini
 - Código-fonte: Privado (sem exposição de repositório ou ambiente interno)
@@ -39,8 +39,8 @@ Atua como Desenvolvedor de Software Júnior na Zé Registra e cursa Ciência da 
 - Situação atual: MVP funcional de ponta a ponta, em desenvolvimento. O código é privado e não há demonstração pública autorizada. Não processa PDFs sem texto nativo (sem OCR), e o Gemini real ainda precisa de ajuste fino de parsing no uso contínuo.
 
 ### QueueFlow
-- URL PT-BR: https://portfolio-enzo-almeida.vercel.app/projetos/queueflow/
-- URL EN: https://portfolio-enzo-almeida.vercel.app/en/projetos/queueflow/
+- URL PT-BR: https://portfolio-enzo-almeida.pages.dev/projetos/queueflow/
+- URL EN: https://portfolio-enzo-almeida.pages.dev/en/projetos/queueflow/
 - Categoria: backend | Grupo: featured
 - Tecnologias: Java, Spring Boot, WebSocket, React, PostgreSQL
 - Código-fonte: https://github.com/oenzoalmeida/queueflow
@@ -54,8 +54,8 @@ Atua como Desenvolvedor de Software Júnior na Zé Registra e cursa Ciência da 
 - Situação atual: Segundo o README (hospedagem não revalidada): publicada no Azure App Service com PostgreSQL gerenciado (Aiven). Os dados da demonstração podem ser redefinidos. O endereço antigo no Firebase Hosting apenas redireciona.
 
 ### ConfereVision
-- URL PT-BR: https://portfolio-enzo-almeida.vercel.app/projetos/conferevision/
-- URL EN: https://portfolio-enzo-almeida.vercel.app/en/projetos/conferevision/
+- URL PT-BR: https://portfolio-enzo-almeida.pages.dev/projetos/conferevision/
+- URL EN: https://portfolio-enzo-almeida.pages.dev/en/projetos/conferevision/
 - Categoria: ia | Grupo: featured
 - Tecnologias: Python, Django, OpenCV, YOLOX, PostgreSQL
 - Código-fonte: https://github.com/oenzoalmeida/ConfereVision
@@ -69,8 +69,8 @@ Atua como Desenvolvedor de Software Júnior na Zé Registra e cursa Ciência da 
 - Situação atual: Aplicação publicada e com endpoint de saúde. Não há validação de precisão para uso comercial. A detecção depende das classes reconhecidas pelo modelo.
 
 ### SyncFlow
-- URL PT-BR: https://portfolio-enzo-almeida.vercel.app/projetos/syncflow/
-- URL EN: https://portfolio-enzo-almeida.vercel.app/en/projetos/syncflow/
+- URL PT-BR: https://portfolio-enzo-almeida.pages.dev/projetos/syncflow/
+- URL EN: https://portfolio-enzo-almeida.pages.dev/en/projetos/syncflow/
 - Categoria: web | Grupo: featured
 - Tecnologias: Node.js, TypeScript, React, PostgreSQL, Filas
 - Código-fonte: https://github.com/oenzoalmeida/syncflow
@@ -84,8 +84,8 @@ Atua como Desenvolvedor de Software Júnior na Zé Registra e cursa Ciência da 
 - Situação atual: Demonstração pública com dados de exemplo, apagados após 6 horas. Contas de operação e leitura publicadas no README. A primeira requisição após um período parado pode demorar.
 
 ### LedgerFlow
-- URL PT-BR: https://portfolio-enzo-almeida.vercel.app/projetos/ledgerflow/
-- URL EN: https://portfolio-enzo-almeida.vercel.app/en/projetos/ledgerflow/
+- URL PT-BR: https://portfolio-enzo-almeida.pages.dev/projetos/ledgerflow/
+- URL EN: https://portfolio-enzo-almeida.pages.dev/en/projetos/ledgerflow/
 - Categoria: backend | Grupo: featured
 - Tecnologias: Java 21, Spring Boot, Thymeleaf, PostgreSQL, Flyway
 - Código-fonte: https://github.com/oenzoalmeida/ledgerflow
@@ -99,8 +99,8 @@ Atua como Desenvolvedor de Software Júnior na Zé Registra e cursa Ciência da 
 - Situação atual: Demonstração pública com dados de exemplo, restaurados a cada reinício e a cada 3 horas. Acesso pelo link, com a conta publicada no README. Sem uso comercial e sem dinheiro real.
 
 ### AutoCiclo
-- URL PT-BR: https://portfolio-enzo-almeida.vercel.app/projetos/autociclo/
-- URL EN: https://portfolio-enzo-almeida.vercel.app/en/projetos/autociclo/
+- URL PT-BR: https://portfolio-enzo-almeida.pages.dev/projetos/autociclo/
+- URL EN: https://portfolio-enzo-almeida.pages.dev/en/projetos/autociclo/
 - Categoria: web | Grupo: featured
 - Tecnologias: Next.js, TypeScript, Supabase, PostgreSQL
 - Código-fonte: https://github.com/oenzoalmeida/autociclo
@@ -114,8 +114,8 @@ Atua como Desenvolvedor de Software Júnior na Zé Registra e cursa Ciência da 
 - Situação atual: Segundo o README (hospedagem não revalidada): publicado na Vercel e no Supabase. O primeiro acesso pode ser lento e os dados de demonstração podem ser removidos. PWA instalável.
 
 ### MounTrack
-- URL PT-BR: https://portfolio-enzo-almeida.vercel.app/projetos/mountrack/
-- URL EN: https://portfolio-enzo-almeida.vercel.app/en/projetos/mountrack/
+- URL PT-BR: https://portfolio-enzo-almeida.pages.dev/projetos/mountrack/
+- URL EN: https://portfolio-enzo-almeida.pages.dev/en/projetos/mountrack/
 - Categoria: web | Grupo: complementary
 - Tecnologias: JavaScript, Node.js, PostgreSQL, PWA
 - Código-fonte: Privado (sem exposição de repositório ou ambiente interno)
@@ -128,8 +128,8 @@ Atua como Desenvolvedor de Software Júnior na Zé Registra e cursa Ciência da 
 - Situação atual: Projeto de portfólio. Segundo o README (hospedagem não revalidada): frontend no Firebase Hosting, API na Vercel e PostgreSQL no Neon. Login e sincronização exigem conexão. Não substitui acompanhamento médico.
 
 ### Dona Joana Marmitaria
-- URL PT-BR: https://portfolio-enzo-almeida.vercel.app/projetos/dona-joana/
-- URL EN: https://portfolio-enzo-almeida.vercel.app/en/projetos/dona-joana/
+- URL PT-BR: https://portfolio-enzo-almeida.pages.dev/projetos/dona-joana/
+- URL EN: https://portfolio-enzo-almeida.pages.dev/en/projetos/dona-joana/
 - Categoria: web | Grupo: complementary
 - Tecnologias: React Native, Expo, FastAPI, MongoDB
 - Código-fonte: Privado (sem exposição de repositório ou ambiente interno)
@@ -142,8 +142,8 @@ Atua como Desenvolvedor de Software Júnior na Zé Registra e cursa Ciência da 
 - Situação atual: Projeto complementar com código privado: aplicação Expo e React Native, API FastAPI e MongoDB. Os dados do negócio não são divulgados.
 
 ### Cofre
-- URL PT-BR: https://portfolio-enzo-almeida.vercel.app/projetos/cofre/
-- URL EN: https://portfolio-enzo-almeida.vercel.app/en/projetos/cofre/
+- URL PT-BR: https://portfolio-enzo-almeida.pages.dev/projetos/cofre/
+- URL EN: https://portfolio-enzo-almeida.pages.dev/en/projetos/cofre/
 - Categoria: web | Grupo: complementary
 - Tecnologias: React, TypeScript, PostgreSQL, AES-GCM
 - Código-fonte: Privado (sem exposição de repositório ou ambiente interno)
@@ -156,8 +156,8 @@ Atua como Desenvolvedor de Software Júnior na Zé Registra e cursa Ciência da 
 - Situação atual: Uso pessoal, com código privado e sem cadastro público. Esta apresentação não constitui certificação nem auditoria independente de segurança. Os registros do cofre nunca aparecem aqui.
 
 ### TaskFlow
-- URL PT-BR: https://portfolio-enzo-almeida.vercel.app/projetos/taskflow/
-- URL EN: https://portfolio-enzo-almeida.vercel.app/en/projetos/taskflow/
+- URL PT-BR: https://portfolio-enzo-almeida.pages.dev/projetos/taskflow/
+- URL EN: https://portfolio-enzo-almeida.pages.dev/en/projetos/taskflow/
 - Categoria: web | Grupo: complementary
 - Tecnologias: JavaScript, Node.js, Express, PostgreSQL
 - Código-fonte: https://github.com/oenzoalmeida/taskflow
@@ -171,8 +171,8 @@ Atua como Desenvolvedor de Software Júnior na Zé Registra e cursa Ciência da 
 - Situação atual: Segundo o README (hospedagem e disponibilidade não revalidadas): frontend no Firebase Hosting, backend serverless na Vercel e PostgreSQL no Neon. O README informa que o acesso de demonstração está temporariamente indisponível.
 
 ### DevJourney
-- URL PT-BR: https://portfolio-enzo-almeida.vercel.app/projetos/devjourney/
-- URL EN: https://portfolio-enzo-almeida.vercel.app/en/projetos/devjourney/
+- URL PT-BR: https://portfolio-enzo-almeida.pages.dev/projetos/devjourney/
+- URL EN: https://portfolio-enzo-almeida.pages.dev/en/projetos/devjourney/
 - Categoria: web | Grupo: complementary
 - Tecnologias: HTML, CSS, JavaScript, Python, PWA
 - Código-fonte: https://github.com/oenzoalmeida/devjourney
@@ -186,12 +186,12 @@ Atua como Desenvolvedor de Software Júnior na Zé Registra e cursa Ciência da 
 - Situação atual: Versão 1.0.0 publicada, com código aberto e demonstração pública no ar. O progresso não é sincronizado entre dispositivos.
 
 ### RouteLab
-- URL PT-BR: https://portfolio-enzo-almeida.vercel.app/projetos/routelab/
-- URL EN: https://portfolio-enzo-almeida.vercel.app/en/projetos/routelab/
+- URL PT-BR: https://portfolio-enzo-almeida.pages.dev/projetos/routelab/
+- URL EN: https://portfolio-enzo-almeida.pages.dev/en/projetos/routelab/
 - Categoria: web | Grupo: complementary
 - Tecnologias: JavaScript, Grafos, Dijkstra, A*, Bellman-Ford
 - Código-fonte: https://github.com/oenzoalmeida/routelab
-- Endereço público documentado: https://routelab-self.vercel.app
+- Endereço público documentado: https://routelab-c6r.pages.dev
 - Resumo: Laboratório interativo de rotas em grafos: BFS, DFS, Dijkstra, A* e Bellman-Ford executados no navegador, com cenários prontos e edição de grafos próprios.
 - Contexto: Algoritmos de caminho em grafos aparecem em rotas, redes e jogos, mas o comportamento deles fica abstrato sem uma visualização. O RouteLab torna essa execução observável e comparável no navegador.
 - Fluxo: Escolha do cenário ou grafo próprio -> Origem e destino -> Execução do algoritmo -> Comparação de custo e expansões
@@ -201,8 +201,8 @@ Atua como Desenvolvedor de Software Júnior na Zé Registra e cursa Ciência da 
 - Situação atual: Em desenvolvimento ativo. Site público e utilizável.
 
 ### Sistema de Estoque
-- URL PT-BR: https://portfolio-enzo-almeida.vercel.app/projetos/sistema-estoque/
-- URL EN: https://portfolio-enzo-almeida.vercel.app/en/projetos/sistema-estoque/
+- URL PT-BR: https://portfolio-enzo-almeida.pages.dev/projetos/sistema-estoque/
+- URL EN: https://portfolio-enzo-almeida.pages.dev/en/projetos/sistema-estoque/
 - Categoria: web | Grupo: academic
 - Tecnologias: Python, JavaScript, Firestore
 - Código-fonte: https://github.com/oenzoalmeida/sistema-estoque-python
@@ -216,8 +216,8 @@ Atua como Desenvolvedor de Software Júnior na Zé Registra e cursa Ciência da 
 - Situação atual: Projeto acadêmico preservado e evoluído. Código público, com a versão original em Python e a web, que segundo o README está no Firebase Hosting (não revalidado).
 
 ### Consumo de Energia
-- URL PT-BR: https://portfolio-enzo-almeida.vercel.app/projetos/consumo-energia/
-- URL EN: https://portfolio-enzo-almeida.vercel.app/en/projetos/consumo-energia/
+- URL PT-BR: https://portfolio-enzo-almeida.pages.dev/projetos/consumo-energia/
+- URL EN: https://portfolio-enzo-almeida.pages.dev/en/projetos/consumo-energia/
 - Categoria: web | Grupo: academic
 - Tecnologias: JavaScript, Node.js, Express, PostgreSQL
 - Código-fonte: https://github.com/oenzoalmeida/consumo-energia
@@ -231,8 +231,8 @@ Atua como Desenvolvedor de Software Júnior na Zé Registra e cursa Ciência da 
 - Situação atual: Projeto acadêmico evoluído. Segundo o README (hospedagem e disponibilidade não revalidadas): frontend no Firebase Hosting, backend na Vercel e PostgreSQL no Neon. O README informa que a conta de demonstração está temporariamente indisponível.
 
 ### Calculadora Python
-- URL PT-BR: https://portfolio-enzo-almeida.vercel.app/projetos/calculadora-python/
-- URL EN: https://portfolio-enzo-almeida.vercel.app/en/projetos/calculadora-python/
+- URL PT-BR: https://portfolio-enzo-almeida.pages.dev/projetos/calculadora-python/
+- URL EN: https://portfolio-enzo-almeida.pages.dev/en/projetos/calculadora-python/
 - Categoria: web | Grupo: academic
 - Tecnologias: Python, Tkinter, JavaScript
 - Código-fonte: https://github.com/oenzoalmeida/calculadora-python

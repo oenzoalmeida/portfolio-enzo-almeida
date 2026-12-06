@@ -7,7 +7,7 @@ version: 2.0.0
 # Skill: portfolio-release
 
 ## Objetivo
-Garantir entregas rastreáveis, validadas em homologação (preview da Vercel), publicadas com segurança em produção (`https://portfolio-enzo-almeida.vercel.app/`) e confirmadamente sincronizadas entre GitHub e Vercel.
+Garantir entregas rastreáveis, validadas em homologação (preview da Vercel), publicadas com segurança em produção (`https://portfolio-enzo-almeida.pages.dev/`) e confirmadamente sincronizadas entre GitHub e Vercel.
 
 ## Quando aplicar
 - Ao preparar commits, abrir PR ou branch de preview, integrar alterações à `main` ou confirmar a publicação em produção.
@@ -25,7 +25,7 @@ Garantir entregas rastreáveis, validadas em homologação (preview da Vercel), 
    - `npm audit --omit=dev --audit-level=high`
 4. Envie a branch para `origin` e valide a URL de homologação (preview da Vercel) conferindo HTTP 200 nas rotas principais, HTTP 404 na página `404.html`, cabeçalhos de segurança/CSP, ausência de regressões visuais e funcionamento interativo em desktop e mobile.
 5. Corrija qualquer inconsistência encontrada na homologação antes de integrar à `main`.
-6. Após merge na `main` e push, confirme que o deploy de produção em `https://portfolio-enzo-almeida.vercel.app/` reflete o último commit da `main` (verificando rotas `/`, `/en/`, estudos de caso, `/acesso/`, `/sitemap.xml`, `/llms.txt`, `/404` e cabeçalhos HTTP).
+6. Após merge na `main` e push, confirme que o deploy de produção em `https://portfolio-enzo-almeida.pages.dev/` reflete o último commit da `main` (verificando rotas `/`, `/en/`, estudos de caso, `/acesso/`, `/sitemap.xml`, `/llms.txt`, `/404` e cabeçalhos HTTP).
 7. Nunca altere visibilidade de repositórios, sistemas individuais, bancos de dados, LinkedIn ou serviços pagos.
 
 ## Referências
