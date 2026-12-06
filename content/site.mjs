@@ -2,7 +2,7 @@
 // competencias tecnicas com evidencias praticas e dicionario de traducoes (PT-BR / EN).
 
 export const siteConfig = {
-  baseUrl: 'https://portfolio-enzo-almeida.vercel.app',
+  baseUrl: 'https://portfolio-enzo-almeida.pages.dev',
   faviconHref:
     'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwYjE0MjMiLz48dGV4dCB4PSIxMiIgeT0iNDUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjQzIiBmaWxsPSIjYzVkMGZmIj5lPC90ZXh0PjxjaXJjbGUgY3g9IjQ5IiBjeT0iNDQiIHI9IjYiIGZpbGw9IiM5ZGU3ZDMiLz48L3N2Zz4=',
   themeColor: '#080d18',

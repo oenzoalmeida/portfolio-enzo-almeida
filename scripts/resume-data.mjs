@@ -19,8 +19,8 @@ export const identity = {
     githubLabel: 'github.com/oenzoalmeida',
     linkedin: 'https://www.linkedin.com/in/enzolara/',
     linkedinLabel: 'linkedin.com/in/enzolara',
-    portfolio: 'https://portfolio-enzo-almeida.vercel.app/',
-    portfolioLabel: 'portfolio-enzo-almeida.vercel.app',
+    portfolio: 'https://portfolio-enzo-almeida.pages.dev/',
+    portfolioLabel: 'portfolio-enzo-almeida.pages.dev',
   },
 };
 

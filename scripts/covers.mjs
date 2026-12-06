@@ -151,7 +151,7 @@ export function coverSvg(project, lang, assetsDir = 'assets/projects') {
     name +
     sub +
     chips +
-    '<text x="60" y="560" font-family="DejaVu Sans" font-size="15" fill="#8b9bb4">portfolio-enzo-almeida.vercel.app</text>' +
+    '<text x="60" y="560" font-family="DejaVu Sans" font-size="15" fill="#8b9bb4">portfolio-enzo-almeida.pages.dev</text>' +
     '<g clip-path="url(#c)"><rect x="' +
     FX +
     '" y="' +
@@ -188,7 +188,7 @@ export function coverSvg(project, lang, assetsDir = 'assets/projects') {
     (FX + 78) +
     '" y="' +
     (fy + 19) +
-    '" font-family="DejaVu Sans" font-size="11" fill="#8b9bb4">portfolio-enzo-almeida.vercel.app/projetos/' +
+    '" font-family="DejaVu Sans" font-size="11" fill="#8b9bb4">portfolio-enzo-almeida.pages.dev/projetos/' +
     id +
     '</text>' : '') +
     '<rect x="' +
