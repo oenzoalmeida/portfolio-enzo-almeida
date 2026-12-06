@@ -183,13 +183,46 @@
   background: var(--panel);
 }
 
+.case-toc summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 24px;
+}
+
+.case-toc summary::-webkit-details-marker {
+  display: none;
+}
+
+.case-toc summary::after {
+  content: '+';
+  font-size: 18px;
+  line-height: 1;
+  color: var(--mint);
+}
+
+.case-toc details[open] > summary::after {
+  content: '\2212';
+}
+
+.case-toc summary:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 4px;
+}
+
+.case-toc details[open] > summary {
+  margin-bottom: 10px;
+}
+
 .case-toc-title {
   font-size: 12px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--mint);
-  margin: 0 0 10px;
+  margin: 0;
 }
 
 .case-toc ol {

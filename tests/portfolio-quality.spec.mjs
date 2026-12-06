@@ -56,7 +56,7 @@ for (const prefix of ['', '/en']) {
       ).toMatchObject({ ok: true });
     }
     await expect(covers.locator('img')).toHaveCount(15);
-    await expect(covers.locator('.cover-illustration')).toHaveCount(1);
+    await expect(covers.locator('.cover-illustration')).toHaveCount(0);
   });
 
   test('case study structure ' + prefix, async ({ page }) => {

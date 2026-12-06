@@ -457,7 +457,7 @@ export const projects = [
           "Tempo real pede um desenho de eventos, não só endpoints: definir quais telas ouvem quais eventos simplificou o resto.",
           "Migrações Flyway e E2E tornam a demonstração reproduzível."
         ],
-        "status": "Segundo o README (hospedagem não revalidada): publicada no Azure App Service com PostgreSQL gerenciado (Aiven). Os dados da demonstração podem ser redefinidos. O endereço antigo no Firebase Hosting apenas redireciona.",
+        "status": "Hospedagem conforme a documentação do repositório: publicada no Azure App Service com PostgreSQL gerenciado (Aiven). Os dados da demonstração podem ser redefinidos.",
         "avail": [
           "Público",
           "Acesso com login",
@@ -603,7 +603,7 @@ export const projects = [
           "Real time calls for an event design, not just endpoints: deciding which screens listen to which events simplified the rest.",
           "Flyway migrations and E2E tests make the demo reproducible."
         ],
-        "status": "Per the README (hosting not re-verified): published on Azure App Service with managed PostgreSQL (Aiven). Demo data may be reset. The old Firebase Hosting address only redirects.",
+        "status": "Hosting as documented in the repository: published on Azure App Service with managed PostgreSQL (Aiven). Demo data may be reset.",
         "avail": [
           "Public",
           "Sign-in required",
@@ -935,8 +935,8 @@ export const projects = [
       "repo": "https://github.com/oenzoalmeida/syncflow",
       "live": "https://syncflow-demo-oe-bzgygpc9h0hub0h5.brazilsouth-01.azurewebsites.net",
       "liveLabel": {
-        "pt": "Demonstração",
-        "en": "Demo"
+        "pt": "Acessar aplicação",
+        "en": "Open application"
       }
     },
     "cardTags": [
@@ -1007,7 +1007,7 @@ export const projects = [
         {
           "heading": "Escopo e limitações",
           "paragraphs": [
-            "A demonstração pública roda com dados de exemplo, apagados após 6 horas, e troca de senha, usuários e chaves de API ficam desativados. A hospedagem suspende a aplicação após um período parado, e a primeira requisição seguinte pode demorar. Detalhes e limites estão documentados no repositório."
+            "A demonstração pública usa dados de exemplo, que são reiniciados periodicamente. A primeira requisição após um período parado pode demorar. Detalhes estão documentados no repositório."
           ]
         }
       ],
@@ -1040,7 +1040,7 @@ export const projects = [
           "type": "link",
           "variant": "main",
           "href": "https://syncflow-demo-oe-bzgygpc9h0hub0h5.brazilsouth-01.azurewebsites.net",
-          "label": "Demonstração pública"
+          "label": "Acessar aplicação"
         },
         {
           "type": "link",
@@ -1085,7 +1085,7 @@ export const projects = [
           "Um banco relacional maduro cobre mais casos de fila do que a prática sugere.",
           "Declarar a garantia real (at-least-once) evita promessas que o sistema não cumpre."
         ],
-        "status": "Demonstração pública com dados de exemplo, apagados após 6 horas. Contas de operação e leitura publicadas no README. A primeira requisição após um período parado pode demorar.",
+        "status": "Demonstração pública com dados de exemplo, reiniciados periodicamente. A primeira requisição após um período parado pode demorar.",
         "avail": [
           "Público",
           "Disponível",
@@ -1149,7 +1149,7 @@ export const projects = [
         {
           "heading": "Scope and limitations",
           "paragraphs": [
-            "The public demo runs on sample data, erased after 6 hours, and password change, users and API keys are disabled. Hosting suspends the app after an idle period, and the next first request can take longer. Details and limits are documented in the repository."
+            "The public demo uses sample data, which is restarted periodically. The first request after an idle period can take longer. Details are documented in the repository."
           ]
         }
       ],
@@ -1227,7 +1227,7 @@ export const projects = [
           "A mature relational database covers more queue use cases than common practice suggests.",
           "Stating the real guarantee (at-least-once) avoids promises the system cannot keep."
         ],
-        "status": "Public demo with sample data, erased after 6 hours. Operator and reader accounts published in the README. The first request after an idle period can take longer.",
+        "status": "Public demo with sample data, restarted periodically. The first request after an idle period can take longer.",
         "avail": [
           "Public",
           "Available",
@@ -1252,8 +1252,8 @@ export const projects = [
       "repo": "https://github.com/oenzoalmeida/ledgerflow",
       "live": "https://ledgerflow-demo-oe-ecbweqg6engeg4hx.brazilsouth-01.azurewebsites.net",
       "liveLabel": {
-        "pt": "Demonstração",
-        "en": "Demo"
+        "pt": "Acessar aplicação",
+        "en": "Open application"
       }
     },
     "cardTags": [
@@ -1277,7 +1277,7 @@ export const projects = [
       "metaDesc": "LedgerFlow: plataforma multiorganização de livro-razão em partidas dobradas e conciliação bancária. Java 21, Spring Boot, PostgreSQL e Flyway. Demonstração pública disponível.",
       "ogDesc": "Plataforma multiorganização de livro-razão em partidas dobradas e conciliação bancária. Java 21, Spring Boot, PostgreSQL e Flyway.",
       "eyebrow": "Backend & produto · ESTUDO DE CASO",
-      "lead": "Plataforma multiorganização de livro-razão em partidas dobradas e conciliação bancária, para pequenas organizações. Demonstração pública com dados de exemplo; a hospedagem tem cota diária de CPU e de saída de dados, e o primeiro acesso após um período parado pode demorar.",
+      "lead": "Plataforma multiorganização de livro-razão em partidas dobradas e conciliação bancária, para pequenas organizações. Demonstração pública com dados de exemplo; o primeiro acesso após um período parado pode demorar.",
       "sections": [
         {
           "heading": "O desafio",
@@ -1323,7 +1323,7 @@ export const projects = [
         {
           "heading": "Escopo e limitações",
           "paragraphs": [
-            "A demonstração pública roda com dados de exemplo, restaurados a cada reinício e a cada 3 horas; lançamentos feitos por visitantes são apagados e as áreas de equipe, senha e plataforma ficam somente leitura. A hospedagem tem cota diária de CPU e de saída de dados, e o primeiro acesso após um período parado pode demorar. Não há uso comercial nem dinheiro real."
+            "A demonstração pública usa dados de exemplo, que são reiniciados periodicamente. O primeiro acesso após um período parado pode demorar. Os dados de exemplo não representam registros comerciais reais."
           ]
         }
       ],
@@ -1356,7 +1356,7 @@ export const projects = [
           "type": "link",
           "variant": "main",
           "href": "https://ledgerflow-demo-oe-ecbweqg6engeg4hx.brazilsouth-01.azurewebsites.net",
-          "label": "Demonstração pública"
+          "label": "Acessar aplicação"
         },
         {
           "type": "link",
@@ -1407,7 +1407,7 @@ export const projects = [
           "Integridade financeira funciona melhor quando o banco também impõe as regras.",
           "Documentar limitações com honestidade evita prometer mais do que o sistema faz."
         ],
-        "status": "Demonstração pública com dados de exemplo, restaurados a cada reinício e a cada 3 horas. Acesso pelo link, com a conta publicada no README. Sem uso comercial e sem dinheiro real.",
+        "status": "Demonstração pública com dados de exemplo, reiniciados periodicamente. O primeiro acesso após um período parado pode demorar.",
         "avail": [
           "Público",
           "Disponível",
@@ -1424,7 +1424,7 @@ export const projects = [
       "metaDesc": "LedgerFlow: multi-organization double-entry ledger and bank reconciliation platform. Java 21, Spring Boot, PostgreSQL and Flyway. Public demo available.",
       "ogDesc": "Multi-organization double-entry ledger and bank reconciliation platform. Java 21, Spring Boot, PostgreSQL and Flyway.",
       "eyebrow": "Backend & product · CASE STUDY",
-      "lead": "Multi-organization double-entry ledger and bank reconciliation platform for small organizations. Public demo with sample data; hosting has a daily CPU and egress quota, and the first visit after an idle period can take longer.",
+      "lead": "Multi-organization double-entry ledger and bank reconciliation platform for small organizations. Public demo with sample data; the first visit after an idle period can take longer.",
       "sections": [
         {
           "heading": "The challenge",
@@ -1470,7 +1470,7 @@ export const projects = [
         {
           "heading": "Scope and limitations",
           "paragraphs": [
-            "The public demo runs on sample data, restored on every restart and every 3 hours; entries made by visitors are erased, and team, password and platform areas are read-only. Hosting has a daily CPU and egress quota, and the first visit after an idle period can take longer. No commercial use and no real money."
+            "The public demo uses sample data, which is restarted periodically. The first visit after an idle period can take longer. The sample data does not represent real commercial records."
           ]
         }
       ],
@@ -1554,7 +1554,7 @@ export const projects = [
           "Financial integrity works better when the database also enforces the rules.",
           "Documenting limitations honestly avoids promising more than the system does."
         ],
-        "status": "Public demo with sample data, restored on every restart and every 3 hours. Access through the link, with the account published in the README. No commercial use and no real money.",
+        "status": "Public demo with sample data, restarted periodically. The first visit after an idle period can take longer.",
         "avail": [
           "Public",
           "Available",
@@ -1579,8 +1579,8 @@ export const projects = [
       "repo": "https://github.com/oenzoalmeida/autociclo",
       "live": "https://autociclo.vercel.app",
       "liveLabel": {
-        "pt": "Conhecer o projeto",
-        "en": "Explore the project"
+        "pt": "Acessar aplicação",
+        "en": "Open application"
       }
     },
     "cardTags": [
@@ -1676,7 +1676,7 @@ export const projects = [
           "type": "link",
           "variant": "main",
           "href": "https://autociclo.vercel.app",
-          "label": "Conhecer o projeto"
+          "label": "Acessar aplicação"
         },
         {
           "type": "link",
@@ -1728,7 +1728,7 @@ export const projects = [
           "Política de acesso no banco reduz o que o frontend precisa acertar.",
           "Cálculo de datas tem casos de borda que merecem teste próprio."
         ],
-        "status": "Segundo o README (hospedagem não revalidada): publicado na Vercel e no Supabase. O primeiro acesso pode ser lento e os dados de demonstração podem ser removidos. PWA instalável.",
+        "status": "Hospedagem conforme a documentação do repositório: publicado na Vercel e no Supabase. O primeiro acesso pode ser lento e os dados de demonstração podem ser removidos. PWA instalável.",
         "avail": [
           "Público",
           "Página de apresentação",
@@ -1818,7 +1818,7 @@ export const projects = [
           "type": "link",
           "variant": "main",
           "href": "https://autociclo.vercel.app",
-          "label": "Explore the project"
+          "label": "Open application"
         },
         {
           "type": "link",
@@ -1870,7 +1870,7 @@ export const projects = [
           "Access policies in the database reduce what the frontend must get right.",
           "Date arithmetic has edge cases that deserve their own tests."
         ],
-        "status": "Per the README (hosting not re-verified): published on Vercel and Supabase. The first load may be slow and demo data may be removed. Installable PWA.",
+        "status": "Hosting as documented in the repository: published on Vercel and Supabase. The first load may be slow and demo data may be removed. Installable PWA.",
         "avail": [
           "Public",
           "Public overview",
@@ -2017,7 +2017,7 @@ export const projects = [
           "Privacidade começa pelo que o sistema decide não expor, inclusive para o administrador.",
           "Documentar o que a segurança não cobre é parte do trabalho."
         ],
-        "status": "Projeto de portfólio. Segundo o README (hospedagem não revalidada): frontend no Firebase Hosting, API na Vercel e PostgreSQL no Neon. Login e sincronização exigem conexão. Não substitui acompanhamento médico.",
+        "status": "Projeto de portfólio. Hospedagem conforme a documentação do repositório: frontend no Firebase Hosting, API na Vercel e PostgreSQL no Neon. Login e sincronização exigem conexão. Não substitui acompanhamento médico.",
         "avail": [
           "Privado",
           "Existe, divulgação pública não validada",
@@ -2135,7 +2135,7 @@ export const projects = [
           "Privacy starts with what the system chooses not to expose, including to the administrator.",
           "Documenting what the security does not cover is part of the work."
         ],
-        "status": "Portfolio project. Per the README (hosting not re-verified): frontend on Firebase Hosting, API on Vercel and PostgreSQL on Neon. Login and sync need a connection. It does not replace medical care.",
+        "status": "Portfolio project. Hosting as documented in the repository: frontend on Firebase Hosting, API on Vercel and PostgreSQL on Neon. Login and sync need a connection. It does not replace medical care.",
         "avail": [
           "Private",
           "Exists, public listing not cleared",
@@ -2407,7 +2407,7 @@ export const projects = [
     "accent": "#60a5fa",
     "isPrivate": true,
     "hasCompactAccess": false,
-    "coverSource": null,
+    "coverSource": "cofre/1-login.png",
     "appAccess": false,
     "links": {
       "repo": null,
@@ -2481,7 +2481,10 @@ export const projects = [
           "A arquitetura e os controles descritos estão documentados no repositório privado. Esta apresentação não constitui certificação ou auditoria independente de segurança."
         ]
       },
-      "screenshots": [],
+      "screenshots": [
+        {"src": "/assets/projects/cofre/1-login.png", "alt": "Tela de login do Cofre, com campos de e-mail e senha", "caption": "Tela de login, captura de ambiente de teste isolado, sem dados reais."},
+        {"src": "/assets/projects/cofre/2-projetos.png", "alt": "Catálogo de projetos do Cofre vazio, com menu lateral e botão Novo projeto", "caption": "Catálogo de projetos vazio, captura de ambiente de teste isolado, sem dados reais."}
+      ],
       "asideBlocks": [
         {
           "type": "note",
@@ -2594,7 +2597,10 @@ export const projects = [
           "The architecture and controls are documented in the private repository. This case study is not an independent security audit or certification."
         ]
       },
-      "screenshots": [],
+      "screenshots": [
+        {"src": "/assets/projects/cofre/1-login.png", "alt": "Cofre login screen with email and password fields", "caption": "Login screen, captured in an isolated test environment, no real data."},
+        {"src": "/assets/projects/cofre/2-projetos.png", "alt": "Empty Cofre project catalog with side menu and New project button", "caption": "Empty project catalog, captured in an isolated test environment, no real data."}
+      ],
       "asideBlocks": [
         {
           "type": "note",
@@ -2759,11 +2765,11 @@ export const projects = [
           "type": "link",
           "variant": "secondary",
           "href": "https://github.com/oenzoalmeida/taskflow",
-          "label": "Código-fonte"
+          "label": "Código no GitHub"
         },
         {
           "type": "link",
-          "variant": "secondary",
+          "variant": "main",
           "href": "https://taskflow-backend-rosy.vercel.app",
           "label": "Acessar aplicação"
         },
@@ -2807,7 +2813,7 @@ export const projects = [
         "learn": [
           "Um projeto pequeno é um bom espaço para praticar segurança de verdade."
         ],
-        "status": "Segundo o README (hospedagem e disponibilidade não revalidadas): frontend no Firebase Hosting, backend serverless na Vercel e PostgreSQL no Neon. O README informa que o acesso de demonstração está temporariamente indisponível.",
+        "status": "Hospedagem conforme a documentação do repositório: frontend no Firebase Hosting, backend serverless na Vercel e PostgreSQL no Neon. A documentação do repositório informa que o acesso de demonstração está temporariamente indisponível.",
         "avail": [
           "Público",
           "Aplicação no ar, sem conta demo",
@@ -2891,11 +2897,11 @@ export const projects = [
           "type": "link",
           "variant": "secondary",
           "href": "https://github.com/oenzoalmeida/taskflow",
-          "label": "Source code"
+          "label": "Code on GitHub"
         },
         {
           "type": "link",
-          "variant": "secondary",
+          "variant": "main",
           "href": "https://taskflow-backend-rosy.vercel.app",
           "label": "Open application"
         },
@@ -2939,7 +2945,7 @@ export const projects = [
         "learn": [
           "A small project is a good place to practice real security."
         ],
-        "status": "Per the README (hosting and availability not re-verified): frontend on Firebase Hosting, serverless backend on Vercel and PostgreSQL on Neon. The README states that the demo login is temporarily unavailable.",
+        "status": "Hosting as documented in the repository: frontend on Firebase Hosting, serverless backend on Vercel and PostgreSQL on Neon. The repository documentation states that the demo login is temporarily unavailable.",
         "avail": [
           "Public",
           "App online, no demo account",
@@ -3280,19 +3286,20 @@ export const projects = [
     "links": {
       "live": "https://routelab-self.vercel.app",
       "liveLabel": {
-        "pt": "Acessar o laboratório",
-        "en": "Open the lab"
+        "pt": "Acessar aplicação",
+        "en": "Open application"
       },
       "repo": "https://github.com/oenzoalmeida/routelab"
     },
     "cardTags": [
-      "JavaScript",
+      "TypeScript",
       "Grafos",
       "Algoritmos",
       "Educacional"
     ],
     "tags": [
-      "JavaScript",
+      "TypeScript",
+      "React",
       "Grafos",
       "Dijkstra",
       "A*",
@@ -3300,7 +3307,7 @@ export const projects = [
     ],
     "pt": {
       "coverSubtitle": "Laboratório de grafos e rotas",
-      "status": "Em desenvolvimento",
+      "status": "Aplicação pública",
       "tagline": "Algoritmos de rotas em grafos",
       "summary": "Laboratório interativo de rotas em grafos: BFS, DFS, Dijkstra, A* e Bellman-Ford executados no navegador, com cenários prontos e edição de grafos próprios.",
       "metaDesc": "RouteLab: laboratório interativo de rotas em grafos no navegador. BFS, DFS, Dijkstra, A* e Bellman-Ford com cenários prontos, grafo próprio, exportação e importação em JSON.",
@@ -3332,7 +3339,7 @@ export const projects = [
         {
           "heading": "Arquitetura",
           "paragraphs": [
-            "Aplicação estática em HTML, CSS e JavaScript, sem servidor nem conta. Toda a execução acontece no navegador."
+            "Aplicação estática em React, TypeScript e Vite, sem servidor nem conta. Toda a execução acontece no navegador."
           ],
           "flow": [
             "Cenário ou grafo próprio",
@@ -3351,7 +3358,7 @@ export const projects = [
         {
           "heading": "Escopo e limitações",
           "paragraphs": [
-            "Projeto em desenvolvimento ativo. Laboratório educacional, sem backend, sem conta e sem persistência fora do navegador."
+            "Laboratório educacional, sem backend, sem conta e sem persistência fora do navegador."
           ]
         }
       ],
@@ -3379,13 +3386,13 @@ export const projects = [
           "type": "link",
           "variant": "main",
           "href": "https://routelab-self.vercel.app",
-          "label": "Acessar o laboratório"
+          "label": "Acessar aplicação"
         },
         {
           "type": "link",
           "variant": "secondary",
           "href": "https://github.com/oenzoalmeida/routelab",
-          "label": "Código-fonte"
+          "label": "Código no GitHub"
         }
       ],
       "hasAsideCover": false,
@@ -3418,7 +3425,7 @@ export const projects = [
         "learn": [
           "A heurística do A* só ajuda quando os pesos acompanham a geometria do grafo."
         ],
-        "status": "Em desenvolvimento ativo. Site público e utilizável.",
+        "status": "Site público e utilizável.",
         "avail": [
           "Público",
           "Disponível",
@@ -3429,7 +3436,7 @@ export const projects = [
     },
     "en": {
       "coverSubtitle": "Graph and route lab",
-      "status": "In development",
+      "status": "Public application",
       "tagline": "Graph route algorithms",
       "summary": "Interactive graph route lab: BFS, DFS, Dijkstra, A* and Bellman-Ford running in the browser, with ready-made scenarios and custom graph editing.",
       "metaDesc": "RouteLab: interactive graph route lab in the browser. BFS, DFS, Dijkstra, A* and Bellman-Ford with ready-made scenarios, custom graphs and JSON export and import.",
@@ -3461,7 +3468,7 @@ export const projects = [
         {
           "heading": "Architecture",
           "paragraphs": [
-            "Static application in HTML, CSS and JavaScript, with no server and no account. All execution happens in the browser."
+            "Static application in React, TypeScript and Vite, with no server and no account. All execution happens in the browser."
           ],
           "flow": [
             "Scenario or custom graph",
@@ -3480,7 +3487,7 @@ export const projects = [
         {
           "heading": "Scope and limitations",
           "paragraphs": [
-            "Project in active development. Educational lab with no backend, no account and no persistence outside the browser."
+            "Educational lab with no backend, no account and no persistence outside the browser."
           ]
         }
       ],
@@ -3508,13 +3515,13 @@ export const projects = [
           "type": "link",
           "variant": "main",
           "href": "https://routelab-self.vercel.app",
-          "label": "Open the lab"
+          "label": "Open application"
         },
         {
           "type": "link",
           "variant": "secondary",
           "href": "https://github.com/oenzoalmeida/routelab",
-          "label": "Source code"
+          "label": "Code on GitHub"
         }
       ],
       "hasAsideCover": false,
@@ -3547,7 +3554,7 @@ export const projects = [
         "learn": [
           "The A* heuristic only helps when weights follow the graph geometry."
         ],
-        "status": "In active development. Public, usable site.",
+        "status": "Public, usable site.",
         "avail": [
           "Public",
           "Available",
@@ -3572,8 +3579,8 @@ export const projects = [
       "repo": "https://github.com/oenzoalmeida/sistema-estoque-python",
       "live": "https://oenzoa-estoque.web.app",
       "liveLabel": {
-        "pt": "Demonstração",
-        "en": "Demo"
+        "pt": "Acessar aplicação",
+        "en": "Open application"
       }
     },
     "cardTags": [
@@ -3661,13 +3668,13 @@ export const projects = [
           "type": "link",
           "variant": "secondary",
           "href": "https://github.com/oenzoalmeida/sistema-estoque-python",
-          "label": "Código-fonte"
+          "label": "Código no GitHub"
         },
         {
           "type": "link",
-          "variant": "secondary",
+          "variant": "main",
           "href": "https://oenzoa-estoque.web.app",
-          "label": "Demonstração"
+          "label": "Acessar aplicação"
         }
       ],
       "hasAsideCover": true,
@@ -3704,7 +3711,7 @@ export const projects = [
         "learn": [
           "Separar regra de negócio da interface permitiu reaproveitar a lógica em outro ambiente."
         ],
-        "status": "Projeto acadêmico preservado e evoluído. Código público, com a versão original em Python e a web, que segundo o README está no Firebase Hosting (não revalidado).",
+        "status": "Projeto acadêmico preservado e evoluído. Código público, com a versão original em Python e a web, que, conforme a documentação do repositório, está no Firebase Hosting.",
         "avail": [
           "Público",
           "Disponível",
@@ -3788,13 +3795,13 @@ export const projects = [
           "type": "link",
           "variant": "secondary",
           "href": "https://github.com/oenzoalmeida/sistema-estoque-python",
-          "label": "Source code"
+          "label": "Code on GitHub"
         },
         {
           "type": "link",
-          "variant": "secondary",
+          "variant": "main",
           "href": "https://oenzoa-estoque.web.app",
-          "label": "Demo"
+          "label": "Open application"
         }
       ],
       "hasAsideCover": true,
@@ -3831,7 +3838,7 @@ export const projects = [
         "learn": [
           "Separating business rules from the interface allowed reusing the logic in another environment."
         ],
-        "status": "Academic project preserved and evolved. Public code, with the original Python version and the web version, which per the README is on Firebase Hosting (not re-verified).",
+        "status": "Academic project preserved and evolved. Public code, with the original Python version and the web version, which, as documented in the repository, is on Firebase Hosting.",
         "avail": [
           "Public",
           "Available",
@@ -3947,11 +3954,11 @@ export const projects = [
           "type": "link",
           "variant": "secondary",
           "href": "https://github.com/oenzoalmeida/consumo-energia",
-          "label": "Código-fonte"
+          "label": "Código no GitHub"
         },
         {
           "type": "link",
-          "variant": "secondary",
+          "variant": "main",
           "href": "https://consumo-energia-backend.vercel.app",
           "label": "Acessar aplicação"
         },
@@ -3994,7 +4001,7 @@ export const projects = [
         "learn": [
           "Cálculo puro e testável deixa a interface fina."
         ],
-        "status": "Projeto acadêmico evoluído. Segundo o README (hospedagem e disponibilidade não revalidadas): frontend no Firebase Hosting, backend na Vercel e PostgreSQL no Neon. O README informa que a conta de demonstração está temporariamente indisponível.",
+        "status": "Projeto acadêmico evoluído. Hospedagem conforme a documentação do repositório: frontend no Firebase Hosting, backend na Vercel e PostgreSQL no Neon. A documentação do repositório informa que a conta de demonstração está temporariamente indisponível.",
         "avail": [
           "Público",
           "Aplicação no ar, sem conta demo",
@@ -4078,11 +4085,11 @@ export const projects = [
           "type": "link",
           "variant": "secondary",
           "href": "https://github.com/oenzoalmeida/consumo-energia",
-          "label": "Source code"
+          "label": "Code on GitHub"
         },
         {
           "type": "link",
-          "variant": "secondary",
+          "variant": "main",
           "href": "https://consumo-energia-backend.vercel.app",
           "label": "Open application"
         },
@@ -4125,7 +4132,7 @@ export const projects = [
         "learn": [
           "Pure, testable calculation keeps the interface thin."
         ],
-        "status": "Academic project evolved. Per the README (hosting and availability not re-verified): frontend on Firebase Hosting, backend on Vercel and PostgreSQL on Neon. The README states that the demo account is temporarily unavailable.",
+        "status": "Academic project evolved. Hosting as documented in the repository: frontend on Firebase Hosting, backend on Vercel and PostgreSQL on Neon. The repository documentation states that the demo account is temporarily unavailable.",
         "avail": [
           "Public",
           "App online, no demo account",
@@ -4150,8 +4157,8 @@ export const projects = [
       "repo": "https://github.com/oenzoalmeida/calculadora-python",
       "live": "https://oenzoa-calculadora.web.app",
       "liveLabel": {
-        "pt": "Demonstração",
-        "en": "Demo"
+        "pt": "Acessar aplicação",
+        "en": "Open application"
       }
     },
     "cardTags": [
@@ -4239,13 +4246,13 @@ export const projects = [
           "type": "link",
           "variant": "secondary",
           "href": "https://github.com/oenzoalmeida/calculadora-python",
-          "label": "Código-fonte"
+          "label": "Código no GitHub"
         },
         {
           "type": "link",
-          "variant": "secondary",
+          "variant": "main",
           "href": "https://oenzoa-calculadora.web.app",
-          "label": "Demonstração"
+          "label": "Acessar aplicação"
         }
       ],
       "hasAsideCover": true,
@@ -4278,7 +4285,7 @@ export const projects = [
         "learn": [
           "Preservar o original ao lado da evolução mostra o que mudou e o que não mudou."
         ],
-        "status": "Projeto acadêmico preservado e evoluído. Código público, com a versão desktop e a web, que segundo o README está no Firebase Hosting (não revalidado).",
+        "status": "Projeto acadêmico preservado e evoluído. Código público, com a versão desktop e a web, que, conforme a documentação do repositório, está no Firebase Hosting.",
         "avail": [
           "Público",
           "Disponível",
@@ -4362,13 +4369,13 @@ export const projects = [
           "type": "link",
           "variant": "secondary",
           "href": "https://github.com/oenzoalmeida/calculadora-python",
-          "label": "Source code"
+          "label": "Code on GitHub"
         },
         {
           "type": "link",
-          "variant": "secondary",
+          "variant": "main",
           "href": "https://oenzoa-calculadora.web.app",
-          "label": "Demo"
+          "label": "Open application"
         }
       ],
       "hasAsideCover": true,
@@ -4401,7 +4408,7 @@ export const projects = [
         "learn": [
           "Keeping the original beside its evolution shows what changed and what did not."
         ],
-        "status": "Academic project preserved and evolved. Public code, with the desktop version and the web version, which per the README is on Firebase Hosting (not re-verified).",
+        "status": "Academic project preserved and evolved. Public code, with the desktop version and the web version, which, as documented in the repository, is on Firebase Hosting.",
         "avail": [
           "Public",
           "Available",

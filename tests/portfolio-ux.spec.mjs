@@ -174,14 +174,12 @@ for (const lang of ['pt', 'en']) {
       await expect(dialog).toBeHidden();
       await expect(firstTrigger).toBeFocused();
 
-      // Projeto com capa ilustrativa exibe selo explícito
+      // Projeto privado com capturas de ambiente isolado: sem selo ilustrativo
       await page.goto(cofreUrl);
-      await page.locator('[data-lightbox-trigger]').first().click();
-      await expect(dialog).toBeVisible();
-      await expect(dialog.locator('[data-lb-badge]')).toContainText(
+      await expect(page.locator('[data-lightbox-trigger]').first()).toBeAttached();
+      await expect(page.locator('body')).not.toContainText(
         lang === 'en' ? 'Illustrative representation' : 'Representação ilustrativa'
       );
-      await page.keyboard.press('Escape');
     }
   );
 }

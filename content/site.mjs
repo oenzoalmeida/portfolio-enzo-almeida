@@ -200,7 +200,7 @@ export const translations = {
       availabilityLabel: 'Acesso',
       clearFilters: 'Limpar filtros',
       viewProject: 'Ver projeto ↗',
-      sourceCode: 'Código-fonte ↗',
+      sourceCode: 'Código no GitHub ↗',
       emptyTitle: 'Nenhum projeto encontrado',
       emptyDescription: 'Nenhum projeto corresponde à combinação atual de busca e filtros.',
       coverAriaPrefix: 'Ver projeto: '
@@ -339,7 +339,7 @@ export const translations = {
       availabilityLabel: 'Access',
       clearFilters: 'Clear filters',
       viewProject: 'View project ↗',
-      sourceCode: 'Source code ↗',
+      sourceCode: 'Code on GitHub ↗',
       emptyTitle: 'No projects found',
       emptyDescription: 'No projects match the current search and filter combination.',
       coverAriaPrefix: 'View project: '
