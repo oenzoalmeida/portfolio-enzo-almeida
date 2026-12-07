@@ -40,7 +40,6 @@ export function coverSvg(project, lang, assetsDir = 'assets/projects') {
   const real = Boolean(project.coverSource);
   const loc = project[lang];
   const tags = (project.cardTags || []).slice(0, 3);
-  const badge = real ? (lang === 'pt' ? 'Captura real' : 'Real screenshot') : '';
   const fy = Math.round((630 - (BARH + SH)) / 2) - 14;
 
   let inner;
@@ -117,9 +116,6 @@ export function coverSvg(project, lang, assetsDir = 'assets/projects') {
 
   const eyebrow = 'ENZO ALMEIDA · ' + (lang === 'pt' ? 'PROJETOS' : 'PROJECTS');
   const ew = eyebrow.length * 9.6 + 32;
-  const bw = badge.length * 9 + 28;
-  const bx = FX + FW - bw;
-  const by = fy + BARH + SH + 16;
 
   return (
     '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1020"/><stop offset="1" stop-color="#14203a"/></linearGradient><radialGradient id="r" cx=".9" cy=".05" r=".75"><stop offset="0" stop-color="' +
@@ -202,25 +198,6 @@ export function coverSvg(project, lang, assetsDir = 'assets/projects') {
     '" rx="12" fill="none" stroke="' +
     a +
     '" stroke-opacity=".6" stroke-width="2"/>' +
-    (real ? '<rect x="' +
-    bx +
-    '" y="' +
-    by +
-    '" width="' +
-    bw +
-    '" height="24" rx="12" fill="' +
-    a +
-    '" fill-opacity="' +
-    (real ? '.22' : '.95') +
-    '"/><text x="' +
-    (bx + bw / 2) +
-    '" y="' +
-    (by + 17) +
-    '" text-anchor="middle" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="' +
-    (real ? '#e8eefc' : '#111827') +
-    '">' +
-    badge +
-    '</text>' : '') +
     '</svg>'
   );
 }
