@@ -98,7 +98,7 @@ export function renderHomePage(projects, lang) {
     description: t.homeMeta.description,
     canonicalPath: t.homeUrl,
     altPaths: { pt: '/', en: '/en/' },
-    ogImagePath: '/og-image.png',
+    ogImagePath: '/og-image-v2.png',
     ogImageAlt: t.homeMeta.ogImageAlt,
     jsonLdBlocks: [personJsonLd(lang), websiteLd]
   });

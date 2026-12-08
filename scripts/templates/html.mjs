@@ -46,7 +46,7 @@ export function renderHead({
   ogDescription,
   canonicalPath,
   altPaths,
-  ogImagePath = '/og-image.png',
+  ogImagePath = '/og-image-v2.png',
   ogImageAlt,
   robots = null,
   extraStylesheets = [],

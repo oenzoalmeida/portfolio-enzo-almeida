@@ -165,7 +165,8 @@ for (const path of [
   'sitemap.xml',
   'llms.txt',
   'llms-full.txt',
-  'og-image.png'
+  'og-image.png',
+  'og-image-v2.png'
 ]) {
   cpSync(path, join(output, path), { recursive: true });
 }

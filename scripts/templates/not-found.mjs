@@ -12,7 +12,7 @@ export function renderNotFoundPage(projects) {
     description: tPt.description,
     canonicalPath: null,
     altPaths: null,
-    ogImagePath: '/og-image.png',
+    ogImagePath: '/og-image-v2.png',
     ogImageAlt: translations.pt.homeMeta.ogImageAlt,
     robots: 'noindex, nofollow',
     jsonLdBlocks: []
