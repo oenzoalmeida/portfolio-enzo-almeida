@@ -169,6 +169,7 @@ assert.ok(Array.isArray(searchIndex.en) && searchIndex.en.length >= 20, 'search-
 
 // 5. Validacao de OG images (14) e capas padronizadas (28)
 assert.ok(existsSync('og-image.png'), 'og-image.png ausente');
+assert.ok(existsSync('og-image-v2.png'), 'og-image-v2.png ausente');
 for (const id of ids) {
   const png = readFileSync('assets/og/' + id + '.png');
   assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
