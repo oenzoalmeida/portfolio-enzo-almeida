@@ -32,7 +32,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm test
       - run: npm run check:demos
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: expansion-validation
@@ -78,7 +78,7 @@ jobs:
           done
           node --input-type=module -e 'import fs from "node:fs"; for(const f of fs.readdirSync("lighthouse-reports").filter(x=>x.endsWith(".json"))){const r=JSON.parse(fs.readFileSync("lighthouse-reports/"+f));if(r.runtimeError)throw Error(r.runtimeError.message);console.log(f,JSON.stringify(Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,Math.round(v.score*100)]))));}' | tee lighthouse-reports/scores.txt
           cat lighthouse-reports/scores.txt >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: lighthouse-reports
