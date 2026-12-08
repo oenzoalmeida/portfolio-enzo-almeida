@@ -172,11 +172,11 @@ export const translations = {
       title: 'Enzo Almeida | Desenvolvedor Full Stack',
       description:
         'Desenvolvedor de Software Júnior na Zé Registra e estudante de Ciência da Computação. Portfólio de projetos pessoais em desenvolvimento Full Stack e backend.',
-      ogImageAlt: 'Enzo Almeida, desenvolvedor de software Full Stack',
+      ogImageAlt: 'Enzo Almeida, Desenvolvedor Full Stack',
       jobTitle: 'Desenvolvedor de Software Júnior'
     },
     hero: {
-      eyebrow: 'Desenvolvedor de software · Ribeirão Preto, SP',
+      eyebrow: 'Ribeirão Preto, SP',
       role: 'Desenvolvedor Full Stack',
       lead: 'Desenvolvo sistemas web e APIs, com foco em backend, integração de sistemas e aplicações que resolvem necessidades operacionais.',
       intro:
@@ -312,11 +312,11 @@ export const translations = {
       title: 'Enzo Almeida | Full Stack Developer',
       description:
         'Junior Software Developer at Zé Registra and Computer Science student. Personal portfolio focused on full stack and backend development.',
-      ogImageAlt: 'Enzo Almeida, full stack software developer',
+      ogImageAlt: 'Enzo Almeida, Full Stack Developer',
       jobTitle: 'Junior Software Developer'
     },
     hero: {
-      eyebrow: 'Software developer · Ribeirão Preto, Brazil',
+      eyebrow: 'Ribeirão Preto, Brazil',
       role: 'Full Stack Developer',
       lead: 'I develop web applications and APIs, focusing on backend development, system integration and operational needs.',
       intro: 'I work as a junior software developer at Zé Registra and study Computer Science at UNIP.',
