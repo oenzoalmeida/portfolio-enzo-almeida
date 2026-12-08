@@ -9,8 +9,8 @@ export const updated = { pt: 'Atualizado em novembro de 2026', en: 'Updated in N
 export const identity = {
   name: 'Enzo Almeida',
   role: {
-    pt: 'Desenvolvedor de Software Júnior · Full Stack',
-    en: 'Junior Software Developer · Full Stack',
+    pt: 'Desenvolvedor Full Stack',
+    en: 'Full Stack Developer',
   },
   location: { pt: 'Ribeirão Preto, SP, Brasil', en: 'Ribeirão Preto, SP, Brazil' },
   contacts: {
