@@ -1,0 +1,79 @@
+name: Publicar no Cloudflare Pages
+
+# Publica somente depois que o CI "Validar portfólio estático" passou em um push na main.
+# Nunca roda em pull request nem em fork: o token só existe neste fluxo (workflow_run na branch padrão).
+on:
+  workflow_run:
+    workflows: ['Validar portfólio estático']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: 'Commit a publicar (reversão: informe o SHA de uma versão anterior boa)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: cloudflare-pages-production
+  cancel-in-progress: false
+
+env:
+  CLOUDFLARE_ACCOUNT_ID: d49351a5d83e484ced15a1bd252ed261
+  PAGES_PROJECT: portfolio-enzo-almeida
+  PAGES_URL: https://portfolio-enzo-almeida.pages.dev
+
+jobs:
+  deploy:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Definir commit
+        env:
+          INPUT_SHA: ${{ inputs.sha }}
+          RUN_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          sha="${INPUT_SHA:-$RUN_SHA}"
+          case "$sha" in (*[!0-9a-f]*|'') echo "SHA invalido"; exit 1;; esac
+          echo "SHA=$sha" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SHA }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Gerar o site
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+          npm run validate
+
+      - name: Publicar no Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --yes wrangler@4 pages deploy dist --project-name="$PAGES_PROJECT" --branch=main --commit-hash="$SHA" --commit-dirty=true
+
+      - name: Verificar a versão publicada
+        run: |
+          expected=$(sha256sum dist/index.html | cut -d' ' -f1)
+          for i in $(seq 1 12); do
+            live=$(curl -fsS -H 'Cache-Control: no-cache' "$PAGES_URL/?v=$SHA" | sha256sum | cut -d' ' -f1 || true)
+            if [ "$live" = "$expected" ]; then echo "Versão publicada confere ($SHA)"; exit 0; fi
+            sleep 10
+          done
+          echo "::error::A página publicada não confere com o build de $SHA. Reverter: ver docs/publicacao-cloudflare-pages.md"
+          exit 1
