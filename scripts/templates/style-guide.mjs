@@ -107,7 +107,7 @@ export function renderStyleGuidePage(projects) {
       'Catálogo visual interno de tokens, tipografia, componentes e estados interativos do portfólio de Enzo Almeida.',
     canonicalPath: null,
     altPaths: null,
-    ogImagePath: '/og-image.png',
+    ogImagePath: '/og-image-v2.png',
     ogImageAlt: 'Design System do Portfólio de Enzo Almeida',
     robots: 'noindex, nofollow',
     extraStylesheets: ['/assets/style-guide.css'],
