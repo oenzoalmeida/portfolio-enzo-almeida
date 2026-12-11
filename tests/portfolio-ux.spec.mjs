@@ -41,6 +41,34 @@ for (const lang of ['pt', 'en']) {
     await expect(count).toContainText('15');
   });
 
+  test('demo online inclui so os projetos com demonstracao (' + lang + ')', async ({ page }) => {
+    await page.goto(home);
+    await expect(page.locator('#estudo-autociclo')).toBeVisible();
+    await expect(page.locator('#estudo-taskflow')).toBeVisible();
+
+    await page.locator('[data-filter-availability="demo"]').click();
+    for (const id of ['calculadora-python', 'ledgerflow', 'devjourney']) {
+      await expect(page.locator(`#estudo-${id}`)).toBeVisible();
+    }
+    for (const id of ['autociclo', 'taskflow', 'conferevision', 'cofre']) {
+      await expect(page.locator(`#estudo-${id}`)).toBeHidden();
+    }
+
+    await page.locator('#clear-filters').click();
+    await expect(page.locator('#estudo-autociclo')).toBeVisible();
+    await expect(page.locator('#estudo-taskflow')).toBeVisible();
+  });
+
+  test('estudo da calculadora mostra o NumeriLab e a evidencia numerica (' + lang + ')', async ({ page }) => {
+    await page.goto(lang === 'en' ? '/en/projetos/calculadora-python/' : '/projetos/calculadora-python/');
+    await expect(page.getByText(/Hilbert 8×8|8×8 Hilbert/)).toBeVisible();
+    const app = page.getByRole('link', { name: lang === 'en' ? /^Open NumeriLab\b/ : /^Abrir NumeriLab\b/ });
+    await expect(app.first()).toHaveAttribute('href', 'https://oenzoa-calculadora.web.app');
+    await expect(page.getByRole('link', { name: /Hilbert experiment|Experimento Hilbert/ })).toHaveAttribute(
+      'href', 'https://github.com/oenzoalmeida/calculadora-python/blob/0b0509037e9325b7c5ae2031b91be8dabd0f0af0/web/docs/EXPERIMENTOS.md#L67-L79'
+    );
+  });
+
   test(
     'competências técnicas clicáveis filtram projetos e exibem evidências práticas (' + lang + ')',
     async ({ page }) => {
