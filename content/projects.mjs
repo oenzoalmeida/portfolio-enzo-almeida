@@ -302,6 +302,7 @@ export const projects = [
     "links": {
       "repo": "https://github.com/oenzoalmeida/queueflow",
       "live": "https://queueflow-backend-oe.azurewebsites.net",
+      "liveKind": "login",
       "liveLabel": {
         "pt": "Acessar aplicação",
         "en": "Open application"
@@ -627,6 +628,7 @@ export const projects = [
     "links": {
       "repo": "https://github.com/oenzoalmeida/ConfereVision",
       "live": "https://conferevision.vercel.app",
+      "liveKind": "login",
       "liveLabel": {
         "pt": "Acessar aplicação",
         "en": "Open application"
@@ -934,6 +936,7 @@ export const projects = [
     "links": {
       "repo": "https://github.com/oenzoalmeida/syncflow",
       "live": "https://syncflow-demo-oe-bzgygpc9h0hub0h5.brazilsouth-01.azurewebsites.net",
+      "liveKind": "demo",
       "liveLabel": {
         "pt": "Acessar aplicação",
         "en": "Open application"
@@ -1251,6 +1254,7 @@ export const projects = [
     "links": {
       "repo": "https://github.com/oenzoalmeida/ledgerflow",
       "live": "https://ledgerflow-demo-oe-ecbweqg6engeg4hx.brazilsouth-01.azurewebsites.net",
+      "liveKind": "demo",
       "liveLabel": {
         "pt": "Acessar aplicação",
         "en": "Open application"
@@ -1578,6 +1582,7 @@ export const projects = [
     "links": {
       "repo": "https://github.com/oenzoalmeida/autociclo",
       "live": "https://autociclo.vercel.app",
+      "liveKind": "presentation",
       "liveLabel": {
         "pt": "Acessar aplicação",
         "en": "Open application"
@@ -2673,6 +2678,7 @@ export const projects = [
     "links": {
       "repo": "https://github.com/oenzoalmeida/taskflow",
       "live": "https://taskflow-backend-rosy.vercel.app",
+      "liveKind": "login",
       "liveLabel": {
         "pt": "Acessar aplicação",
         "en": "Open application"
@@ -2969,6 +2975,7 @@ export const projects = [
     "links": {
       "repo": "https://github.com/oenzoalmeida/devjourney",
       "live": "https://devjourney-app.netlify.app",
+      "liveKind": "demo",
       "liveLabel": {
         "pt": "Acessar aplicação",
         "en": "Open application"
@@ -3285,6 +3292,7 @@ export const projects = [
     "appAccess": false,
     "links": {
       "live": "https://routelab-c6r.pages.dev",
+      "liveKind": "demo",
       "liveLabel": {
         "pt": "Acessar aplicação",
         "en": "Open application"
@@ -3578,6 +3586,7 @@ export const projects = [
     "links": {
       "repo": "https://github.com/oenzoalmeida/sistema-estoque-python",
       "live": "https://oenzoa-estoque.web.app",
+      "liveKind": "demo",
       "liveLabel": {
         "pt": "Acessar aplicação",
         "en": "Open application"
@@ -3862,6 +3871,7 @@ export const projects = [
     "links": {
       "repo": "https://github.com/oenzoalmeida/consumo-energia",
       "live": "https://consumo-energia-backend.vercel.app",
+      "liveKind": "login",
       "liveLabel": {
         "pt": "Acessar aplicação",
         "en": "Open application"
@@ -4156,9 +4166,10 @@ export const projects = [
     "links": {
       "repo": "https://github.com/oenzoalmeida/calculadora-python",
       "live": "https://oenzoa-calculadora.web.app",
+      "liveKind": "demo",
       "liveLabel": {
-        "pt": "Acessar aplicação",
-        "en": "Open application"
+        "pt": "Abrir NumeriLab",
+        "en": "Open NumeriLab"
       }
     },
     "cardTags": [
@@ -4172,75 +4183,75 @@ export const projects = [
       "JavaScript"
     ],
     "pt": {
-      "coverSubtitle": "Lógica e interfaces",
+      "coverSubtitle": "Cálculo científico no navegador",
       "status": null,
       "tagline": "Projeto acadêmico",
-      "summary": "Calculadora desktop em Tkinter com versão web e testes de regras aritméticas.",
-      "metaDesc": "Calculadora desktop em Tkinter com versão web e testes de regras aritméticas.",
-      "ogDesc": "Calculadora desktop em Tkinter com versão web e testes de regras aritméticas.",
+      "summary": "NumeriLab amplia a calculadora acadêmica em um laboratório web de cálculo científico e métodos numéricos.",
+      "metaDesc": "NumeriLab amplia a calculadora acadêmica em um laboratório web de cálculo científico e métodos numéricos.",
+      "ogDesc": "NumeriLab amplia a calculadora acadêmica em um laboratório web de cálculo científico e métodos numéricos.",
       "eyebrow": "Projeto acadêmico · ESTUDO DE CASO",
-      "lead": "Calculadora desktop em Tkinter com versão web e testes de regras aritméticas.",
+      "lead": "NumeriLab amplia a calculadora acadêmica em um laboratório web de cálculo científico e métodos numéricos.",
       "sections": [
         {
           "heading": "O desafio",
           "paragraphs": [
-            "Praticar lógica, validação de entrada e interfaces."
+            "Mostrar como os métodos numéricos se comportam, além de apenas devolver um resultado."
           ]
         },
         {
           "heading": "A solução",
           "paragraphs": [
-            "Operações aritméticas, memória, tratamento de erros e histórico na versão web."
+            "O NumeriLab mantém a calculadora original em Tkinter e reúne seis módulos no navegador, da aritmética aos experimentos numéricos."
           ]
         },
         {
           "heading": "Principais funcionalidades",
           "items": [
-            "Operações básicas, porcentagem, alternância de sinal e tratamento de erros.",
-            "Memória, histórico de até 20 cálculos e suporte a teclado na versão web.",
-            "Preservação da versão acadêmica desktop em Tkinter."
+            "Calculadoras básica e científica.",
+            "Álgebra linear, métodos numéricos e gráficos de funções.",
+            "Experimentos para comparar métodos e interpretar os resultados."
           ]
         },
         {
           "heading": "Arquitetura",
           "paragraphs": [
-            "Python e Tkinter na versão original, HTML, CSS e JavaScript na versão web."
+            "Os algoritmos numéricos têm implementações em JavaScript no navegador e em Python no repositório. Os cálculos na web não exigem conta nem servidor de aplicação."
           ],
           "flow": [
-            "Python / Tkinter",
-            "Lógica de cálculo",
-            "JavaScript / Web"
+            "Métodos em Python",
+            "Implementações em JavaScript",
+            "Laboratório web"
           ]
         },
         {
           "heading": "Decisões técnicas e limitações",
           "paragraphs": [
-            "As duas versões compartilham a lógica de operações encadeadas, mas usam formatos de precisão diferentes."
+            "Um resíduo pequeno não garante uma solução precisa quando o problema é mal condicionado. A plataforma expõe as métricas separadamente."
           ]
         },
         {
           "heading": "Situação do projeto",
           "paragraphs": [
-            "Código-fonte público."
+            "Código público e laboratório web no ar. A versão desktop original está preservada no repositório."
           ]
         }
       ],
       "evidence": {
         "paragraphs": [
-          "O README registra 36 testes automatizados da versão web, incluindo divisão por zero, memória e histórico."
+          "No experimento Hilbert 8×8, o resíduo relativo foi 4,643 × 10⁻¹⁸, enquanto o erro relativo da solução foi 1,010 × 10⁻⁸. A diferença mostra por que a validação precisa acompanhar as duas medidas."
         ]
       },
       "screenshots": [
         {
           "src": "/assets/projects/calculadora-python/calculadora-web.png",
           "alt": "Calculadora web com visor, teclado numérico e painel de histórico",
-          "caption": "Interface documentada existente."
+          "caption": "Calculadora web básica documentada no projeto."
         }
       ],
       "asideBlocks": [
         {
           "type": "note",
-          "text": "Código-fonte público."
+          "text": "Laboratório web publicado com código aberto e versão Tkinter preservada."
         },
         {
           "type": "link",
@@ -4252,40 +4263,44 @@ export const projects = [
           "type": "link",
           "variant": "main",
           "href": "https://oenzoa-calculadora.web.app",
-          "label": "Acessar aplicação"
+          "label": "Abrir NumeriLab"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
+          "href": "https://github.com/oenzoalmeida/calculadora-python/blob/0b0509037e9325b7c5ae2031b91be8dabd0f0af0/web/docs/EXPERIMENTOS.md#L67-L79",
+          "label": "Experimento Hilbert no código publicado"
         }
       ],
       "hasAsideCover": true,
       "caseStudy": {
-        "ctx": "Um dos primeiros projetos da faculdade: calculadora de desktop em Python com Tkinter. Em 2026 ganhou uma versão web com a mesma lógica.",
+        "ctx": "O NumeriLab mantém a calculadora original em Tkinter e reúne seis módulos no navegador, da aritmética aos experimentos numéricos.",
         "flow": [
-          "Entrada (teclado ou botões)",
-          "Avaliação encadeada",
-          "Resultado ou erro explícito",
-          "Histórico e memória"
+          "Escolha do problema",
+          "Cálculo no navegador",
+          "Leitura das métricas",
+          "Comparação entre métodos"
         ],
         "rules": [
-          "Avaliação encadeada ao trocar de operador.",
-          "Divisão por zero é erro explícito, e a vírgula é o separador decimal.",
-          "Memória M+, M−, MR e MC, e histórico dos últimos cálculos.",
-          "A versão Python mostra até dez casas decimais e a web até doze dígitos significativos, por decisão de produto."
+          "Os módulos distinguem a solução calculada do resíduo do sistema.",
+          "Experimentos usam parâmetros reproduzíveis e documentam seus limites."
         ],
         "challenges": [
           [
-            "Manter o comportamento do original na web.",
-            "A versão web preserva a semântica do original e o mesmo mapa de teclas."
+            "Distinguir resíduo de erro na solução.",
+            "O caso Hilbert usa uma solução conhecida para tornar a diferença mensurável."
           ]
         ],
         "security": [
-          "Roda no navegador, sem backend e sem coleta de dados."
+          "Cálculos executados no navegador, sem conta."
         ],
         "tests": [
-          "Testes com node --test (tests/calculator.test.mjs)."
+          "São executadas suítes Python e JavaScript, incluindo comparações numéricas com referências independentes."
         ],
         "learn": [
-          "Preservar o original ao lado da evolução mostra o que mudou e o que não mudou."
+          "Em sistemas mal condicionados, uma métrica isolada pode dar uma impressão errada da precisão."
         ],
-        "status": "Projeto acadêmico preservado e evoluído. Código público, com a versão desktop e a web, que, conforme a documentação do repositório, está no Firebase Hosting.",
+        "status": "Laboratório web publicado com código aberto e versão Tkinter preservada.",
         "avail": [
           "Público",
           "Disponível",
@@ -4295,75 +4310,75 @@ export const projects = [
       }
     },
     "en": {
-      "coverSubtitle": "Logic and interfaces",
+      "coverSubtitle": "Scientific computing in the browser",
       "status": null,
       "tagline": "Academic project",
-      "summary": "Tkinter desktop calculator with a web version and arithmetic rule tests.",
-      "metaDesc": "Tkinter desktop calculator with a web version and arithmetic rule tests.",
-      "ogDesc": "Tkinter desktop calculator with a web version and arithmetic rule tests.",
+      "summary": "NumeriLab expands the academic calculator into a browser lab for scientific computing and numerical methods.",
+      "metaDesc": "NumeriLab expands the academic calculator into a browser lab for scientific computing and numerical methods.",
+      "ogDesc": "NumeriLab expands the academic calculator into a browser lab for scientific computing and numerical methods.",
       "eyebrow": "Academic project · CASE STUDY",
-      "lead": "Tkinter desktop calculator with a web version and arithmetic rule tests.",
+      "lead": "NumeriLab expands the academic calculator into a browser lab for scientific computing and numerical methods.",
       "sections": [
         {
           "heading": "The challenge",
           "paragraphs": [
-            "Practice logic, input validation and interfaces."
+            "Show how numerical methods behave, rather than only returning a result."
           ]
         },
         {
           "heading": "The solution",
           "paragraphs": [
-            "Arithmetic operations, memory, error handling and history in the web version."
+            "NumeriLab keeps the original Tkinter calculator and provides six browser modules, from arithmetic to numerical experiments."
           ]
         },
         {
-          "heading": "Main features",
+          "heading": "Key features",
           "items": [
-            "Basic operations, percentages, sign switching and error handling.",
-            "Memory, history of up to 20 calculations and keyboard support in the web version.",
-            "Preservation of the original academic Tkinter desktop version."
+            "Basic and scientific calculators.",
+            "Linear algebra, numerical methods and function plots.",
+            "Experiments for comparing methods and interpreting results."
           ]
         },
         {
           "heading": "Architecture",
           "paragraphs": [
-            "Python and Tkinter in the original version, HTML, CSS and JavaScript on the web."
+            "The numerical algorithms have JavaScript implementations in the browser and Python implementations in the repository. Web calculations need neither an account nor an application server."
           ],
           "flow": [
-            "Python / Tkinter",
-            "Calculation logic",
-            "JavaScript / Web"
+            "Python methods",
+            "JavaScript implementations",
+            "Web lab"
           ]
         },
         {
           "heading": "Technical decisions and limitations",
           "paragraphs": [
-            "Both versions share chained-operation logic but use different precision formats."
+            "A small residual does not guarantee an accurate solution when the problem is ill-conditioned. The lab presents these metrics separately."
           ]
         },
         {
           "heading": "Project status",
           "paragraphs": [
-            "Public source code."
+            "Public source code and a live web lab. The original desktop version is preserved in the repository."
           ]
         }
       ],
       "evidence": {
         "paragraphs": [
-          "The README records 36 automated web tests, including division by zero, memory and history."
+          "In the 8×8 Hilbert experiment, the relative residual was 4.643 × 10⁻¹⁸, while the relative solution error was 1.010 × 10⁻⁸. That difference shows why validation should track both measures."
         ]
       },
       "screenshots": [
         {
           "src": "/assets/projects/calculadora-python/calculadora-web.png",
           "alt": "Web calculator with display, number pad and history panel",
-          "caption": "Existing documented interface."
+          "caption": "Basic web calculator documented in the project."
         }
       ],
       "asideBlocks": [
         {
           "type": "note",
-          "text": "Public source code."
+          "text": "The web lab is live and open source, with the Tkinter version preserved."
         },
         {
           "type": "link",
@@ -4375,40 +4390,44 @@ export const projects = [
           "type": "link",
           "variant": "main",
           "href": "https://oenzoa-calculadora.web.app",
-          "label": "Open application"
+          "label": "Open NumeriLab"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
+          "href": "https://github.com/oenzoalmeida/calculadora-python/blob/0b0509037e9325b7c5ae2031b91be8dabd0f0af0/web/docs/EXPERIMENTOS.md#L67-L79",
+          "label": "Hilbert experiment in the published source"
         }
       ],
       "hasAsideCover": true,
       "caseStudy": {
-        "ctx": "One of the first projects of the degree: a desktop calculator in Python with Tkinter. In 2026 it gained a web version using the same logic.",
+        "ctx": "NumeriLab keeps the original Tkinter calculator and provides six browser modules, from arithmetic to numerical experiments.",
         "flow": [
-          "Input (keyboard or buttons)",
-          "Chained evaluation",
-          "Result or explicit error",
-          "History and memory"
+          "Choose a problem",
+          "Compute in the browser",
+          "Read the metrics",
+          "Compare methods"
         ],
         "rules": [
-          "Chained evaluation when the operator changes.",
-          "Division by zero is an explicit error, and the comma is the decimal separator.",
-          "Memory M+, M−, MR and MC, and a history of recent calculations.",
-          "The Python version shows up to ten decimal places and the web version up to twelve significant digits, by product decision."
+          "Modules distinguish the computed solution from the system residual.",
+          "Experiments use reproducible parameters and document their limits."
         ],
         "challenges": [
           [
-            "Keeping the original behavior on the web.",
-            "The web version preserves the original semantics and the same key map."
+            "Distinguishing residual from solution error.",
+            "The Hilbert case uses a known solution to make the difference measurable."
           ]
         ],
         "security": [
-          "Runs in the browser, with no backend and no data collection."
+          "Calculations run in the browser without an account."
         ],
         "tests": [
-          "Tests with node --test (tests/calculator.test.mjs)."
+          "Python and JavaScript test suites include numerical comparisons against independent references."
         ],
         "learn": [
-          "Keeping the original beside its evolution shows what changed and what did not."
+          "For ill-conditioned systems, a single metric can give the wrong impression of accuracy."
         ],
-        "status": "Academic project preserved and evolved. Public code, with the desktop version and the web version, which, as documented in the repository, is on Firebase Hosting.",
+        "status": "The web lab is live and open source, with the Tkinter version preserved.",
         "avail": [
           "Public",
           "Available",

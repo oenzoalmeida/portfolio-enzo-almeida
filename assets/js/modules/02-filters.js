@@ -45,7 +45,7 @@ function initProjectFilters() {
         (a) => a.getAttribute('href') || ''
       );
       const hasRepo = links.some((h) => h.includes('github.com/oenzoalmeida/'));
-      const hasDemo = links.some((h) => /^https?:\/\//.test(h) && !h.includes('github.com/oenzoalmeida/'));
+      const hasDemo = tile.dataset.liveKind === 'demo';
       const isPrivate = !hasRepo;
       const rawTags = [
         ...Array.from(tile.querySelectorAll('.tags span')).map((el) => el.textContent || ''),

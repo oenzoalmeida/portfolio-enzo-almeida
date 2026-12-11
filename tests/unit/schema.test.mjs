@@ -42,3 +42,18 @@ test('validador detecta URL nao HTTPS em demonstracao publica', () => {
   const errors = validateProjectsData(cloned);
   assert.ok(errors.some((e) => e.includes('links.live deve usar HTTPS')));
 });
+
+test('validador exige tipo de acesso para links publicos e rejeita tipo sem link', () => {
+  const cloned = structuredClone(projects);
+  const [missing, invalid] = cloned.filter((project) => project.links?.live);
+  const unlinked = cloned.find((project) => !project.links?.live);
+  delete missing.links.liveKind;
+  invalid.links.liveKind = 'externo';
+  unlinked.links.liveKind = 'demo';
+
+  const errors = validateProjectsData(cloned);
+  for (const project of [missing, invalid]) {
+    assert.ok(errors.includes(`${project.id}: links.liveKind deve ser demo, login ou presentation`));
+  }
+  assert.ok(errors.includes(`${unlinked.id}: links.liveKind exige links.live`));
+});

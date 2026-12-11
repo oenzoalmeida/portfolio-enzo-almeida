@@ -3,6 +3,7 @@
 
 const VALID_GROUPS = new Set(['featured', 'complementary', 'academic']);
 const VALID_CATEGORIES = new Set(['backend', 'web', 'ia']);
+const VALID_LIVE_KINDS = new Set(['demo', 'login', 'presentation']);
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const HEX_COLOR_RE = /^#[0-9a-fA-F]{6}$/;
 const FORBIDDEN_COPY_RE =
@@ -58,6 +59,10 @@ export function validateProjectsData(projects) {
       errors.push(`${id}: tags obrigatorio`);
     }
 
+    if (!project.links?.live && project.links?.liveKind !== undefined) {
+      errors.push(`${id}: links.liveKind exige links.live`);
+    }
+
     // Regras de privacidade
     if (project.isPrivate) {
       if (project.links?.repo) {
@@ -74,6 +79,9 @@ export function validateProjectsData(projects) {
         errors.push(`${id}: links.repo deve apontar para https://github.com/oenzoalmeida/`);
       }
       if (project.links?.live) {
+        if (!VALID_LIVE_KINDS.has(project.links.liveKind)) {
+          errors.push(`${id}: links.liveKind deve ser demo, login ou presentation`);
+        }
         if (!project.links.live.startsWith('https://')) {
           errors.push(`${id}: links.live deve usar HTTPS`);
         }

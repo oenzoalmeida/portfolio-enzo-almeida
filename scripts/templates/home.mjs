@@ -59,7 +59,7 @@ export function renderProjectCard(project, lang) {
   }
 
   return [
-    `<article id="estudo-${escAttr(project.id)}" class="tile" data-category="${escAttr(project.category)}" data-techs="${escAttr(allTechs.join('|'))}">`,
+    `<article id="estudo-${escAttr(project.id)}" class="tile" data-category="${escAttr(project.category)}" data-techs="${escAttr(allTechs.join('|'))}" data-live-kind="${escAttr(project.links.liveKind || '')}">`,
     `<a class="project-cover-link" href="${escAttr(href)}" aria-label="${escAttr(t.projectsSection.coverAriaPrefix + project.id)}" data-case-link>`,
     '<div class="visual project-cover uniform-cover">',
     `<div class="uniform-cover-heading"><span>${esc(project.name)}</span><small>${esc(loc.coverSubtitle)}</small></div>`,
