@@ -62,7 +62,7 @@ for (const lang of ['pt', 'en']) {
   test('estudo da calculadora mostra o NumeriLab e a evidencia numerica (' + lang + ')', async ({ page }) => {
     await page.goto(lang === 'en' ? '/en/projetos/calculadora-python/' : '/projetos/calculadora-python/');
     await expect(page.getByText(/Hilbert 8×8|8×8 Hilbert/)).toBeVisible();
-    const app = page.getByRole('link', { name: lang === 'en' ? 'Open NumeriLab' : 'Abrir NumeriLab', exact: true });
+    const app = page.getByRole('link', { name: lang === 'en' ? /^Open NumeriLab\b/ : /^Abrir NumeriLab\b/ });
     await expect(app.first()).toHaveAttribute('href', 'https://oenzoa-calculadora.web.app');
     await expect(page.getByRole('link', { name: /Hilbert experiment|Experimento Hilbert/ })).toHaveAttribute(
       'href', 'https://github.com/oenzoalmeida/calculadora-python/blob/0b0509037e9325b7c5ae2031b91be8dabd0f0af0/web/docs/EXPERIMENTOS.md#L67-L79'

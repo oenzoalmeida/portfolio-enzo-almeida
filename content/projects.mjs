@@ -4332,7 +4332,7 @@ export const projects = [
           ]
         },
         {
-          "heading": "Key features",
+          "heading": "Main features",
           "items": [
             "Basic and scientific calculators.",
             "Linear algebra, numerical methods and function plots.",
