@@ -21,7 +21,7 @@ import {
   generateSearchIndexJson,
   generateSitemapXml
 } from './templates/feeds.mjs';
-import { coverSvg, renderCovers } from './covers.mjs';
+import { coverSvg, readEditorialCover, renderCovers } from './covers.mjs';
 
 function stripModuleSyntax(code) {
   return code
@@ -191,6 +191,11 @@ writeFileSync(join(output, 'assets', 'site.js'), jsStats.compacted);
 // 5. Renderizacao das 14 imagens Open Graph (1200x630) em PNG
 mkdirSync(join(output, 'assets', 'og'), { recursive: true });
 for (const project of projects) {
+  const editorial = readEditorialCover(project, 'pt');
+  if (editorial) {
+    writeFileSync(join(output, 'assets', 'og', project.id + '.png'), editorial);
+    continue;
+  }
   const customSvgPath = join('assets', 'og', project.id + '.svg');
   const svg = existsSync(customSvgPath)
     ? readFileSync(customSvgPath, 'utf8')
