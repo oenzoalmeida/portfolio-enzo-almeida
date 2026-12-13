@@ -3574,7 +3574,7 @@ export const projects = [
   },
   {
     "id": "sistema-estoque",
-    "name": "Sistema de Estoque",
+    "name": "StockOpt",
     "group": "academic",
     "category": "web",
     "applicationCategory": "BusinessApplication",
@@ -3606,16 +3606,16 @@ export const projects = [
       "coverSubtitle": "Controle de estoque",
       "status": null,
       "tagline": "Controle de estoque",
-      "summary": "Projeto acadêmico em Python evoluído para uma versão web com histórico de movimentações.",
-      "metaDesc": "Projeto acadêmico em Python evoluído para uma versão web com histórico de movimentações.",
-      "ogDesc": "Projeto acadêmico em Python evoluído para uma versão web com histórico de movimentações.",
+      "summary": "Controle de estoque na web e simulador local de estratégias de reposição.",
+      "metaDesc": "Controle de estoque na web e simulador local de estratégias de reposição.",
+      "ogDesc": "Controle de estoque na web e simulador local de estratégias de reposição.",
       "eyebrow": "Controle de estoque · ESTUDO DE CASO",
-      "lead": "Projeto acadêmico em Python evoluído para uma versão web com histórico de movimentações.",
+      "lead": "Controle de estoque na web e simulador local de estratégias de reposição.",
       "sections": [
         {
           "heading": "O desafio",
           "paragraphs": [
-            "Organizar produtos e controlar entradas e saídas."
+            "Organizar produtos, controlar entradas e saídas e entender quando antecipar a reposição."
           ]
         },
         {
@@ -3733,16 +3733,16 @@ export const projects = [
       "coverSubtitle": "Inventory control",
       "status": null,
       "tagline": "Inventory management",
-      "summary": "Academic Python project extended into a web version with movement history.",
-      "metaDesc": "Academic Python project extended into a web version with movement history.",
-      "ogDesc": "Academic Python project extended into a web version with movement history.",
+      "summary": "Web inventory management and a local simulator for replenishment strategies.",
+      "metaDesc": "Web inventory management and a local simulator for replenishment strategies.",
+      "ogDesc": "Web inventory management and a local simulator for replenishment strategies.",
       "eyebrow": "Inventory management · CASE STUDY",
-      "lead": "Academic Python project extended into a web version with movement history.",
+      "lead": "Web inventory management and a local simulator for replenishment strategies.",
       "sections": [
         {
           "heading": "The challenge",
           "paragraphs": [
-            "Organize products and track incoming and outgoing stock."
+            "Organize products, track stock movements, and understand when to reorder earlier."
           ]
         },
         {
@@ -3859,7 +3859,7 @@ export const projects = [
   },
   {
     "id": "consumo-energia",
-    "name": "Consumo de Energia",
+    "name": "EnergyLab",
     "group": "academic",
     "category": "web",
     "applicationCategory": "UtilitiesApplication",
@@ -3893,11 +3893,11 @@ export const projects = [
       "coverSubtitle": "Simulação de consumo",
       "status": null,
       "tagline": "Simulação de consumo",
-      "summary": "Simulador de consumo elétrico, custos e comparação de aparelhos.",
-      "metaDesc": "Simulador de consumo elétrico, custos e comparação de aparelhos.",
-      "ogDesc": "Simulador de consumo elétrico, custos e comparação de aparelhos.",
+      "summary": "Simulador web de consumo elétrico e laboratório local de previsão diária.",
+      "metaDesc": "Simulador web de consumo elétrico e laboratório local de previsão diária.",
+      "ogDesc": "Simulador web de consumo elétrico e laboratório local de previsão diária.",
       "eyebrow": "Simulação de consumo · ESTUDO DE CASO",
-      "lead": "Simulador de consumo elétrico, custos e comparação de aparelhos.",
+      "lead": "Simulador web de consumo elétrico e laboratório local de previsão diária.",
       "sections": [
         {
           "heading": "O desafio",
@@ -3908,7 +3908,7 @@ export const projects = [
         {
           "heading": "A solução",
           "paragraphs": [
-            "Cadastro de aparelhos e tarifas, projeções de consumo e custos, com dados por usuário."
+            "A aplicação web estima consumo e custo por aparelho. O laboratório Python compara previsões diárias e mede os erros separadamente."
           ]
         },
         {
@@ -4024,11 +4024,11 @@ export const projects = [
       "coverSubtitle": "Energy simulation",
       "status": null,
       "tagline": "Energy consumption simulation",
-      "summary": "Electricity consumption and cost simulator with appliance comparisons.",
-      "metaDesc": "Electricity consumption and cost simulator with appliance comparisons.",
-      "ogDesc": "Electricity consumption and cost simulator with appliance comparisons.",
+      "summary": "Web electricity consumption simulator and a local lab for daily forecasting.",
+      "metaDesc": "Web electricity consumption simulator and a local lab for daily forecasting.",
+      "ogDesc": "Web electricity consumption simulator and a local lab for daily forecasting.",
       "eyebrow": "Energy consumption simulation · CASE STUDY",
-      "lead": "Electricity consumption and cost simulator with appliance comparisons.",
+      "lead": "Web electricity consumption simulator and a local lab for daily forecasting.",
       "sections": [
         {
           "heading": "The challenge",
@@ -4039,7 +4039,7 @@ export const projects = [
         {
           "heading": "The solution",
           "paragraphs": [
-            "Appliance and tariff registration, consumption and cost projections, with per-user data."
+            "The web app estimates energy use and cost by appliance. The Python lab compares daily forecasts and measures their errors separately."
           ]
         },
         {
@@ -4154,7 +4154,7 @@ export const projects = [
   },
   {
     "id": "calculadora-python",
-    "name": "Calculadora Python",
+    "name": "NumeriLab",
     "group": "academic",
     "category": "web",
     "applicationCategory": "UtilitiesApplication",
@@ -4183,14 +4183,14 @@ export const projects = [
       "JavaScript"
     ],
     "pt": {
-      "coverSubtitle": "Cálculo científico no navegador",
+      "coverSubtitle": "Cálculo científico na web e no desktop",
       "status": null,
       "tagline": "Projeto acadêmico",
-      "summary": "NumeriLab amplia a calculadora acadêmica em um laboratório web de cálculo científico e métodos numéricos.",
-      "metaDesc": "NumeriLab amplia a calculadora acadêmica em um laboratório web de cálculo científico e métodos numéricos.",
-      "ogDesc": "NumeriLab amplia a calculadora acadêmica em um laboratório web de cálculo científico e métodos numéricos.",
+      "summary": "Laboratório de cálculo científico e métodos numéricos com versão web e interface Tkinter.",
+      "metaDesc": "Laboratório de cálculo científico e métodos numéricos com versão web e interface Tkinter.",
+      "ogDesc": "Laboratório de cálculo científico e métodos numéricos com versão web e interface Tkinter.",
       "eyebrow": "Projeto acadêmico · ESTUDO DE CASO",
-      "lead": "NumeriLab amplia a calculadora acadêmica em um laboratório web de cálculo científico e métodos numéricos.",
+      "lead": "Laboratório de cálculo científico e métodos numéricos com versão web e interface Tkinter.",
       "sections": [
         {
           "heading": "O desafio",
@@ -4201,7 +4201,7 @@ export const projects = [
         {
           "heading": "A solução",
           "paragraphs": [
-            "O NumeriLab mantém a calculadora original em Tkinter e reúne seis módulos no navegador, da aritmética aos experimentos numéricos."
+            "A calculadora original ganhou acesso aos 12 métodos no Tkinter. A versão web reúne seis módulos, da aritmética aos gráficos e experimentos."
           ]
         },
         {
@@ -4251,7 +4251,7 @@ export const projects = [
       "asideBlocks": [
         {
           "type": "note",
-          "text": "Laboratório web publicado com código aberto e versão Tkinter preservada."
+          "text": "Laboratório web publicado e versão desktop instalável pelo repositório."
         },
         {
           "type": "link",
@@ -4274,7 +4274,7 @@ export const projects = [
       ],
       "hasAsideCover": true,
       "caseStudy": {
-        "ctx": "O NumeriLab mantém a calculadora original em Tkinter e reúne seis módulos no navegador, da aritmética aos experimentos numéricos.",
+        "ctx": "A calculadora original ganhou acesso aos 12 métodos no Tkinter. A versão web reúne seis módulos, da aritmética aos gráficos e experimentos.",
         "flow": [
           "Escolha do problema",
           "Cálculo no navegador",
@@ -4300,7 +4300,7 @@ export const projects = [
         "learn": [
           "Em sistemas mal condicionados, uma métrica isolada pode dar uma impressão errada da precisão."
         ],
-        "status": "Laboratório web publicado com código aberto e versão Tkinter preservada.",
+        "status": "Laboratório web publicado e versão desktop instalável pelo repositório.",
         "avail": [
           "Público",
           "Disponível",
@@ -4310,14 +4310,14 @@ export const projects = [
       }
     },
     "en": {
-      "coverSubtitle": "Scientific computing in the browser",
+      "coverSubtitle": "Scientific computing on web and desktop",
       "status": null,
       "tagline": "Academic project",
-      "summary": "NumeriLab expands the academic calculator into a browser lab for scientific computing and numerical methods.",
-      "metaDesc": "NumeriLab expands the academic calculator into a browser lab for scientific computing and numerical methods.",
-      "ogDesc": "NumeriLab expands the academic calculator into a browser lab for scientific computing and numerical methods.",
+      "summary": "Scientific computing and numerical methods lab with a web version and a Tkinter interface.",
+      "metaDesc": "Scientific computing and numerical methods lab with a web version and a Tkinter interface.",
+      "ogDesc": "Scientific computing and numerical methods lab with a web version and a Tkinter interface.",
       "eyebrow": "Academic project · CASE STUDY",
-      "lead": "NumeriLab expands the academic calculator into a browser lab for scientific computing and numerical methods.",
+      "lead": "Scientific computing and numerical methods lab with a web version and a Tkinter interface.",
       "sections": [
         {
           "heading": "The challenge",
@@ -4328,7 +4328,7 @@ export const projects = [
         {
           "heading": "The solution",
           "paragraphs": [
-            "NumeriLab keeps the original Tkinter calculator and provides six browser modules, from arithmetic to numerical experiments."
+            "The original calculator now opens all 12 methods in Tkinter. The browser version offers six modules, from arithmetic to graphs and numerical experiments."
           ]
         },
         {
@@ -4378,7 +4378,7 @@ export const projects = [
       "asideBlocks": [
         {
           "type": "note",
-          "text": "The web lab is live and open source, with the Tkinter version preserved."
+          "text": "The web lab is live, and the desktop edition is installable from the repository."
         },
         {
           "type": "link",
@@ -4401,7 +4401,7 @@ export const projects = [
       ],
       "hasAsideCover": true,
       "caseStudy": {
-        "ctx": "NumeriLab keeps the original Tkinter calculator and provides six browser modules, from arithmetic to numerical experiments.",
+        "ctx": "The original calculator now opens all 12 methods in Tkinter. The browser version offers six modules, from arithmetic to graphs and numerical experiments.",
         "flow": [
           "Choose a problem",
           "Compute in the browser",
@@ -4427,7 +4427,7 @@ export const projects = [
         "learn": [
           "For ill-conditioned systems, a single metric can give the wrong impression of accuracy."
         ],
-        "status": "The web lab is live and open source, with the Tkinter version preserved.",
+        "status": "The web lab is live, and the desktop edition is installable from the repository.",
         "avail": [
           "Public",
           "Available",
