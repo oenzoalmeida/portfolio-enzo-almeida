@@ -101,7 +101,7 @@ export const projectsIntro = {
 
 export const projects = [
   {
-    name: 'QueueFlow',
+    name: 'QueueDesk',
     tagline: { pt: 'Sistema de filas e guichês em tempo real', en: 'Real-time queue and service desk system' },
     description: {
       pt: 'Atualização instantânea entre atendimento, totem e display público.',
@@ -185,7 +185,7 @@ export const projects = [
     },
   },
   {
-    name: 'SyncFlow',
+    name: 'JobRelay',
     tagline: { pt: 'Plataforma distribuída de processamento de tarefas', en: 'Distributed task processing platform' },
     description: {
       pt: 'Filas, prioridades, agendamento e workers em múltiplos processos com Postgres como única infraestrutura de fila.',

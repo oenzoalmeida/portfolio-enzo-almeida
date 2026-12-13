@@ -228,7 +228,7 @@ export function renderStyleGuidePage(projects) {
     `<div class="sg-cards-preview">${renderProjectCard(sampleProject, 'pt')}${renderProjectCard(samplePrivate, 'pt')}</div>`,
     '<div class="sg-specimen">',
     '<h3>Breadcrumbs (.breadcrumb)</h3>',
-    '<nav class="breadcrumb" aria-label="Exemplo de trilha"><ol><li><a href="/">Início</a></li><li><a href="/#projetos">Projetos</a></li><li><a href="/?cat=backend#projetos">Backend</a></li><li aria-current="page">QueueFlow</li></ol></nav>',
+    '<nav class="breadcrumb" aria-label="Exemplo de trilha"><ol><li><a href="/">Início</a></li><li><a href="/#projetos">Projetos</a></li><li><a href="/?cat=backend#projetos">Backend</a></li><li aria-current="page">QueueDesk</li></ol></nav>',
     '</div>',
     '<div class="sg-specimen">',
     '<h3>Fluxo de arquitetura (.architecture-flow)</h3>',
