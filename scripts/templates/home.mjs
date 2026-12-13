@@ -1,3 +1,4 @@
+import { hasEditorialCover } from '../covers.mjs';
 // Template gerador da pagina inicial (PT-BR e EN) a partir da fonte unica de verdade.
 import {
   siteConfig,
@@ -24,6 +25,11 @@ export function coverUrl(projectId, lang) {
 }
 
 export function coverAlt(project, lang) {
+  if (hasEditorialCover(project, lang)) {
+    return lang === 'pt'
+      ? `Capa ilustrada de ${project.name}`
+      : `Illustrated cover for ${project.name}`;
+  }
   if (project.coverSource) {
     return lang === 'pt'
       ? `Capa de ${project.name}: captura real da aplicação`

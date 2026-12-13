@@ -1,3 +1,4 @@
+import { hasEditorialCover } from '../covers.mjs';
 // Template reutilizavel para as 28 paginas de estudos de caso (PT-BR e EN).
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -266,9 +267,11 @@ export function renderCaseStudyPage(project, allProjects, lang) {
     })
     .join('');
 
-  const asideCoverHtml = loc.hasAsideCover && project.coverSource
-    ? `<figure class="aside-cover"><button type="button" class="screenshot-trigger" data-lightbox-trigger data-lightbox-index="0" data-lightbox-src="${escAttr(coverUrl(project.id, lang))}" data-lightbox-alt="${escAttr(coverAlt(project, lang))}" data-lightbox-caption="${escAttr(coverAlt(project, lang))}" data-lightbox-kind="real" aria-label="${escAttr(cs.galleryZoomHint + ': ' + coverAlt(project, lang))}"><img alt="${escAttr(coverAlt(project, lang))}" src="${escAttr(coverUrl(project.id, lang))}" width="1200" height="630" loading="lazy" decoding="async"/><span class="screenshot-zoom-hint" aria-hidden="true">${esc(cs.galleryZoomHint)} ⤢</span></button></figure>`
-    : '';
+  const asideCoverHtml = hasEditorialCover(project, lang)
+    ? `<figure class="aside-cover"><img alt="${escAttr(coverAlt(project, lang))}" src="${escAttr(coverUrl(project.id, lang))}" width="1200" height="630" loading="lazy" decoding="async"/></figure>`
+    : loc.hasAsideCover && project.coverSource
+      ? `<figure class="aside-cover"><button type="button" class="screenshot-trigger" data-lightbox-trigger data-lightbox-index="0" data-lightbox-src="${escAttr(coverUrl(project.id, lang))}" data-lightbox-alt="${escAttr(coverAlt(project, lang))}" data-lightbox-caption="${escAttr(coverAlt(project, lang))}" data-lightbox-kind="real" aria-label="${escAttr(cs.galleryZoomHint + ': ' + coverAlt(project, lang))}"><img alt="${escAttr(coverAlt(project, lang))}" src="${escAttr(coverUrl(project.id, lang))}" width="1200" height="630" loading="lazy" decoding="async"/><span class="screenshot-zoom-hint" aria-hidden="true">${esc(cs.galleryZoomHint)} ⤢</span></button></figure>`
+      : '';
 
   const asideHtml = `<aside><h3>${esc(cs.asideTitle)}</h3>${asideBlocksHtml}${asideCoverHtml}</aside>`;
 

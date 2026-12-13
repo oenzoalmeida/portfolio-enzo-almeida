@@ -1,6 +1,6 @@
 // Sistema unico de capas 1200x630 geradas no build diretamente a partir de content/projects.mjs.
 // Capturas originais permanecem intactas; projetos sem captura recebem capa tipografica neutra, sem imagem de app e sem selo.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
 import { projects } from '../content/projects.mjs';
@@ -202,10 +202,40 @@ export function coverSvg(project, lang, assetsDir = 'assets/projects') {
   );
 }
 
+function editorialCoverPath(project, lang) {
+  const suffix = lang === 'en' ? '-en' : '';
+  return join('assets', 'editorial-covers', project.id + suffix + '.png');
+}
+
+export function hasEditorialCover(project, lang) {
+  return existsSync(editorialCoverPath(project, lang));
+}
+
+export function readEditorialCover(project, lang) {
+  const path = editorialCoverPath(project, lang);
+  if (!hasEditorialCover(project, lang)) return null;
+  const png = readFileSync(path);
+  if (
+    png.length < 5000 ||
+    png.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a' ||
+    png.readUInt32BE(16) !== 1200 ||
+    png.readUInt32BE(20) !== 630
+  ) {
+    throw new Error('Capa editorial PNG inválida: ' + path);
+  }
+  return png;
+}
+
 export function renderCovers(out, projectList = projects) {
   mkdirSync(join(out, 'assets', 'covers'), { recursive: true });
   for (const project of projectList) {
     for (const lang of ['pt', 'en']) {
+      const path = join(out, 'assets', 'covers', project.id + (lang === 'en' ? '-en' : '') + '.png');
+      const editorial = readEditorialCover(project, lang);
+      if (editorial) {
+        writeFileSync(path, editorial);
+        continue;
+      }
       const png = new Resvg(coverSvg(project, lang), {
         fitTo: { mode: 'width', value: 1200 },
         font: { loadSystemFonts: true, defaultFontFamily: 'DejaVu Sans' }
@@ -213,10 +243,7 @@ export function renderCovers(out, projectList = projects) {
       if (png.width !== 1200 || png.height !== 630) {
         throw Error('Dimensão da capa inválida: ' + project.id);
       }
-      writeFileSync(
-        join(out, 'assets', 'covers', project.id + (lang === 'en' ? '-en' : '') + '.png'),
-        indexedPng(png.pixels, 1200, 630)
-      );
+      writeFileSync(path, indexedPng(png.pixels, 1200, 630));
     }
   }
   return projectList.length * 2;
