@@ -194,6 +194,9 @@ for (const project of projects) {
   const editorial = readEditorialCover(project, 'pt');
   if (editorial) {
     writeFileSync(join(output, 'assets', 'og', project.id + '.png'), editorial);
+    // Keep the existing LinkedIn access URL and its two destination buttons.
+    const accessCover = join(output, 'acesso', project.id, 'capa.png');
+    if (existsSync(accessCover)) writeFileSync(accessCover, editorial);
     continue;
   }
   const customSvgPath = join('assets', 'og', project.id + '.svg');
