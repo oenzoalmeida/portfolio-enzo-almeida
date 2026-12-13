@@ -290,7 +290,7 @@ export const projects = [
   },
   {
     "id": "queueflow",
-    "name": "QueueFlow",
+    "name": "QueueDesk",
     "group": "featured",
     "category": "backend",
     "applicationCategory": "BusinessApplication",
@@ -388,18 +388,18 @@ export const projects = [
       "screenshots": [
         {
           "src": "/assets/projects/queueflow/02-dashboard.png",
-          "alt": "Painel do QueueFlow com indicadores de atendimento e a tabela das últimas senhas",
-          "caption": "Captura da interface do QueueFlow."
+          "alt": "Painel do QueueDesk com indicadores de atendimento e a tabela das últimas senhas",
+          "caption": "Captura da interface do QueueDesk."
         },
         {
           "src": "/assets/projects/queueflow/03-totem.png",
-          "alt": "Totem do QueueFlow com a escolha entre Atendimento Geral e Financeiro",
-          "caption": "Captura da interface do QueueFlow."
+          "alt": "Totem do QueueDesk com a escolha entre Atendimento Geral e Financeiro",
+          "caption": "Captura da interface do QueueDesk."
         },
         {
           "src": "/assets/projects/queueflow/04-totem-senha.png",
-          "alt": "Totem do QueueFlow exibindo a senha emitida A001 e o botão para emitir outra",
-          "caption": "Captura da interface do QueueFlow."
+          "alt": "Totem do QueueDesk exibindo a senha emitida A001 e o botão para emitir outra",
+          "caption": "Captura da interface do QueueDesk."
         }
       ],
       "asideBlocks": [
@@ -418,7 +418,7 @@ export const projects = [
       ],
       "hasAsideCover": false,
       "caseStudy": {
-        "ctx": "Em balcões de atendimento, o cliente espera sem saber quando será chamado e o atendente chama senhas em telas separadas. O QueueFlow reúne totem, guichê, painel e display numa fila que todos veem atualizada ao mesmo tempo.",
+        "ctx": "Em balcões de atendimento, o cliente espera sem saber quando será chamado e o atendente chama senhas em telas separadas. O QueueDesk reúne totem, guichê, painel e display numa fila que todos veem atualizada ao mesmo tempo.",
         "flow": [
           "Totem emite a senha",
           "API grava a senha na fila",
@@ -534,18 +534,18 @@ export const projects = [
       "screenshots": [
         {
           "src": "/assets/projects/queueflow/02-dashboard.png",
-          "alt": "QueueFlow dashboard with service indicators and a table of the latest tickets",
-          "caption": "Interface screenshot from QueueFlow."
+          "alt": "QueueDesk dashboard with service indicators and a table of the latest tickets",
+          "caption": "Interface screenshot from QueueDesk."
         },
         {
           "src": "/assets/projects/queueflow/03-totem.png",
-          "alt": "QueueFlow kiosk with a choice between General Service and Financial",
-          "caption": "Interface screenshot from QueueFlow."
+          "alt": "QueueDesk kiosk with a choice between General Service and Financial",
+          "caption": "Interface screenshot from QueueDesk."
         },
         {
           "src": "/assets/projects/queueflow/04-totem-senha.png",
-          "alt": "QueueFlow kiosk showing issued ticket A001 and a button to issue another",
-          "caption": "Interface screenshot from QueueFlow."
+          "alt": "QueueDesk kiosk showing issued ticket A001 and a button to issue another",
+          "caption": "Interface screenshot from QueueDesk."
         }
       ],
       "asideBlocks": [
@@ -564,7 +564,7 @@ export const projects = [
       ],
       "hasAsideCover": false,
       "caseStudy": {
-        "ctx": "At service counters, customers wait without knowing when they will be called, and attendants call tickets from separate screens. QueueFlow joins kiosk, counter, dashboard and display into one queue that everyone sees updated at the same time.",
+        "ctx": "At service counters, customers wait without knowing when they will be called, and attendants call tickets from separate screens. QueueDesk joins kiosk, counter, dashboard and display into one queue that everyone sees updated at the same time.",
         "flow": [
           "Kiosk issues the ticket",
           "API stores it in the queue",
@@ -924,7 +924,7 @@ export const projects = [
   },
   {
     "id": "syncflow",
-    "name": "SyncFlow",
+    "name": "JobRelay",
     "group": "featured",
     "category": "web",
     "applicationCategory": "BusinessApplication",
@@ -960,7 +960,7 @@ export const projects = [
       "status": null,
       "tagline": "Processamento de tarefas com Postgres",
       "summary": "Plataforma distribuída de processamento de tarefas: filas com prioridades, agendamento, retentativas com backoff e workers em múltiplos processos, usando o PostgreSQL como única infraestrutura de fila.",
-      "metaDesc": "SyncFlow: plataforma distribuída de processamento de tarefas com Node, TypeScript, React e PostgreSQL como fila. Filas com prioridades, agendamento, retentativas, DLQ e painel responsivo. Demonstração pública.",
+      "metaDesc": "JobRelay: plataforma distribuída de processamento de tarefas com Node, TypeScript, React e PostgreSQL como fila. Filas com prioridades, agendamento, retentativas, DLQ e painel responsivo. Demonstração pública.",
       "ogDesc": "Plataforma distribuída de processamento de tarefas com PostgreSQL como única infraestrutura de fila. Node, TypeScript e React.",
       "eyebrow": "Backend & produto · ESTUDO DE CASO",
       "lead": "Plataforma distribuída de processamento de tarefas, com o PostgreSQL como única infraestrutura de fila (FOR UPDATE SKIP LOCKED, sem Redis nem RabbitMQ). Demonstração pública com contas de operação e leitura; a primeira requisição após um período parado pode demorar.",
@@ -1024,18 +1024,18 @@ export const projects = [
       "screenshots": [
         {
           "src": "/assets/projects/syncflow/desktop-visao-geral.png",
-          "alt": "Visão geral do painel do SyncFlow com indicadores das filas",
-          "caption": "Captura real do painel do SyncFlow com dados de demonstração."
+          "alt": "Visão geral do painel do JobRelay com indicadores das filas",
+          "caption": "Captura real do painel do JobRelay com dados de demonstração."
         },
         {
           "src": "/assets/projects/syncflow/desktop-tarefas.png",
-          "alt": "Lista de tarefas do SyncFlow com estados e prioridades",
-          "caption": "Captura real do painel do SyncFlow com dados de demonstração."
+          "alt": "Lista de tarefas do JobRelay com estados e prioridades",
+          "caption": "Captura real do painel do JobRelay com dados de demonstração."
         },
         {
           "src": "/assets/projects/syncflow/desktop-filas.png",
-          "alt": "Filas do SyncFlow com limites de concorrência",
-          "caption": "Captura real do painel do SyncFlow com dados de demonstração."
+          "alt": "Filas do JobRelay com limites de concorrência",
+          "caption": "Captura real do painel do JobRelay com dados de demonstração."
         }
       ],
       "asideBlocks": [
@@ -1054,7 +1054,7 @@ export const projects = [
       ],
       "hasAsideCover": false,
       "caseStudy": {
-        "ctx": "Sistemas precisam executar trabalhos em segundo plano: relatórios, integrações e rotinas pesadas. O SyncFlow atende esse caso com uma fila persistente no PostgreSQL, workers escaláveis e um painel de operação, sem exigir Redis ou RabbitMQ.",
+        "ctx": "Sistemas precisam executar trabalhos em segundo plano: relatórios, integrações e rotinas pesadas. O JobRelay atende esse caso com uma fila persistente no PostgreSQL, workers escaláveis e um painel de operação, sem exigir Redis ou RabbitMQ.",
         "flow": [
           "Tarefa criada no painel ou pela API",
           "Fila no PostgreSQL",
@@ -1102,7 +1102,7 @@ export const projects = [
       "status": null,
       "tagline": "Task processing on Postgres",
       "summary": "Distributed task processing platform: queues with priorities, scheduling, backoff retries and multi-process workers, using PostgreSQL as the only queue infrastructure.",
-      "metaDesc": "SyncFlow: distributed task processing platform with Node, TypeScript, React and PostgreSQL as the queue. Priority queues, scheduling, retries, DLQ and a responsive dashboard. Public demo.",
+      "metaDesc": "JobRelay: distributed task processing platform with Node, TypeScript, React and PostgreSQL as the queue. Priority queues, scheduling, retries, DLQ and a responsive dashboard. Public demo.",
       "ogDesc": "Distributed task processing platform with PostgreSQL as the only queue infrastructure. Node, TypeScript and React.",
       "eyebrow": "Backend & product · CASE STUDY",
       "lead": "Distributed task processing platform, with PostgreSQL as the only queue infrastructure (FOR UPDATE SKIP LOCKED, no Redis or RabbitMQ). Public demo with operator and reader accounts; the first request after an idle period can take longer.",
@@ -1166,18 +1166,18 @@ export const projects = [
       "screenshots": [
         {
           "src": "/assets/projects/syncflow/desktop-visao-geral.png",
-          "alt": "SyncFlow dashboard overview with queue indicators",
-          "caption": "Real capture of the SyncFlow dashboard with demo data."
+          "alt": "JobRelay dashboard overview with queue indicators",
+          "caption": "Real capture of the JobRelay dashboard with demo data."
         },
         {
           "src": "/assets/projects/syncflow/desktop-tarefas.png",
-          "alt": "SyncFlow task list with states and priorities",
-          "caption": "Real capture of the SyncFlow dashboard with demo data."
+          "alt": "JobRelay task list with states and priorities",
+          "caption": "Real capture of the JobRelay dashboard with demo data."
         },
         {
           "src": "/assets/projects/syncflow/desktop-filas.png",
-          "alt": "SyncFlow queues with concurrency limits",
-          "caption": "Real capture of the SyncFlow dashboard with demo data."
+          "alt": "JobRelay queues with concurrency limits",
+          "caption": "Real capture of the JobRelay dashboard with demo data."
         }
       ],
       "asideBlocks": [
@@ -1196,7 +1196,7 @@ export const projects = [
       ],
       "hasAsideCover": false,
       "caseStudy": {
-        "ctx": "Systems need to run background work: reports, integrations and heavy routines. SyncFlow covers that with a persistent queue in PostgreSQL, scalable workers and an operations dashboard, without requiring Redis or RabbitMQ.",
+        "ctx": "Systems need to run background work: reports, integrations and heavy routines. JobRelay covers that with a persistent queue in PostgreSQL, scalable workers and an operations dashboard, without requiring Redis or RabbitMQ.",
         "flow": [
           "Task created on the dashboard or API",
           "PostgreSQL queue",
@@ -2666,7 +2666,7 @@ export const projects = [
   },
   {
     "id": "taskflow",
-    "name": "TaskFlow",
+    "name": "NexoPlan",
     "group": "complementary",
     "category": "web",
     "applicationCategory": "ProductivityApplication",
@@ -2758,7 +2758,7 @@ export const projects = [
       "screenshots": [
         {
           "src": "/assets/projects/taskflow/login.png",
-          "alt": "Tela de entrada do TaskFlow com abas Entrar e Criar conta",
+          "alt": "Tela de entrada do NexoPlan com abas Entrar e Criar conta",
           "caption": "Interface documentada existente."
         }
       ],
@@ -2890,7 +2890,7 @@ export const projects = [
       "screenshots": [
         {
           "src": "/assets/projects/taskflow/login.png",
-          "alt": "TaskFlow sign-in screen with Sign in and Create account tabs",
+          "alt": "NexoPlan sign-in screen with Sign in and Create account tabs",
           "caption": "Existing documented interface."
         }
       ],

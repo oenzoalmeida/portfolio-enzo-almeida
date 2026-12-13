@@ -49,7 +49,7 @@ test('matchesProject aplica filtros combinaveis de categoria, acesso, tecnologia
 });
 
 test('parseFilterParams e serializeFilterParams preservam e higienizam parametros de URL', () => {
-  const state = { query: 'QueueFlow', category: 'backend', availability: 'open-source', tech: 'Spring Boot' };
+  const state = { query: 'QueueDesk', category: 'backend', availability: 'open-source', tech: 'Spring Boot' };
   const qs = serializeFilterParams(state);
   assert.equal(hasActiveFilters(state), true);
   assert.deepEqual(parseFilterParams('?' + qs), state);

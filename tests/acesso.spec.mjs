@@ -3,9 +3,9 @@ import AxeBuilder from '@axe-core/playwright';
 // Cobertura especifica das 16 paginas de acesso (8 projetos, PT+EN).
 const dests={
  pentefino:{name:'PenteFino',system:null,github:null},
- queueflow:{name:'QueueFlow',system:'https://queueflow-backend-oe.azurewebsites.net',github:'https://github.com/oenzoalmeida/queueflow'},
+ queueflow:{name:'QueueDesk',system:'https://queueflow-backend-oe.azurewebsites.net',github:'https://github.com/oenzoalmeida/queueflow'},
  conferevision:{name:'ConfereVision',system:'https://conferevision.vercel.app',github:'https://github.com/oenzoalmeida/ConfereVision'},
- syncflow:{name:'SyncFlow',system:'https://syncflow-demo-oe-bzgygpc9h0hub0h5.brazilsouth-01.azurewebsites.net',github:'https://github.com/oenzoalmeida/syncflow'},
+ syncflow:{name:'JobRelay',system:'https://syncflow-demo-oe-bzgygpc9h0hub0h5.brazilsouth-01.azurewebsites.net',github:'https://github.com/oenzoalmeida/syncflow'},
  ledgerflow:{name:'LedgerFlow',system:'https://ledgerflow-demo-oe-ecbweqg6engeg4hx.brazilsouth-01.azurewebsites.net',github:'https://github.com/oenzoalmeida/ledgerflow'},
  routelab:{name:'RouteLab',system:'https://routelab-c6r.pages.dev',github:'https://github.com/oenzoalmeida/routelab'},
  devjourney:{name:'DevJourney',system:'https://devjourney-app.netlify.app',github:'https://github.com/oenzoalmeida/devjourney'},

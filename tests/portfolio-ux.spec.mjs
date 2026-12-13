@@ -13,7 +13,7 @@ for (const lang of ['pt', 'en']) {
 
     // Busca por nome
     const search = page.locator('#project-search');
-    await search.fill('QueueFlow');
+    await search.fill('QueueDesk');
     await expect(page.locator('#estudo-queueflow')).toBeVisible();
     await expect(page.locator('#estudo-ledgerflow')).toBeHidden();
     await expect(count).toContainText('1');
@@ -86,7 +86,7 @@ for (const lang of ['pt', 'en']) {
       // Painel de evidências práticas conectado a projetos reais
       const evidence = page.locator('#skill-evidence-panel');
       await expect(evidence).toBeVisible();
-      await expect(evidence).toContainText('QueueFlow');
+      await expect(evidence).toContainText('QueueDesk');
       await expect(evidence).toContainText('LedgerFlow');
       await expect(evidence).toContainText('PenteFino');
     }
@@ -119,7 +119,7 @@ for (const lang of ['pt', 'en']) {
       const breadcrumb = page.locator('nav.breadcrumb');
       await expect(breadcrumb).toBeVisible();
       await expect(breadcrumb.locator('li')).toHaveCount(4);
-      await expect(breadcrumb.locator('[aria-current="page"]')).toHaveText('QueueFlow');
+      await expect(breadcrumb.locator('[aria-current="page"]')).toHaveText('QueueDesk');
       await expect(page.locator('.back-category')).toHaveAttribute('href', /\?cat=backend#projetos$/);
 
       // TOC

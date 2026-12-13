@@ -27,7 +27,7 @@ test('searchEntries ranqueia correspondencias exatas acima de parciais e ignora 
 
   const spring = searchEntries(pt, 'Spring Boot');
   assert.ok(spring.some((e) => e.type === 'tech' && e.title === 'Spring Boot'));
-  assert.ok(spring.some((e) => e.type === 'project' && e.title === 'QueueFlow'));
+  assert.ok(spring.some((e) => e.type === 'project' && e.title === 'QueueDesk'));
 
   assert.deepEqual(searchEntries(pt, 'termo-inexistente-999'), []);
 });
