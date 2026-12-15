@@ -2,6 +2,11 @@ import { hasTechnologyTag } from '../../assets/js/core/filter-engine.mjs';
 import { academicLabels, academicSemesters } from '../../content/academic.mjs';
 import { hasEditorialCover } from '../covers.mjs';
 import { renderFeaturedProjects } from './featured.mjs';
+import {
+  destinationCopy,
+  renderDestinationLinks,
+  renderProjectDestinationsDialog
+} from './project-destinations.mjs';
 // Template gerador da pagina inicial (PT-BR e EN) a partir da fonte unica de verdade.
 import {
   siteConfig,
@@ -56,21 +61,19 @@ export function renderProjectCard(project, lang) {
       ? `<img alt="${escAttr(alt)}" src="${escAttr(imgUrl)}" width="1200" height="630" loading="lazy" decoding="async"/>`
       : `<div class="cover-illustration"><img alt="${escAttr(alt)}" src="${escAttr(imgUrl)}" width="1200" height="630" loading="lazy" decoding="async"/></div>`;
 
-  const cardLinks = [`<a href="${escAttr(href)}" data-case-link>${esc(t.projectsSection.viewProject)}</a>`];
-  if (project.links.repo) {
-    cardLinks.push(
-      `<a href="${escAttr(project.links.repo)}" rel="noopener noreferrer" target="_blank">${esc(t.projectsSection.sourceCode)}</a>`
-    );
-  }
-  if (project.links.live && project.links.liveLabel) {
-    cardLinks.push(
-      `<a href="${escAttr(project.links.live)}" rel="noopener noreferrer" target="_blank">${esc(project.links.liveLabel[lang])} ↗</a>`
-    );
-  }
+  const destinations = renderDestinationLinks(project, lang);
+  const destinationCopyForLang = destinationCopy[lang];
+  const cardLinks = [
+    destinations
+      ? `<a href="${escAttr(href)}" aria-label="${escAttr(t.projectsSection.coverAriaPrefix + project.name)}" data-open-destinations hidden>${esc(destinationCopyForLang.open)}</a>`
+      : '',
+    `<a href="${escAttr(href)}" data-case-link>${esc(destinationCopyForLang.case)}</a>`,
+    destinations
+  ].join('');
 
   return [
     `<article id="estudo-${escAttr(project.id)}" class="tile" data-category="${escAttr(project.category)}" data-techs="${escAttr(allTechs.join('|'))}" data-live-kind="${escAttr(project.links.liveKind || '')}">`,
-    `<a class="project-cover-link" href="${escAttr(href)}" aria-label="${escAttr(t.projectsSection.coverAriaPrefix + project.name)}" data-case-link>`,
+    `<a class="project-cover-link" href="${escAttr(href)}" aria-label="${escAttr(t.projectsSection.coverAriaPrefix + project.name)}" data-case-link${destinations ? ' data-open-destinations' : ''}>`,
     '<div class="visual project-cover uniform-cover">',
     `<div class="uniform-cover-heading"><span>${esc(project.name)}</span><small>${esc(loc.coverSubtitle)}</small></div>`,
     `<div class="uniform-cover-media">${media}</div>`,
@@ -83,7 +86,7 @@ export function renderProjectCard(project, lang) {
     `<h3>${esc(project.name)}</h3>`,
     `<p>${esc(loc.summary)}</p>`,
     `<div class="tags">${project.cardTags.map((tag) => `<span>${esc(tagLabel(tag, lang))}</span>`).join('')}</div>`,
-    `<div class="tilelinks">${cardLinks.join('')}</div>`,
+    `<div class="tilelinks">${cardLinks}</div>`,
     '</div>',
     '</article>'
   ].join('');
@@ -309,7 +312,7 @@ export function renderHomePage(projects, lang) {
     '</section>'
   ].join('');
 
-  const main = `<main id="conteudo">${heroHtml}\n${projectsHtml}\n${academicHtml}\n${experienceHtml}\n${skillsHtml}\n${contactHtml}</main>`;
+  const main = `<main id="conteudo">${heroHtml}\n${projectsHtml}\n${academicHtml}\n${experienceHtml}\n${skillsHtml}\n${contactHtml}\n${renderProjectDestinationsDialog(lang)}</main>`;
   const footer = renderFooter({ lang });
 
   return renderDocument({ lang, head, header, main, footer });

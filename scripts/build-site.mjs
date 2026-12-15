@@ -88,6 +88,7 @@ function bundleJs() {
     '    initCommandPalette();',
     '    initLightbox();',
     '    initVisualEffects();',
+    '    initProjectDestinations();',
     '  };',
     '',
     "  if (document.readyState === 'loading') {",
