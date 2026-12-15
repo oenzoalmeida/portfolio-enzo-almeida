@@ -1,7 +1,7 @@
-// Fonte unica de verdade dos 15 projetos do portfolio (PT-BR e EN).
+// Fonte unica de verdade dos projetos do portfolio (PT-BR e EN).
 // A partir deste modulo, o build gera:
 // - os cartoes da pagina inicial (/ e /en/);
-// - as 28 paginas individuais de estudos de caso (/projetos/<id>/ e /en/projetos/<id>/);
+// - as paginas individuais de estudos de caso (/projetos/<id>/ e /en/projetos/<id>/);
 // - as capas padronizadas 1200x630 e imagens Open Graph;
 // - o indice da busca global (Command Palette), projetos relacionados, sitemap.xml e llms.txt.
 //
@@ -617,7 +617,7 @@ export const projects = [
   {
     "id": "conferevision",
     "name": "ConfereVision",
-    "group": "featured",
+    "group": "academic",
     "category": "ia",
     "applicationCategory": "UtilitiesApplication",
     "accent": "#22d3ee",
@@ -4435,6 +4435,187 @@ export const projects = [
           "Available",
           "Available",
           "Completed"
+        ]
+      }
+    }
+  },
+  {
+    "id": "tls-lab",
+    "name": "TLS Lab",
+    "group": "academic",
+    "category": "backend",
+    "applicationCategory": "EducationalApplication",
+    "accent": "#a3e6c8",
+    "isPrivate": true,
+    "hasCompactAccess": false,
+    "appAccess": false,
+    "links": {
+      "repo": null,
+      "live": null,
+      "liveLabel": null
+    },
+    "cardTags": [
+      "Python",
+      "HTTP",
+      "TLS"
+    ],
+    "tags": [
+      "Python",
+      "OpenSSL",
+      "HTTP",
+      "TLS"
+    ],
+    "pt": {
+      "coverSubtitle": "Segurança em redes",
+      "status": "Validação local",
+      "tagline": "Segurança em redes",
+      "summary": "Uma comparação entre HTTP e HTTPS para mostrar o que a criptografia protege durante a comunicação.",
+      "metaDesc": "Uma comparação entre HTTP e HTTPS para mostrar o que a criptografia protege durante a comunicação.",
+      "ogDesc": "Uma comparação entre HTTP e HTTPS para mostrar o que a criptografia protege durante a comunicação.",
+      "eyebrow": "PROJETO ACADÊMICO · SEGURANÇA EM REDES · UNIP 2026/1",
+      "lead": "Uma comparação entre HTTP e HTTPS para mostrar o que a criptografia protege durante a comunicação.",
+      "sections": [
+        {
+          "heading": "A pergunta",
+          "paragraphs": [
+            "Ao abrir uma página, quem observa o tráfego consegue ler o que foi enviado? O TLS Lab responde com a mesma página transmitida por HTTP e HTTPS, usando apenas uma mensagem fictícia."
+          ]
+        },
+        {
+          "heading": "O que o teste mostrou",
+          "paragraphs": [
+            "Em HTTP, o texto fictício aparece legível. Em HTTPS, não aparece em claro nos registros TLS. O cliente que valida o certificado recebe a mesma resposta depois de decifrá-la."
+          ]
+        },
+        {
+          "heading": "Como foi verificado",
+          "paragraphs": [
+            "O servidor Python entregou a mesma página pelos dois protocolos. O OpenSSL negociou TLS 1.3 em memória para comparar os bytes. Quatro testes locais passaram, incluindo a rejeição de um certificado sem confiança ou com identidade incorreta."
+          ]
+        },
+        {
+          "heading": "O que falta validar",
+          "paragraphs": [
+            "O laboratório roda localmente. A captura entre duas máquinas isoladas com Kali e Wireshark está prevista, mas ainda não foi realizada. O estudo de caso não executa o laboratório online."
+          ]
+        }
+      ],
+      "evidence": {
+        "items": [
+          "Quatro testes passaram: escopo de escuta, HTTP e HTTPS, identidade do certificado e comparação dos bytes TLS."
+        ]
+      },
+      "screenshots": [],
+      "asideBlocks": [],
+      "hasAsideCover": false,
+      "caseStudy": {
+        "ctx": "Ao abrir uma página, quem observa o tráfego consegue ler o que foi enviado? O TLS Lab responde com a mesma página transmitida por HTTP e HTTPS, usando apenas uma mensagem fictícia.",
+        "flow": [
+          "Gerar a mesma resposta",
+          "Comparar HTTP e TLS 1.3",
+          "Verificar a resposta no cliente"
+        ],
+        "rules": [
+          "Somente dados fictícios e infraestrutura própria."
+        ],
+        "challenges": [
+          [
+            "Isolar o efeito da criptografia.",
+            "A página e o marcador são idênticos nos dois protocolos."
+          ]
+        ],
+        "security": [
+          "O teste não usa sistemas externos nem dados pessoais."
+        ],
+        "tests": [
+          "Quatro testes passaram: escopo de escuta, HTTP e HTTPS, identidade do certificado e comparação dos bytes TLS."
+        ],
+        "learn": [
+          "O TLS protege o conteúdo em trânsito, mas não apaga metadados como endereços e portas."
+        ],
+        "status": "O laboratório roda localmente. A captura entre duas máquinas isoladas com Kali e Wireshark está prevista, mas ainda não foi realizada. O estudo de caso não executa o laboratório online.",
+        "avail": [
+          "Estudo de caso público",
+          "Sem laboratório online",
+          "Disponível",
+          "Protótipo validado localmente"
+        ]
+      }
+    },
+    "en": {
+      "coverSubtitle": "Network security",
+      "status": "Locally tested",
+      "tagline": "Network security",
+      "summary": "A comparison of HTTP and HTTPS that shows what encryption protects in transit.",
+      "metaDesc": "A comparison of HTTP and HTTPS that shows what encryption protects in transit.",
+      "ogDesc": "A comparison of HTTP and HTTPS that shows what encryption protects in transit.",
+      "eyebrow": "ACADEMIC PROJECT · NETWORK SECURITY · UNIP 2026/1",
+      "lead": "A comparison of HTTP and HTTPS that shows what encryption protects in transit.",
+      "sections": [
+        {
+          "heading": "The question",
+          "paragraphs": [
+            "Can someone observing traffic read a page as it travels? TLS Lab answers by sending the same page over HTTP and HTTPS using a dummy message."
+          ]
+        },
+        {
+          "heading": "What the test showed",
+          "paragraphs": [
+            "The dummy text is readable over HTTP. It does not appear in plaintext in the TLS records. The client that validates the certificate gets the same response after decoding it."
+          ]
+        },
+        {
+          "heading": "How it was verified",
+          "paragraphs": [
+            "The Python server served the same page over both protocols. OpenSSL negotiated TLS 1.3 in memory so the bytes could be compared. Four local tests passed, including rejection of untrusted and wrong-identity certificates."
+          ]
+        },
+        {
+          "heading": "What remains to be tested",
+          "paragraphs": [
+            "The lab runs locally. Packet capture between two isolated machines with Kali and Wireshark is planned but has not been performed. This case study does not run the lab online."
+          ]
+        }
+      ],
+      "evidence": {
+        "items": [
+          "Four tests passed: bind scope, HTTP and HTTPS, certificate identity, and comparison of TLS bytes."
+        ]
+      },
+      "screenshots": [],
+      "asideBlocks": [],
+      "hasAsideCover": false,
+      "caseStudy": {
+        "ctx": "Can someone observing traffic read a page as it travels? TLS Lab answers by sending the same page over HTTP and HTTPS using a dummy message.",
+        "flow": [
+          "Generate the same response",
+          "Compare HTTP and TLS 1.3",
+          "Verify the response in the client"
+        ],
+        "rules": [
+          "Only dummy data and infrastructure under the operator’s control."
+        ],
+        "challenges": [
+          [
+            "Isolate the effect of encryption.",
+            "Both protocols use the same page and marker."
+          ]
+        ],
+        "security": [
+          "The test uses no external systems or personal data."
+        ],
+        "tests": [
+          "Four tests passed: bind scope, HTTP and HTTPS, certificate identity, and comparison of TLS bytes."
+        ],
+        "learn": [
+          "TLS protects the content in transit, but not metadata such as addresses and ports."
+        ],
+        "status": "The lab runs locally. Packet capture between two isolated machines with Kali and Wireshark is planned but has not been performed. This case study does not run the lab online.",
+        "avail": [
+          "Public case study",
+          "No online lab",
+          "Available",
+          "Locally tested prototype"
         ]
       }
     }
