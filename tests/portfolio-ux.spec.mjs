@@ -9,7 +9,7 @@ for (const lang of ['pt', 'en']) {
   test('busca, filtros combináveis, contagem, limpeza e estado vazio (' + lang + ')', async ({ page }) => {
     await page.goto(home);
     const count = page.locator('#results-count');
-    await expect(count).toContainText('15');
+    await expect(count).toContainText('16');
 
     // Busca por nome
     const search = page.locator('#project-search');
@@ -20,7 +20,7 @@ for (const lang of ['pt', 'en']) {
 
     // Limpar via botão
     await page.locator('#clear-filters').click();
-    await expect(count).toContainText('15');
+    await expect(count).toContainText('16');
     await expect(page.locator('#estudo-ledgerflow')).toBeVisible();
 
     // Filtros combináveis: categoria IA + acesso privado (PenteFino)
@@ -38,7 +38,7 @@ for (const lang of ['pt', 'en']) {
     // Limpar a partir do estado vazio
     await page.locator('#empty-projects [data-clear-filters]').click();
     await expect(page.locator('#empty-projects')).toBeHidden();
-    await expect(count).toContainText('15');
+    await expect(count).toContainText('16');
   });
 
   test('demo online inclui so os projetos com demonstracao (' + lang + ')', async ({ page }) => {
@@ -50,7 +50,7 @@ for (const lang of ['pt', 'en']) {
     for (const id of ['calculadora-python', 'ledgerflow', 'devjourney']) {
       await expect(page.locator(`#estudo-${id}`)).toBeVisible();
     }
-    for (const id of ['autociclo', 'taskflow', 'conferevision', 'cofre']) {
+    for (const id of ['autociclo', 'taskflow', 'conferevision', 'cofre', 'tls-lab']) {
       await expect(page.locator(`#estudo-${id}`)).toBeHidden();
     }
 
@@ -97,8 +97,9 @@ for (const lang of ['pt', 'en']) {
     async ({ page }) => {
       await page.goto(home);
       await page.locator('[data-filter-category="backend"]').click();
-      await expect(page.locator('#results-count')).toContainText('2');
+      await expect(page.locator('#results-count')).toContainText('3');
       await page.locator('#estudo-queueflow .project-cover-link').click();
+      await page.getByRole('dialog', { name: 'QueueDesk' }).locator('[data-destination-case]').click();
       await expect(page).toHaveURL(new RegExp(caseUrl + '$'));
 
       const backLink = page.locator('.case-back-actions a.back');
@@ -106,7 +107,7 @@ for (const lang of ['pt', 'en']) {
       await backLink.click();
       await expect(page).toHaveURL(/\?cat=backend#projetos$/);
       await expect(page.locator('[data-filter-category="backend"]')).toHaveAttribute('aria-pressed', 'true');
-      await expect(page.locator('#results-count')).toContainText('2');
+      await expect(page.locator('#results-count')).toContainText('3');
     }
   );
 
@@ -252,11 +253,11 @@ test('página 404 personalizada retorna HTTP 404, acessibilidade WCAG 2.1 AA e l
   expect(audit.violations.map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.target) }))).toEqual([]);
 });
 
-test('acesso integral aos 15 projetos com JavaScript desativado', async ({ browser }) => {
+test('acesso integral aos 16 projetos com JavaScript desativado', async ({ browser }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false, baseURL: 'http://127.0.0.1:8000' });
   const page = await ctx.newPage();
   await page.goto('/');
-  await expect(page.locator('#projetos .tile')).toHaveCount(15);
+  await expect(page.locator('#projetos .tile')).toHaveCount(16);
   for (const tile of await page.locator('#projetos .tile').all()) {
     await expect(tile).toBeVisible();
   }

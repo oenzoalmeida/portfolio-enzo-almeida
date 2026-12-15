@@ -3,7 +3,7 @@ import {cases} from '../content/cases.mjs';
 const ids=Object.keys(cases);
 const ptHeadings=['Disponibilidade','Contexto e problema','Fluxo de funcionamento','Regras de negócio','Desafios técnicos e soluções','Segurança e privacidade','Testes e evidências','Aprendizados','Situação atual'];
 const enHeadings=['Availability','Context and problem','How it works','Business rules','Technical challenges and solutions','Security and privacy','Tests and evidence','Lessons learned','Current status'];
-test('15 projetos documentados', () => { expect(ids).toHaveLength(15); });
+test('16 projetos documentados', () => { expect(ids).toHaveLength(16); });
 for(const id of ids){
  test('equivalência PT/EN '+id, () => {
   const a=cases[id].pt,b=cases[id].en;
@@ -53,7 +53,8 @@ for (const [id, href, ptLink, enLink, ptAccess, enAccess] of applicationLinks) {
  test('rótulos de acesso PT/EN: ' + id, async ({page}) => {
   for (const [prefix, label, field, access] of [['',ptLink,'Aplicação',ptAccess],['/en',enLink,'Application',enAccess]]) {
    await page.goto(prefix + '/');
-   await expect(page.locator('#estudo-' + id).getByRole('link', {name: label + ' ↗', exact: true})).toHaveAttribute('href', href);
+   await page.locator('#estudo-' + id + ' .project-cover-link').click();
+   await expect(page.getByRole('dialog').locator('.destination-choices a').first()).toHaveAttribute('href', href);
    await page.goto(prefix + '/projetos/' + id + '/');
    await expect(page.getByRole('link', {name: label + ' ↗', exact: true})).toHaveAttribute('href', href);
    const availability = page.locator('dl.availability > div').filter({has: page.getByText(field, {exact: true})});

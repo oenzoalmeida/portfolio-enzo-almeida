@@ -1,11 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { projects } from '../../content/projects.mjs';
-import { experienceSteps, siteConfig, skillGroups, translations } from '../../content/site.mjs';
+import {
+  experienceSteps,
+  getFeaturedProjects,
+  siteConfig,
+  skillGroups,
+  translations
+} from '../../content/site.mjs';
 import { validateProjectsData, validateSiteData } from '../../content/schema.mjs';
 
-test('catalogo centralizado de 15 projetos e dados do site passam sem erros de schema', () => {
-  assert.equal(projects.length, 15);
+test('catalogo centralizado de 16 projetos e dados do site passam sem erros de schema', () => {
+  assert.equal(projects.length, 16);
   assert.deepEqual(validateProjectsData(projects), []);
   assert.deepEqual(validateSiteData(siteConfig, translations, experienceSteps, skillGroups), []);
 
@@ -13,7 +19,22 @@ test('catalogo centralizado de 15 projetos e dados do site passam sem erros de s
     acc[p.group] = (acc[p.group] || 0) + 1;
     return acc;
   }, {});
-  assert.deepEqual(counts, { featured: 6, complementary: 6, academic: 3 });
+  assert.ok(projects.some((p) => p.id === 'tls-lab' && p.group === 'academic' && !p.links.live));
+  assert.ok(projects.some((p) => p.id === 'conferevision' && p.group === 'academic'));
+  assert.deepEqual(counts, { authorial: 7, personal: 4, academic: 5 });
+});
+
+test('Destaques mantém a seleção editorial sem interferir no grupo de finalidade', () => {
+  assert.deepEqual(
+    getFeaturedProjects(projects).map(({ id, group }) => [id, group]),
+    [
+      ['pentefino', 'authorial'],
+      ['queueflow', 'authorial'],
+      ['syncflow', 'authorial'],
+      ['ledgerflow', 'authorial'],
+      ['autociclo', 'personal']
+    ]
+  );
 });
 
 test('validador detecta violacao de privacidade em projeto privado', () => {

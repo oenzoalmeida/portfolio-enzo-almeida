@@ -125,9 +125,7 @@ function initProjectFilters() {
       evidencePanel.textContent = '';
       return;
     }
-    const matched = getTileMeta().filter(
-      (item) => item.tags.includes(techNorm) || item.haystack.includes(techNorm)
-    );
+    const matched = getTileMeta().filter((item) => hasTechnologyTag(item.tags, techNorm));
     const heading = isEn
       ? `Practical evidence with ${state.tech} (${matched.length})`
       : `Evidências práticas com ${state.tech} (${matched.length})`;

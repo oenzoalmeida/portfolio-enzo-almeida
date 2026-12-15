@@ -8,8 +8,10 @@ test('buildSearchEntries gera indice completo e localizado em PT-BR e EN', () =>
   const pt = buildSearchEntries({ projects, experienceSteps, skillGroups, lang: 'pt' });
   const en = buildSearchEntries({ projects, experienceSteps, skillGroups, lang: 'en' });
 
-  assert.equal(pt.filter((e) => e.type === 'project').length, 15);
-  assert.equal(en.filter((e) => e.type === 'project').length, 15);
+  assert.equal(pt.filter((e) => e.type === 'project').length, projects.length);
+  assert.equal(en.filter((e) => e.type === 'project').length, projects.length);
+  assert.ok(pt.some((e) => e.href === '/projetos/tls-lab/'));
+  assert.ok(en.some((e) => e.href === '/en/projetos/tls-lab/'));
   assert.ok(pt.some((e) => e.href === '/projetos/queueflow/'));
   assert.ok(en.some((e) => e.href === '/en/projetos/queueflow/'));
   assert.ok(pt.some((e) => e.type === 'tech' && e.title === 'Spring Boot'));

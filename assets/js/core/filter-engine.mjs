@@ -8,6 +8,17 @@ export function normalizeText(value) {
     .trim();
 }
 
+export function hasTechnologyTag(tags, technology) {
+  const requested = normalizeText(technology);
+  return (
+    requested !== '' &&
+    tags.some((tag) => {
+      const normalized = normalizeText(tag);
+      return normalized === requested || (requested === 'java' && /^java\s+\d+(?:\.\d+)*$/.test(normalized));
+    })
+  );
+}
+
 export function createInitialFilterState() {
   return {
     query: '',
@@ -36,10 +47,7 @@ export function matchesProject(item, state) {
     (state.availability === 'open-source' && item.hasRepo) ||
     (state.availability === 'demo' && item.hasDemo) ||
     (state.availability === 'private' && item.isPrivate);
-  const matchTech =
-    !techNorm ||
-    (Array.isArray(item.tags) && item.tags.includes(techNorm)) ||
-    String(item.haystack || '').includes(techNorm);
+  const matchTech = !techNorm || hasTechnologyTag(item.tags ?? [], techNorm);
   const matchQuery = !q || String(item.haystack || '').includes(q);
   return matchCategory && matchAvailability && matchTech && matchQuery;
 }

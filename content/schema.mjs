@@ -1,7 +1,9 @@
 // Validador automatizado da estrutura de dados, consistencia PT-BR/EN,
 // integridade editorial e fronteiras de privacidade dos projetos.
 
-const VALID_GROUPS = new Set(['featured', 'complementary', 'academic']);
+import { projectGroups } from './site.mjs';
+
+const VALID_GROUPS = new Set(projectGroups.map(({ id }) => id));
 const VALID_CATEGORIES = new Set(['backend', 'web', 'ia']);
 const VALID_LIVE_KINDS = new Set(['demo', 'login', 'presentation']);
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

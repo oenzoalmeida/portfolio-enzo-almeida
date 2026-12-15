@@ -1,4 +1,12 @@
+import { hasTechnologyTag } from '../../assets/js/core/filter-engine.mjs';
+import { academicLabels, academicSemesters } from '../../content/academic.mjs';
 import { hasEditorialCover } from '../covers.mjs';
+import { renderFeaturedProjects } from './featured.mjs';
+import {
+  destinationCopy,
+  renderDestinationLinks,
+  renderProjectDestinationsDialog
+} from './project-destinations.mjs';
 // Template gerador da pagina inicial (PT-BR e EN) a partir da fonte unica de verdade.
 import {
   siteConfig,
@@ -26,9 +34,7 @@ export function coverUrl(projectId, lang) {
 
 export function coverAlt(project, lang) {
   if (hasEditorialCover(project, lang)) {
-    return lang === 'pt'
-      ? `Capa ilustrada de ${project.name}`
-      : `Illustrated cover for ${project.name}`;
+    return lang === 'pt' ? `Capa ilustrada de ${project.name}` : `Illustrated cover for ${project.name}`;
   }
   if (project.coverSource) {
     return lang === 'pt'
@@ -47,26 +53,27 @@ export function renderProjectCard(project, lang) {
   const imgUrl = coverUrl(project.id, lang);
   const alt = coverAlt(project, lang);
   const allTechs = Array.from(new Set([...(project.tags || []), ...(project.cardTags || [])]));
+  const complementary =
+    project.group === 'academic' && !academicSemesters.some(({ projectId }) => projectId === project.id);
 
-  const media = project.coverSource
-    ? `<img alt="${escAttr(alt)}" src="${escAttr(imgUrl)}" width="1200" height="630" loading="lazy" decoding="async"/>`
-    : `<div class="cover-illustration"><img alt="${escAttr(alt)}" src="${escAttr(imgUrl)}" width="1200" height="630" loading="lazy" decoding="async"/></div>`;
+  const media =
+    project.coverSource || hasEditorialCover(project, lang)
+      ? `<img alt="${escAttr(alt)}" src="${escAttr(imgUrl)}" width="1200" height="630" loading="lazy" decoding="async"/>`
+      : `<div class="cover-illustration"><img alt="${escAttr(alt)}" src="${escAttr(imgUrl)}" width="1200" height="630" loading="lazy" decoding="async"/></div>`;
 
-  const cardLinks = [`<a href="${escAttr(href)}" data-case-link>${esc(t.projectsSection.viewProject)}</a>`];
-  if (project.links.repo) {
-    cardLinks.push(
-      `<a href="${escAttr(project.links.repo)}" rel="noopener noreferrer" target="_blank">${esc(t.projectsSection.sourceCode)}</a>`
-    );
-  }
-  if (project.links.live && project.links.liveLabel) {
-    cardLinks.push(
-      `<a href="${escAttr(project.links.live)}" rel="noopener noreferrer" target="_blank">${esc(project.links.liveLabel[lang])} ↗</a>`
-    );
-  }
+  const destinations = renderDestinationLinks(project, lang);
+  const destinationCopyForLang = destinationCopy[lang];
+  const cardLinks = [
+    destinations
+      ? `<a href="${escAttr(href)}" aria-label="${escAttr(t.projectsSection.coverAriaPrefix + project.name)}" data-open-destinations hidden>${esc(destinationCopyForLang.open)}</a>`
+      : '',
+    `<a href="${escAttr(href)}" data-case-link>${esc(destinationCopyForLang.case)}</a>`,
+    destinations
+  ].join('');
 
   return [
     `<article id="estudo-${escAttr(project.id)}" class="tile" data-category="${escAttr(project.category)}" data-techs="${escAttr(allTechs.join('|'))}" data-live-kind="${escAttr(project.links.liveKind || '')}">`,
-    `<a class="project-cover-link" href="${escAttr(href)}" aria-label="${escAttr(t.projectsSection.coverAriaPrefix + project.id)}" data-case-link>`,
+    `<a class="project-cover-link" href="${escAttr(href)}" aria-label="${escAttr(t.projectsSection.coverAriaPrefix + project.name)}" data-case-link${destinations ? ' data-open-destinations' : ''}>`,
     '<div class="visual project-cover uniform-cover">',
     `<div class="uniform-cover-heading"><span>${esc(project.name)}</span><small>${esc(loc.coverSubtitle)}</small></div>`,
     `<div class="uniform-cover-media">${media}</div>`,
@@ -74,11 +81,12 @@ export function renderProjectCard(project, lang) {
     '</a>',
     '<div class="tilebody">',
     loc.status ? `<div class="project-status">${esc(loc.status)}</div>` : '',
+    complementary ? `<div class="project-status">${esc(t.projectsSection.academicComplement)}</div>` : '',
     `<span class="tagline">${esc(loc.tagline)}</span>`,
     `<h3>${esc(project.name)}</h3>`,
     `<p>${esc(loc.summary)}</p>`,
     `<div class="tags">${project.cardTags.map((tag) => `<span>${esc(tagLabel(tag, lang))}</span>`).join('')}</div>`,
-    `<div class="tilelinks">${cardLinks.join('')}</div>`,
+    `<div class="tilelinks">${cardLinks}</div>`,
     '</div>',
     '</article>'
   ].join('');
@@ -86,6 +94,7 @@ export function renderProjectCard(project, lang) {
 
 export function renderHomePage(projects, lang) {
   const t = translations[lang];
+  const academic = academicLabels[lang];
   const res = siteConfig.resumes[lang];
   const total = projects.length;
 
@@ -121,15 +130,12 @@ export function renderHomePage(projects, lang) {
     `<p class="intro">${esc(t.hero.intro)}</p>`,
     '<div class="cta">',
     `<a class="btn main" href="#projetos">${esc(t.hero.ctaProjects)}</a>`,
-    `<a class="btn" download href="${escAttr(res.profile)}">${esc(t.hero.ctaProfile)}</a>`,
     `<a class="btn" download href="${escAttr(res.resume)}">${esc(t.hero.ctaResume)}</a>`,
-    `<a class="btn tonal" href="${escAttr(siteConfig.author.github)}" rel="noopener noreferrer" target="_blank">GitHub ↗</a>`,
-    `<a class="btn tonal" href="${escAttr(siteConfig.author.linkedin)}" rel="noopener noreferrer" target="_blank">LinkedIn ↗</a>`,
     '</div>',
     '</div>',
     '<figure class="hero-photo">',
     '<picture>',
-    '<source type="image/webp" srcset="/assets/profile/2-enzo-almeida-480.webp 480w, /assets/profile/1-enzo-almeida-840.webp 840w" sizes="(max-width:680px) 176px, 340px"/>',
+    '<source type="image/webp" srcset="/assets/profile/2-enzo-almeida-480.webp 480w, /assets/profile/1-enzo-almeida-840.webp 840w" sizes="(max-width:680px) 128px, (max-width:699px) 160px, (max-width:900px) 250px, 340px"/>',
     `<img alt="${escAttr(t.hero.photoAlt)}" width="840" height="1126" decoding="async" fetchpriority="high" src="/assets/profile/1-enzo-almeida-840.webp"/>`,
     '</picture>',
     '</figure>',
@@ -159,8 +165,8 @@ export function renderHomePage(projects, lang) {
     .map((group) => {
       const groupProjects = projects.filter((p) => p.group === group.id);
       return [
-        `<h3 class="group-title">${esc(group.title[lang])}</h3>`,
-        `<div class="grid">${groupProjects.map((p) => renderProjectCard(p, lang)).join('')}</div>`
+        `<h3 class="group-title" id="${escAttr(group.anchor)}">${esc(group.title[lang])}</h3>`,
+        `<div class="grid" data-project-group="${escAttr(group.id)}">${groupProjects.map((p) => renderProjectCard(p, lang)).join('')}</div>`
       ].join('');
     })
     .join('');
@@ -171,7 +177,15 @@ export function renderHomePage(projects, lang) {
     `<div class="eyebrow">${esc(t.projectsSection.eyebrow)}</div>`,
     `<h2>${esc(t.projectsSection.title)}</h2>`,
     `<p>${esc(t.projectsSection.description)}</p>`,
+    `<nav class="project-shortcuts" aria-label="${escAttr(t.projectsSection.groupNavigation)}">`,
+    ...projectGroups.map(
+      (group) =>
+        `<a class="btn tonal" href="${escAttr(t.homeUrl + '#' + group.anchor)}">${esc(group.title[lang])}</a>`
+    ),
+    `<a class="btn tonal" href="#cronologia-academica">${esc(academic.title)}</a>`,
+    '</nav>',
     '</div></div>',
+    renderFeaturedProjects(projects, lang),
     `<div class="project-controls" role="region" aria-label="${escAttr(t.projectsSection.controlsAria)}">`,
     '<div class="controls-top">',
     '<div class="search-wrap">',
@@ -193,6 +207,31 @@ export function renderHomePage(projects, lang) {
     `<h3>${esc(t.projectsSection.emptyTitle)}</h3>`,
     `<p>${esc(t.projectsSection.emptyDescription)}</p>`,
     `<button type="button" class="btn" data-clear-filters>${esc(t.projectsSection.clearFilters)}</button>`,
+    '</div>',
+    '</section>'
+  ].join('');
+
+  const academicHtml = [
+    '<section class="section wrap" id="cronologia-academica" aria-labelledby="academic-title">',
+    '<div class="experience">',
+    '<div>',
+    `<div class="eyebrow">${esc(academic.eyebrow)}</div>`,
+    `<h2 id="academic-title">${esc(academic.title)}</h2>`,
+    `<p>${esc(academic.note)}</p>`,
+    '</div>',
+    '<div class="academic-timeline" role="list">',
+    academicSemesters
+      .map((entry) => {
+        const project = projects.find((p) => p.id === entry.projectId);
+        const access = project
+          ? `<a class="btn tonal" href="${escAttr(t.casePrefix + project.id + '/')}" aria-label="${escAttr(academic.view + ': ' + project.name)}">${esc(academic.view)}</a>`
+          : entry.demoPath
+            ? `<a class="btn tonal" href="${escAttr(entry.demoPath)}" hreflang="pt-BR" aria-label="${escAttr(academic.demo + ': ' + entry.title[lang])}">${esc(academic.demo)}</a>`
+            : '';
+        return `<div class="step" role="listitem"><small>${esc(entry.period)}</small><h3>${esc(entry.title[lang])}</h3><p>${esc(entry.description[lang])}</p>${access}</div>`;
+      })
+      .join(''),
+    '</div>',
     '</div>',
     '</section>'
   ].join('');
@@ -221,8 +260,8 @@ export function renderHomePage(projects, lang) {
     .map((group) => {
       const buttons = group.items
         .map((tech) => {
-          const matching = projects.filter(
-            (p) => (p.tags || []).includes(tech) || (p.cardTags || []).includes(tech)
+          const matching = projects.filter((p) =>
+            hasTechnologyTag([...(p.tags || []), ...(p.cardTags || [])], tech)
           );
           const count = matching.length;
           const countWord = count === 1 ? t.skillsSection.projectSingular : t.skillsSection.projectPlural;
@@ -273,7 +312,7 @@ export function renderHomePage(projects, lang) {
     '</section>'
   ].join('');
 
-  const main = `<main id="conteudo">${heroHtml}\n${projectsHtml}\n${experienceHtml}\n${skillsHtml}\n${contactHtml}</main>`;
+  const main = `<main id="conteudo">${heroHtml}\n${projectsHtml}\n${academicHtml}\n${experienceHtml}\n${skillsHtml}\n${contactHtml}\n${renderProjectDestinationsDialog(lang)}</main>`;
   const footer = renderFooter({ lang });
 
   return renderDocument({ lang, head, header, main, footer });

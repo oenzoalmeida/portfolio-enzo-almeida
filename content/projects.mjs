@@ -1,7 +1,7 @@
-// Fonte unica de verdade dos 15 projetos do portfolio (PT-BR e EN).
+// Fonte unica de verdade dos projetos do portfolio (PT-BR e EN).
 // A partir deste modulo, o build gera:
 // - os cartoes da pagina inicial (/ e /en/);
-// - as 28 paginas individuais de estudos de caso (/projetos/<id>/ e /en/projetos/<id>/);
+// - as paginas individuais de estudos de caso (/projetos/<id>/ e /en/projetos/<id>/);
 // - as capas padronizadas 1200x630 e imagens Open Graph;
 // - o indice da busca global (Command Palette), projetos relacionados, sitemap.xml e llms.txt.
 //
@@ -14,7 +14,7 @@ export const projects = [
   {
     "id": "pentefino",
     "name": "PenteFino",
-    "group": "featured",
+    "group": "authorial",
     "category": "ia",
     "applicationCategory": "BusinessApplication",
     "accent": "#a78bfa",
@@ -291,7 +291,7 @@ export const projects = [
   {
     "id": "queueflow",
     "name": "QueueDesk",
-    "group": "featured",
+    "group": "authorial",
     "category": "backend",
     "applicationCategory": "BusinessApplication",
     "accent": "#34d399",
@@ -315,11 +315,12 @@ export const projects = [
       "React"
     ],
     "tags": [
-      "Java",
+      "Java 21",
       "Spring Boot",
       "WebSocket",
       "React",
-      "PostgreSQL"
+      "PostgreSQL",
+      "Flyway"
     ],
     "pt": {
       "coverSubtitle": "Atendimento em tempo real",
@@ -617,7 +618,7 @@ export const projects = [
   {
     "id": "conferevision",
     "name": "ConfereVision",
-    "group": "featured",
+    "group": "academic",
     "category": "ia",
     "applicationCategory": "UtilitiesApplication",
     "accent": "#22d3ee",
@@ -650,11 +651,11 @@ export const projects = [
     "pt": {
       "coverSubtitle": "Conferência visual",
       "status": null,
-      "tagline": "Visão computacional aplicada",
+      "tagline": "Projeto acadêmico · Processamento de Imagens",
       "summary": "Conferência de kits por imagem e vídeo, comparando objetos detectados com quantidades esperadas.",
       "metaDesc": "Conferência de kits por imagem e vídeo, comparando objetos detectados com quantidades esperadas.",
       "ogDesc": "Conferência de kits por imagem e vídeo, comparando objetos detectados com quantidades esperadas.",
-      "eyebrow": "IA & visão computacional · ESTUDO DE CASO",
+      "eyebrow": "PROJETO ACADÊMICO · PROCESSAMENTO DE IMAGENS · UNIP 2026/2",
       "lead": "Conferência de kits por imagem e vídeo, comparando objetos detectados com quantidades esperadas.",
       "sections": [
         {
@@ -787,11 +788,11 @@ export const projects = [
     "en": {
       "coverSubtitle": "Visual inspection",
       "status": null,
-      "tagline": "Applied computer vision",
+      "tagline": "Academic project · Image Processing",
       "summary": "Kit verification from images and video, comparing detected objects with expected quantities.",
       "metaDesc": "Kit verification from images and video, comparing detected objects with expected quantities.",
       "ogDesc": "Kit verification from images and video, comparing detected objects with expected quantities.",
-      "eyebrow": "AI & computer vision · CASE STUDY",
+      "eyebrow": "ACADEMIC PROJECT · IMAGE PROCESSING · UNIP 2026/2",
       "lead": "Kit verification from images and video, comparing detected objects with expected quantities.",
       "sections": [
         {
@@ -925,7 +926,7 @@ export const projects = [
   {
     "id": "syncflow",
     "name": "JobRelay",
-    "group": "featured",
+    "group": "authorial",
     "category": "web",
     "applicationCategory": "BusinessApplication",
     "accent": "#f59e0b",
@@ -1245,7 +1246,7 @@ export const projects = [
   {
     "id": "ledgerflow",
     "name": "LedgerFlow",
-    "group": "featured",
+    "group": "authorial",
     "category": "backend",
     "applicationCategory": "BusinessApplication",
     "accent": "#38bdf8",
@@ -1573,7 +1574,7 @@ export const projects = [
   {
     "id": "autociclo",
     "name": "AutoCiclo",
-    "group": "featured",
+    "group": "personal",
     "category": "web",
     "applicationCategory": "LifestyleApplication",
     "accent": "#f97316",
@@ -1890,7 +1891,7 @@ export const projects = [
   {
     "id": "mountrack",
     "name": "MounTrack",
-    "group": "complementary",
+    "group": "personal",
     "category": "web",
     "applicationCategory": "LifestyleApplication",
     "accent": "#34d399",
@@ -2155,7 +2156,7 @@ export const projects = [
   {
     "id": "dona-joana",
     "name": "Dona Joana Marmitaria",
-    "group": "complementary",
+    "group": "personal",
     "category": "web",
     "applicationCategory": "BusinessApplication",
     "accent": "#a3e635",
@@ -2218,7 +2219,7 @@ export const projects = [
           "items": [
             "Catálogo de refeições, seleção de itens e carrinho.",
             "Checkout e acompanhamento de pedidos.",
-            "Integração de pagamento Pix e comunicação transacional, conforme documentação do projeto."
+            "Fila de preparo na cozinha e atualização do status do pedido."
           ]
         },
         {
@@ -2250,16 +2251,16 @@ export const projects = [
       ],
       "hasAsideCover": true,
       "caseStudy": {
-        "ctx": "Uma marmitaria local precisava receber pedidos e cobrar por Pix sem conferir comprovantes manualmente. O app cobre catálogo, carrinho, checkout com Pix dinâmico e acompanhamento do pedido.",
+        "ctx": "A marmitaria usa o sistema para receber pedidos pelo catálogo e carrinho, organizar o preparo na cozinha e permitir o acompanhamento. No Pix direto, a loja confirma o pagamento. A confirmação automática foi testada em homologação e não está ativa no fluxo descrito.",
         "flow": [
           "Catálogo",
           "Carrinho",
-          "Checkout com Pix dinâmico (Asaas)",
-          "Confirmação",
+          "Envio do pedido",
+          "Fila de preparo na cozinha",
           "Acompanhamento do pedido"
         ],
         "rules": [
-          "Pix gerado pela integração com o Asaas no checkout.",
+          "No Pix direto, a equipe confere o pagamento antes de confirmar.",
           "Dados do negócio só saem da API com autenticação."
         ],
         "challenges": [
@@ -2269,7 +2270,7 @@ export const projects = [
           ],
           [
             "Manter segredos fora do código.",
-            "Credenciais do Asaas, JWT, Resend e MongoDB lidas apenas de variáveis de ambiente."
+            "Credenciais são configuradas fora do código."
           ]
         ],
         "security": [
@@ -2277,10 +2278,10 @@ export const projects = [
           "A API não expõe dados do negócio sem autenticação."
         ],
         "tests": [
-          "Suíte pytest no backend com 18 arquivos test_*.py: pagamento Pix com mock do Asaas, segurança, CORS, backup, área de entrega, pedidos, cardápio e painel. Existência confirmada pela listagem do repositório; os testes não foram executados nesta auditoria."
+          "A documentação do projeto lista testes do backend para pedidos, cardápio, painel e pagamentos simulados. A confirmação automática foi validada apenas em homologação, sem cobrança real."
         ],
         "learn": [
-          "Pagamento por Pix dinâmico exige tratar o ciclo do pedido, não só gerar o código.",
+          "Testar confirmação automática exige verificar quando o pedido pode entrar na fila da cozinha.",
           "Documentar o produto (PRD e pacotes) ajudou a manter o escopo do app."
         ],
         "status": "Projeto complementar com código privado: aplicação Expo e React Native, API FastAPI e MongoDB. Os dados do negócio não são divulgados.",
@@ -2330,7 +2331,7 @@ export const projects = [
           "items": [
             "Meal catalog, item selection and shopping cart.",
             "Checkout and order tracking.",
-            "Pix payment integration and transactional communication, as documented by the project."
+            "Kitchen preparation queue and order status updates."
           ]
         },
         {
@@ -2362,16 +2363,16 @@ export const projects = [
       ],
       "hasAsideCover": true,
       "caseStudy": {
-        "ctx": "A local lunchbox shop needed to take orders and charge by Pix without checking receipts by hand. The app covers catalog, cart, dynamic Pix checkout and order tracking.",
+        "ctx": "The shop uses the system to receive orders through the catalog and cart, organize kitchen preparation, and let customers track orders. Staff confirm direct Pix payments. Automatic confirmation was tested in a sandbox and is not active in the workflow described here.",
         "flow": [
           "Catalog",
           "Cart",
-          "Dynamic Pix checkout (Asaas)",
-          "Confirmation",
+          "Order submission",
+          "Kitchen preparation queue",
           "Order tracking"
         ],
         "rules": [
-          "Pix is generated through the Asaas integration at checkout.",
+          "For direct Pix payments, staff check the payment before confirming it.",
           "Business data leaves the API only with authentication."
         ],
         "challenges": [
@@ -2381,7 +2382,7 @@ export const projects = [
           ],
           [
             "Keeping secrets out of the code.",
-            "Asaas, JWT, Resend and MongoDB credentials are read only from environment variables."
+            "Credentials are configured outside the code."
           ]
         ],
         "security": [
@@ -2389,10 +2390,10 @@ export const projects = [
           "The API does not expose business data without authentication."
         ],
         "tests": [
-          "Backend pytest suite with 18 test_*.py files: Pix payment against an Asaas mock, security, CORS, backup, delivery area, orders, menu and dashboard. Existence confirmed from the repository file listing; the tests were not run in this audit."
+          "The project documentation lists backend tests for orders, the menu, the dashboard, and simulated payments. Automatic confirmation was validated only in a sandbox, with no real charge."
         ],
         "learn": [
-          "Dynamic Pix payment requires handling the order lifecycle, not just generating the code.",
+          "Testing automatic confirmation requires checking when an order may enter the kitchen queue.",
           "Product documentation (PRD and packages) helped keep the app's scope."
         ],
         "status": "Complementary project with private code: Expo and React Native app, FastAPI API and MongoDB. Business data is not disclosed.",
@@ -2408,7 +2409,7 @@ export const projects = [
   {
     "id": "cofre",
     "name": "Cofre",
-    "group": "complementary",
+    "group": "personal",
     "category": "web",
     "applicationCategory": "SecurityApplication",
     "accent": "#60a5fa",
@@ -2669,7 +2670,7 @@ export const projects = [
   {
     "id": "taskflow",
     "name": "NexoPlan",
-    "group": "complementary",
+    "group": "authorial",
     "category": "web",
     "applicationCategory": "ProductivityApplication",
     "accent": "#f87171",
@@ -2966,7 +2967,7 @@ export const projects = [
   {
     "id": "devjourney",
     "name": "DevJourney",
-    "group": "complementary",
+    "group": "authorial",
     "category": "web",
     "applicationCategory": "EducationalApplication",
     "accent": "#fbbf24",
@@ -3284,7 +3285,7 @@ export const projects = [
   {
     "id": "routelab",
     "name": "RouteLab",
-    "group": "complementary",
+    "group": "authorial",
     "category": "web",
     "applicationCategory": "EducationalApplication",
     "accent": "#a3e635",
@@ -4435,6 +4436,223 @@ export const projects = [
           "Available",
           "Available",
           "Completed"
+        ]
+      }
+    }
+  },
+  {
+    "id": "tls-lab",
+    "name": "TLS Lab",
+    "group": "academic",
+    "category": "backend",
+    "applicationCategory": "EducationalApplication",
+    "accent": "#a3e6c8",
+    "isPrivate": true,
+    "hasCompactAccess": false,
+    "appAccess": false,
+    "links": {
+      "repo": null,
+      "live": null,
+      "liveLabel": null
+    },
+    "cardTags": [
+      "Python",
+      "HTTP",
+      "TLS"
+    ],
+    "tags": [
+      "Python",
+      "OpenSSL",
+      "HTTP",
+      "TLS"
+    ],
+    "pt": {
+      "coverSubtitle": "Segurança em redes",
+      "status": "Validação local",
+      "tagline": "Segurança em redes",
+      "summary": "Uma comparação entre HTTP e HTTPS para mostrar o que a criptografia protege durante a comunicação.",
+      "metaDesc": "Uma comparação entre HTTP e HTTPS para mostrar o que a criptografia protege durante a comunicação.",
+      "ogDesc": "Uma comparação entre HTTP e HTTPS para mostrar o que a criptografia protege durante a comunicação.",
+      "eyebrow": "PROJETO ACADÊMICO · SEGURANÇA EM REDES · UNIP 2026/1",
+      "lead": "Uma comparação entre HTTP e HTTPS para mostrar o que a criptografia protege durante a comunicação.",
+      "sections": [
+        {
+          "heading": "A pergunta",
+          "paragraphs": [
+            "Ao abrir uma página, quem observa o tráfego consegue ler o que foi enviado? O TLS Lab responde com a mesma página transmitida por HTTP e HTTPS, usando apenas uma mensagem fictícia."
+          ]
+        },
+        {
+          "heading": "O que o teste mostrou",
+          "paragraphs": [
+            "Em HTTP, o texto fictício aparece legível. Em HTTPS, não aparece em claro nos registros TLS. O cliente que valida o certificado recebe a mesma resposta depois de decifrá-la."
+          ]
+        },
+        {
+          "heading": "Principais funcionalidades",
+          "items": [
+            "Exibir a mesma página de teste em HTTP e HTTPS.",
+            "Comparar o marcador no conteúdo em claro e nos registros cifrados."
+          ]
+        },
+        {
+          "heading": "Arquitetura",
+          "paragraphs": [
+            "Servidor Python em duas portas. O cliente verifica o certificado antes de receber a resposta HTTPS."
+          ],
+          "flow": [
+            "Gerar a mesma resposta",
+            "Comparar HTTP e TLS 1.3",
+            "Verificar a resposta no cliente"
+          ]
+        },
+        {
+          "heading": "Como foi verificado",
+          "paragraphs": [
+            "O servidor Python entregou a mesma página pelos dois protocolos. O OpenSSL negociou TLS 1.3 em memória para comparar os bytes. Quatro testes locais passaram, incluindo a rejeição de um certificado sem confiança ou com identidade incorreta."
+          ]
+        },
+        {
+          "heading": "O que falta validar",
+          "paragraphs": [
+            "O laboratório roda localmente. A captura entre duas máquinas isoladas com Kali e Wireshark está prevista, mas ainda não foi realizada. O estudo de caso não executa o laboratório online."
+          ]
+        }
+      ],
+      "evidence": {
+        "items": [
+          "Quatro testes passaram: escopo de escuta, HTTP e HTTPS, identidade do certificado e comparação dos bytes TLS."
+        ]
+      },
+      "screenshots": [],
+      "asideBlocks": [],
+      "hasAsideCover": false,
+      "caseStudy": {
+        "ctx": "Ao abrir uma página, quem observa o tráfego consegue ler o que foi enviado? O TLS Lab responde com a mesma página transmitida por HTTP e HTTPS, usando apenas uma mensagem fictícia.",
+        "flow": [
+          "Gerar a mesma resposta",
+          "Comparar HTTP e TLS 1.3",
+          "Verificar a resposta no cliente"
+        ],
+        "rules": [
+          "Somente dados fictícios e infraestrutura própria."
+        ],
+        "challenges": [
+          [
+            "Isolar o efeito da criptografia.",
+            "A página e o marcador são idênticos nos dois protocolos."
+          ]
+        ],
+        "security": [
+          "O teste não usa sistemas externos nem dados pessoais."
+        ],
+        "tests": [
+          "Quatro testes passaram: escopo de escuta, HTTP e HTTPS, identidade do certificado e comparação dos bytes TLS."
+        ],
+        "learn": [
+          "O TLS protege o conteúdo em trânsito, mas não apaga metadados como endereços e portas."
+        ],
+        "status": "O laboratório roda localmente. A captura entre duas máquinas isoladas com Kali e Wireshark está prevista, mas ainda não foi realizada. O estudo de caso não executa o laboratório online.",
+        "avail": [
+          "Estudo de caso público",
+          "Sem laboratório online",
+          "Disponível",
+          "Protótipo validado localmente"
+        ]
+      }
+    },
+    "en": {
+      "coverSubtitle": "Network security",
+      "status": "Locally tested",
+      "tagline": "Network security",
+      "summary": "A comparison of HTTP and HTTPS that shows what encryption protects in transit.",
+      "metaDesc": "A comparison of HTTP and HTTPS that shows what encryption protects in transit.",
+      "ogDesc": "A comparison of HTTP and HTTPS that shows what encryption protects in transit.",
+      "eyebrow": "ACADEMIC PROJECT · NETWORK SECURITY · UNIP 2026/1",
+      "lead": "A comparison of HTTP and HTTPS that shows what encryption protects in transit.",
+      "sections": [
+        {
+          "heading": "The question",
+          "paragraphs": [
+            "Can someone observing traffic read a page as it travels? TLS Lab answers by sending the same page over HTTP and HTTPS using a dummy message."
+          ]
+        },
+        {
+          "heading": "What the test showed",
+          "paragraphs": [
+            "The dummy text is readable over HTTP. It does not appear in plaintext in the TLS records. The client that validates the certificate gets the same response after decoding it."
+          ]
+        },
+        {
+          "heading": "Main features",
+          "items": [
+            "Serve the same test page over HTTP and HTTPS.",
+            "Compare the marker in plaintext and encrypted records."
+          ]
+        },
+        {
+          "heading": "Architecture",
+          "paragraphs": [
+            "A Python server listens on two ports. The client checks the certificate before receiving the HTTPS response."
+          ],
+          "flow": [
+            "Generate the same response",
+            "Compare HTTP and TLS 1.3",
+            "Verify the response in the client"
+          ]
+        },
+        {
+          "heading": "How it was verified",
+          "paragraphs": [
+            "The Python server served the same page over both protocols. OpenSSL negotiated TLS 1.3 in memory so the bytes could be compared. Four local tests passed, including rejection of untrusted and wrong-identity certificates."
+          ]
+        },
+        {
+          "heading": "What remains to be tested",
+          "paragraphs": [
+            "The lab runs locally. Packet capture between two isolated machines with Kali and Wireshark is planned but has not been performed. This case study does not run the lab online."
+          ]
+        }
+      ],
+      "evidence": {
+        "items": [
+          "Four tests passed: bind scope, HTTP and HTTPS, certificate identity, and comparison of TLS bytes."
+        ]
+      },
+      "screenshots": [],
+      "asideBlocks": [],
+      "hasAsideCover": false,
+      "caseStudy": {
+        "ctx": "Can someone observing traffic read a page as it travels? TLS Lab answers by sending the same page over HTTP and HTTPS using a dummy message.",
+        "flow": [
+          "Generate the same response",
+          "Compare HTTP and TLS 1.3",
+          "Verify the response in the client"
+        ],
+        "rules": [
+          "Only dummy data and infrastructure under the operator’s control."
+        ],
+        "challenges": [
+          [
+            "Isolate the effect of encryption.",
+            "Both protocols use the same page and marker."
+          ]
+        ],
+        "security": [
+          "The test uses no external systems or personal data."
+        ],
+        "tests": [
+          "Four tests passed: bind scope, HTTP and HTTPS, certificate identity, and comparison of TLS bytes."
+        ],
+        "learn": [
+          "TLS protects the content in transit, but not metadata such as addresses and ports."
+        ],
+        "status": "The lab runs locally. Packet capture between two isolated machines with Kali and Wireshark is planned but has not been performed. This case study does not run the lab online.",
+        "avail": [
+          "Public case study",
+          "No online lab",
+          "Available",
+          "Locally tested prototype"
         ]
       }
     }

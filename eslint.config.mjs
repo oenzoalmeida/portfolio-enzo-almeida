@@ -40,6 +40,7 @@ export default [
       globals: {
         ...globals.browser,
         normalizeText: 'readonly',
+        hasTechnologyTag: 'readonly',
         createInitialFilterState: 'readonly',
         hasActiveFilters: 'readonly',
         matchesProject: 'readonly',
@@ -53,7 +54,7 @@ export default [
         'error',
         {
           varsIgnorePattern:
-            '^init(?:Navigation|ProjectFilters|CommandPalette|Lightbox|VisualEffects)$',
+            '^init(?:Navigation|ProjectFilters|CommandPalette|Lightbox|VisualEffects|ProjectDestinations)$',
           argsIgnorePattern: '^_'
         }
       ],

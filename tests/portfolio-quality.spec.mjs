@@ -16,15 +16,16 @@ const ids = [
   'routelab',
   'sistema-estoque',
   'consumo-energia',
-  'calculadora-python'
+  'calculadora-python',
+  'tls-lab'
 ];
-const privateIds = ['pentefino', 'mountrack', 'dona-joana', 'cofre'];
+const privateIds = ['pentefino', 'mountrack', 'dona-joana', 'cofre', 'tls-lab'];
 
 for (const prefix of ['', '/en']) {
   test('uniform cover frames ' + prefix, async ({ page }) => {
     await page.goto(prefix + '/');
     const covers = page.locator('#projetos .uniform-cover');
-    await expect(covers).toHaveCount(15);
+    await expect(covers).toHaveCount(16);
     for (const cover of await covers.all()) {
       await cover.scrollIntoViewIfNeeded();
       await expect(cover.locator('.uniform-cover-heading')).toBeAttached();
@@ -55,7 +56,7 @@ for (const prefix of ['', '/en']) {
         await cover.locator('.uniform-cover-heading').innerText()
       ).toMatchObject({ ok: true });
     }
-    await expect(covers.locator('img')).toHaveCount(15);
+    await expect(covers.locator('img')).toHaveCount(16);
     await expect(covers.locator('.cover-illustration')).toHaveCount(0);
   });
 
