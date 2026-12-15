@@ -2219,7 +2219,7 @@ export const projects = [
           "items": [
             "Catálogo de refeições, seleção de itens e carrinho.",
             "Checkout e acompanhamento de pedidos.",
-            "Integração de pagamento Pix e comunicação transacional, conforme documentação do projeto."
+            "Fila de preparo na cozinha e atualização do status do pedido."
           ]
         },
         {
@@ -2251,16 +2251,16 @@ export const projects = [
       ],
       "hasAsideCover": true,
       "caseStudy": {
-        "ctx": "Uma marmitaria local precisava receber pedidos e cobrar por Pix sem conferir comprovantes manualmente. O app cobre catálogo, carrinho, checkout com Pix dinâmico e acompanhamento do pedido.",
+        "ctx": "A marmitaria usa o sistema para receber pedidos pelo catálogo e carrinho, organizar o preparo na cozinha e permitir o acompanhamento. No Pix direto, a loja confirma o pagamento. A confirmação automática foi testada em homologação e não está ativa no fluxo descrito.",
         "flow": [
           "Catálogo",
           "Carrinho",
-          "Checkout com Pix dinâmico (Asaas)",
-          "Confirmação",
+          "Envio do pedido",
+          "Fila de preparo na cozinha",
           "Acompanhamento do pedido"
         ],
         "rules": [
-          "Pix gerado pela integração com o Asaas no checkout.",
+          "No Pix direto, a equipe confere o pagamento antes de confirmar.",
           "Dados do negócio só saem da API com autenticação."
         ],
         "challenges": [
@@ -2270,7 +2270,7 @@ export const projects = [
           ],
           [
             "Manter segredos fora do código.",
-            "Credenciais do Asaas, JWT, Resend e MongoDB lidas apenas de variáveis de ambiente."
+            "Credenciais são configuradas fora do código."
           ]
         ],
         "security": [
@@ -2278,10 +2278,10 @@ export const projects = [
           "A API não expõe dados do negócio sem autenticação."
         ],
         "tests": [
-          "Suíte pytest no backend com 18 arquivos test_*.py: pagamento Pix com mock do Asaas, segurança, CORS, backup, área de entrega, pedidos, cardápio e painel. Existência confirmada pela listagem do repositório; os testes não foram executados nesta auditoria."
+          "A documentação do projeto lista testes do backend para pedidos, cardápio, painel e pagamentos simulados. A confirmação automática foi validada apenas em homologação, sem cobrança real."
         ],
         "learn": [
-          "Pagamento por Pix dinâmico exige tratar o ciclo do pedido, não só gerar o código.",
+          "Testar confirmação automática exige verificar quando o pedido pode entrar na fila da cozinha.",
           "Documentar o produto (PRD e pacotes) ajudou a manter o escopo do app."
         ],
         "status": "Projeto complementar com código privado: aplicação Expo e React Native, API FastAPI e MongoDB. Os dados do negócio não são divulgados.",
@@ -2331,7 +2331,7 @@ export const projects = [
           "items": [
             "Meal catalog, item selection and shopping cart.",
             "Checkout and order tracking.",
-            "Pix payment integration and transactional communication, as documented by the project."
+            "Kitchen preparation queue and order status updates."
           ]
         },
         {
@@ -2363,16 +2363,16 @@ export const projects = [
       ],
       "hasAsideCover": true,
       "caseStudy": {
-        "ctx": "A local lunchbox shop needed to take orders and charge by Pix without checking receipts by hand. The app covers catalog, cart, dynamic Pix checkout and order tracking.",
+        "ctx": "The shop uses the system to receive orders through the catalog and cart, organize kitchen preparation, and let customers track orders. Staff confirm direct Pix payments. Automatic confirmation was tested in a sandbox and is not active in the workflow described here.",
         "flow": [
           "Catalog",
           "Cart",
-          "Dynamic Pix checkout (Asaas)",
-          "Confirmation",
+          "Order submission",
+          "Kitchen preparation queue",
           "Order tracking"
         ],
         "rules": [
-          "Pix is generated through the Asaas integration at checkout.",
+          "For direct Pix payments, staff check the payment before confirming it.",
           "Business data leaves the API only with authentication."
         ],
         "challenges": [
@@ -2382,7 +2382,7 @@ export const projects = [
           ],
           [
             "Keeping secrets out of the code.",
-            "Asaas, JWT, Resend and MongoDB credentials are read only from environment variables."
+            "Credentials are configured outside the code."
           ]
         ],
         "security": [
@@ -2390,10 +2390,10 @@ export const projects = [
           "The API does not expose business data without authentication."
         ],
         "tests": [
-          "Backend pytest suite with 18 test_*.py files: Pix payment against an Asaas mock, security, CORS, backup, delivery area, orders, menu and dashboard. Existence confirmed from the repository file listing; the tests were not run in this audit."
+          "The project documentation lists backend tests for orders, the menu, the dashboard, and simulated payments. Automatic confirmation was validated only in a sandbox, with no real charge."
         ],
         "learn": [
-          "Dynamic Pix payment requires handling the order lifecycle, not just generating the code.",
+          "Testing automatic confirmation requires checking when an order may enter the kitchen queue.",
           "Product documentation (PRD and packages) helped keep the app's scope."
         ],
         "status": "Complementary project with private code: Expo and React Native app, FastAPI API and MongoDB. Business data is not disclosed.",

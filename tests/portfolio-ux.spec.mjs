@@ -99,6 +99,7 @@ for (const lang of ['pt', 'en']) {
       await page.locator('[data-filter-category="backend"]').click();
       await expect(page.locator('#results-count')).toContainText('3');
       await page.locator('#estudo-queueflow .project-cover-link').click();
+      await page.getByRole('dialog', { name: 'QueueDesk' }).locator('[data-destination-case]').click();
       await expect(page).toHaveURL(new RegExp(caseUrl + '$'));
 
       const backLink = page.locator('.case-back-actions a.back');

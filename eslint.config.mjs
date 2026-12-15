@@ -54,7 +54,7 @@ export default [
         'error',
         {
           varsIgnorePattern:
-            '^init(?:Navigation|ProjectFilters|CommandPalette|Lightbox|VisualEffects)$',
+            '^init(?:Navigation|ProjectFilters|CommandPalette|Lightbox|VisualEffects|ProjectDestinations)$',
           argsIgnorePattern: '^_'
         }
       ],
