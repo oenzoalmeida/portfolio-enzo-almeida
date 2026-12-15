@@ -4488,6 +4488,24 @@ export const projects = [
           ]
         },
         {
+          "heading": "Principais funcionalidades",
+          "items": [
+            "Exibir a mesma página de teste em HTTP e HTTPS.",
+            "Comparar o marcador no conteúdo em claro e nos registros cifrados."
+          ]
+        },
+        {
+          "heading": "Arquitetura",
+          "paragraphs": [
+            "Servidor Python em duas portas. O cliente verifica o certificado antes de receber a resposta HTTPS."
+          ],
+          "flow": [
+            "Gerar a mesma resposta",
+            "Comparar HTTP e TLS 1.3",
+            "Verificar a resposta no cliente"
+          ]
+        },
+        {
           "heading": "Como foi verificado",
           "paragraphs": [
             "O servidor Python entregou a mesma página pelos dois protocolos. O OpenSSL negociou TLS 1.3 em memória para comparar os bytes. Quatro testes locais passaram, incluindo a rejeição de um certificado sem confiança ou com identidade incorreta."
@@ -4562,6 +4580,24 @@ export const projects = [
           "heading": "What the test showed",
           "paragraphs": [
             "The dummy text is readable over HTTP. It does not appear in plaintext in the TLS records. The client that validates the certificate gets the same response after decoding it."
+          ]
+        },
+        {
+          "heading": "Main features",
+          "items": [
+            "Serve the same test page over HTTP and HTTPS.",
+            "Compare the marker in plaintext and encrypted records."
+          ]
+        },
+        {
+          "heading": "Architecture",
+          "paragraphs": [
+            "A Python server listens on two ports. The client checks the certificate before receiving the HTTPS response."
+          ],
+          "flow": [
+            "Generate the same response",
+            "Compare HTTP and TLS 1.3",
+            "Verify the response in the client"
           ]
         },
         {
