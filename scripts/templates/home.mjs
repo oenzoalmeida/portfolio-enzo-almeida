@@ -207,7 +207,7 @@ export function renderHomePage(projects, lang) {
     `<h2 id="academic-title">${esc(academic.title)}</h2>`,
     `<p>${esc(academic.note)}</p>`,
     '</div>',
-    '<div class="timeline" role="list">',
+    '<div class="academic-timeline" role="list">',
     academicSemesters
       .map((entry) => {
         const project = projects.find((p) => p.id === entry.projectId);

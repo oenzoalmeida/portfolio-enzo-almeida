@@ -23,6 +23,8 @@ test('both home pages have six timeline entries and six links without moving pro
     const page = renderHomePage(projects, lang);
     const section = page.match(/<section[^>]*id="cronologia-academica"[^>]*>.*?<\/section>/s)?.[0];
     assert.ok(section);
+    assert.match(section, /class="academic-timeline"/);
+    assert.equal([...page.matchAll(/class="timeline"/g)].length, 1);
     assert.equal([...section.matchAll(/role="listitem"/g)].length, 6);
     assert.equal([...section.matchAll(/href="/g)].length, 6);
     assert.equal([...page.matchAll(/class="project-cover-link"/g)].length, projects.length);
