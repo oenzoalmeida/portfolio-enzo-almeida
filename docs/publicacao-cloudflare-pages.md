@@ -10,6 +10,12 @@ O site é publicado em https://portfolio-enzo-almeida.pages.dev (projeto Pages `
 
 Pull requests e forks nunca recebem o token: ele só é lido no fluxo que roda pela branch padrão depois de um CI verde.
 
+## Cabeçalhos de resposta
+
+O build gera `dist/_headers` a partir das regras globais de segurança e do `noindex` do Style Guide em `vercel.json`. O arquivo é interpretado pelo [Cloudflare Pages para respostas estáticas](https://developers.cloudflare.com/pages/configuration/headers/). O cache do Cloudflare e as regras de publicação da Vercel não são alterados. Não edite `dist/_headers` diretamente.
+
+Depois de uma publicação autorizada, use requisições GET para conferir os cabeçalhos na home PT/EN, em um estudo de caso, em uma demo estática e em `/style-guide/`. O último deve enviar também `X-Robots-Tag: noindex, nofollow`. Para conferir localmente no runtime do Pages, primeiro gere o build e depois rode `npx wrangler@4 pages dev dist --ip 127.0.0.1`. Esse comando não publica.
+
 ## Reverter
 
 - Rápido: no painel Cloudflare, Workers e Pages, projeto `portfolio-enzo-almeida`, Deployments, escolha uma publicação boa anterior e use Rollback.
