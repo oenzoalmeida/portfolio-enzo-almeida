@@ -1,6 +1,6 @@
 # Portfólio de Enzo Almeida
 
-Site de apresentação profissional de Enzo Almeida, desenvolvedor de software júnior na Zé Registra e estudante de Ciência da Computação (UNIP). Reúne 15 estudos de caso de projetos pessoais e acadêmicos em português (`pt-BR`) e inglês (`en`), 12 páginas compactas de acesso (`/acesso/`), currículos nos dois idiomas e arquitetura estática sem frameworks de runtime.
+Site de apresentação profissional de Enzo Almeida, desenvolvedor de software júnior na Zé Registra e estudante de Ciência da Computação (UNIP). Reúne 16 estudos de caso de projetos pessoais e acadêmicos em português (`pt-BR`) e inglês (`en`), 12 páginas compactas de acesso (`/acesso/`), currículos nos dois idiomas e arquitetura estática sem frameworks de runtime.
 
 Produção: https://portfolio-enzo-almeida.pages.dev/
 
@@ -8,10 +8,10 @@ Produção: https://portfolio-enzo-almeida.pages.dev/
 
 O projeto preserva HTML, CSS e JavaScript estáticos no navegador (zero dependências de runtime) com geração determinística em Node.js ESM:
 
-- `content/projects.mjs`: fonte única de verdade dos 15 projetos (metadados, links, stack, estudos de caso PT-BR e EN, capturas e fronteiras de privacidade).
+- `content/projects.mjs`: fonte única de verdade dos 16 projetos (metadados, links, stack, estudos de caso PT-BR e EN, capturas e fronteiras de privacidade).
 - `content/site.mjs`: identidade profissional, experiência, competências técnicas com evidências práticas e dicionário de traduções PT-BR/EN.
 - `content/schema.mjs`: validação automatizada de schema, paridade bilíngue, regras editoriais e privacidade.
-- `scripts/templates/`: templates reutilizáveis para home (`/` e `/en/`), estudos de caso (28 páginas), página `404.html`, Style Guide interno (`/style-guide/`, `noindex`) e feeds (`sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, `assets/search-index.json`).
+- `scripts/templates/`: templates reutilizáveis para home (`/` e `/en/`), estudos de caso em português e inglês, página `404.html`, Style Guide interno (`/style-guide/`, `noindex`) e feeds (`sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, `assets/search-index.json`).
 - `assets/css/` (`01-tokens.css` a `08-responsive.css`) e `assets/acesso.css`: design system modular consolidado em `assets/site.css` no build.
 - `assets/js/core/` e `assets/js/modules/`: lógica pura testável (filtros, busca global e projetos relacionados) separada da camada de DOM (navegação, Command Palette `Ctrl+K`, Lightbox de capturas e efeitos visuais `#221`), consolidada em `assets/site.js`.
 
@@ -32,7 +32,7 @@ Acesse http://127.0.0.1:8000 (ou http://127.0.0.1:8000/style-guide/ para o catá
 
 ### Principais comandos
 
-- `npm run build`: valida dados, gera bundles CSS/JS, gera as páginas HTML, `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, `search-index.json`, 14 imagens OG e 28 capas 1200x630 em `dist/`.
+- `npm run build`: valida dados, gera bundles CSS/JS, gera as páginas HTML, `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, `search-index.json`, imagens OG e capas 1200x630 em `dist/`.
 - `npm run validate`: valida schema, paridade PT/EN, semântica HTML, CSS, links internos, SEO/JSON-LD, CSP estrita, privacidade, 404, Style Guide, PDFs e páginas `/acesso/`.
 - `npm run lint`: executa ESLint nos módulos de conteúdo, scripts, JavaScript e testes.
 - `npm run format:check`: verifica formatação com Prettier.
