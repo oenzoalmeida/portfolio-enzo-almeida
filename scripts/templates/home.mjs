@@ -48,7 +48,7 @@ export function renderProjectCard(project, lang) {
   const alt = coverAlt(project, lang);
   const allTechs = Array.from(new Set([...(project.tags || []), ...(project.cardTags || [])]));
 
-  const media = project.coverSource
+  const media = project.coverSource || hasEditorialCover(project, lang)
     ? `<img alt="${escAttr(alt)}" src="${escAttr(imgUrl)}" width="1200" height="630" loading="lazy" decoding="async"/>`
     : `<div class="cover-illustration"><img alt="${escAttr(alt)}" src="${escAttr(imgUrl)}" width="1200" height="630" loading="lazy" decoding="async"/></div>`;
 
