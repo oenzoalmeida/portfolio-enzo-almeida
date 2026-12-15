@@ -33,14 +33,17 @@ export const siteConfig = {
 export const projectGroups = [
   {
     id: 'authorial',
+    anchor: 'projetos-autorais',
     title: { pt: 'Projetos autorais', en: 'Independent projects' }
   },
   {
     id: 'personal',
+    anchor: 'uso-pessoal-familiar',
     title: { pt: 'Uso pessoal e familiar', en: 'Personal and family projects' }
   },
   {
     id: 'academic',
+    anchor: 'faculdade',
     title: { pt: 'Faculdade', en: 'Academic projects' }
   }
 ];
@@ -181,19 +184,18 @@ export const translations = {
     },
     hero: {
       eyebrow: 'Ribeirão Preto, SP',
-      role: 'Desenvolvedor Full Stack',
-      lead: 'Desenvolvo sistemas web e APIs, com foco em backend, integração de sistemas e aplicações que resolvem necessidades operacionais.',
-      intro:
-        'Atuo na Zé Registra como desenvolvedor de software júnior e estudo Ciência da Computação na UNIP.',
-      ctaProjects: 'Conhecer meus projetos ↓',
-      ctaProfile: 'Perfil profissional ↓',
-      ctaResume: 'Currículo profissional ↓',
+      role: 'Desenvolvedor de Software Júnior',
+      lead: 'Atuação full stack com foco em backend, APIs e integração de sistemas.',
+      intro: 'Trabalho na Zé Registra e estudo Ciência da Computação na UNIP.',
+      ctaProjects: 'Projetos',
+      ctaResume: 'Currículo',
       photoAlt: 'Retrato profissional de Enzo Almeida'
     },
     projectsSection: {
       eyebrow: 'PORTFÓLIO',
       title: 'Projetos',
       featuredTitle: 'Destaques',
+      groupNavigation: 'Ir para um grupo de projetos',
       academicComplement: 'Projeto acadêmico complementar',
       description:
         'Projetos autorais, de uso pessoal e familiar e da faculdade. Os estudos de caso mostram as soluções implementadas e as decisões técnicas de cada sistema.',
@@ -323,18 +325,18 @@ export const translations = {
     },
     hero: {
       eyebrow: 'Ribeirão Preto, Brazil',
-      role: 'Full Stack Developer',
-      lead: 'I develop web applications and APIs, focusing on backend development, system integration and operational needs.',
-      intro: 'I work as a junior software developer at Zé Registra and study Computer Science at UNIP.',
-      ctaProjects: 'Explore my projects ↓',
-      ctaProfile: 'Professional Profile ↓',
-      ctaResume: 'Professional Resume ↓',
+      role: 'Junior Software Developer',
+      lead: 'Full stack development with a focus on backend, APIs and system integration.',
+      intro: 'I work at Zé Registra and study Computer Science at UNIP.',
+      ctaProjects: 'Projects',
+      ctaResume: 'Resume',
       photoAlt: 'Professional portrait of Enzo Almeida'
     },
     projectsSection: {
       eyebrow: 'PORTFOLIO',
       title: 'Projects',
       featuredTitle: 'Highlights',
+      groupNavigation: 'Jump to a project group',
       academicComplement: 'Additional academic project',
       description:
         'Independent, personal and family, and academic projects. The case studies describe the solutions and technical decisions behind each system.',

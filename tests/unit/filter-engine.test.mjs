@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   createInitialFilterState,
   hasActiveFilters,
+  hasTechnologyTag,
   matchesProject,
   normalizeText,
   parseFilterParams,
@@ -43,7 +44,12 @@ test('matchesProject aplica filtros combinaveis de categoria, acesso, tecnologia
     false
   );
   assert.equal(
-    matchesProject(queueflow, { query: 'tempo real', category: 'backend', availability: 'demo', tech: 'postgresql' }),
+    matchesProject(queueflow, {
+      query: 'tempo real',
+      category: 'backend',
+      availability: 'demo',
+      tech: 'postgresql'
+    }),
     true
   );
 });
@@ -58,4 +64,19 @@ test('parseFilterParams e serializeFilterParams preservam e higienizam parametro
   assert.deepEqual(sanitized, { query: 'react', category: 'all', availability: 'all', tech: '' });
   assert.equal(serializeFilterParams(createInitialFilterState()), '');
   assert.equal(hasActiveFilters(createInitialFilterState()), false);
+});
+
+test('Java agrupa versões documentadas sem incluir JavaScript ou texto fora das tags', () => {
+  assert.equal(hasTechnologyTag(['Java 21'], 'Java'), true);
+  assert.equal(hasTechnologyTag(['JavaScript', 'TypeScript'], 'Java'), false);
+  assert.equal(hasTechnologyTag(['Java 21'], 'Java 17'), false);
+  assert.equal(hasTechnologyTag(['Flyway'], '  flyway  '), true);
+  assert.equal(hasTechnologyTag(['PWA'], ''), false);
+  const project = {
+    category: 'web',
+    tags: ['JavaScript'],
+    haystack: 'javascript processamento java'
+  };
+  assert.equal(matchesProject(project, { ...createInitialFilterState(), tech: 'Java' }), false);
+  assert.equal(matchesProject(project, { ...createInitialFilterState(), query: 'processamento' }), true);
 });

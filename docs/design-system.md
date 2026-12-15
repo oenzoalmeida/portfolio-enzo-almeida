@@ -59,7 +59,7 @@ As 12 páginas compactas de `/acesso/` utilizam `assets/acesso.css`, eliminando 
 - **Corpo**: `16px`, altura de linha `1.65`.
 - **Títulos**: `letter-spacing: -0.047em`, `line-height: 1.12`.
   - Hero `h1`: `clamp(52px, 8vw, 100px)`, `letter-spacing: -0.065em`.
-  - Cargo `.hero .role`: `clamp(24px, 4vw, 42px)`, peso `650`.
+  - Cargo `.hero .role`: `clamp(24px, 4vw, 42px)`, peso `650`. No mobile, usa `clamp(22px, 6vw, 32px)` para manter o cargo e as ações antes do retrato.
   - Seções `.section h2`: `clamp(32px, 4vw, 48px)`.
   - Estudos de caso `.case-hero h1`: `clamp(48px, 6vw, 76px)` (`clamp(28px, 8.2vw, 44px)` em mobile).
 
@@ -67,6 +67,7 @@ As 12 páginas compactas de `/acesso/` utilizam `assets/acesso.css`, eliminando 
 
 - **Botões (`.btn`, `.btn.main`, `.btn.tonal`, `.btn-clear`)**: altura mínima de `44px` no mobile, contraste WCAG AA/AAA.
 - **Cartões de projeto (`.tile`) e capas `1200x630` (`.project-cover.uniform-cover`)**: dimensões explícitas `width="1200" height="630"` com `height: auto`, `object-fit: contain` e distinção visual entre captura real e capa ilustrativa.
+- **Atalhos de projeto (`.project-shortcuts`)**: links compactos para grupos, cronologia e estudos em destaque, com área de toque de pelo menos `44px`. Continuam disponíveis sem JavaScript.
 - **Busca e filtros (`.project-controls`)**: busca textual, chips combináveis de categoria e disponibilidade (`aria-pressed`), pílula de tecnologia ativa, sincronização via URL/`sessionStorage` e estado vazio `.empty-state`.
 - **Competências técnicas (`.skill`, `.skill-tag`, `.skill-evidence-panel`)**: cada tecnologia exibe contagem real de projetos vinculados e painel de evidências práticas ligadas aos estudos de caso, sem percentuais arbitrários.
 - **Estudos de caso**: `.breadcrumb`, `.case-back-actions`, `.case-toc`, `.architecture-flow`, `.availability`, `.evidence`, `.screenshot-trigger`, `.related-projects` e `.case-pager`.

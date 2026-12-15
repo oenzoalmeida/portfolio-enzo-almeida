@@ -1,3 +1,4 @@
+import { hasTechnologyTag } from '../../assets/js/core/filter-engine.mjs';
 import { academicLabels, academicSemesters } from '../../content/academic.mjs';
 import { hasEditorialCover } from '../covers.mjs';
 // Template gerador da pagina inicial (PT-BR e EN) a partir da fonte unica de verdade.
@@ -69,7 +70,7 @@ export function renderProjectCard(project, lang) {
 
   return [
     `<article id="estudo-${escAttr(project.id)}" class="tile" data-category="${escAttr(project.category)}" data-techs="${escAttr(allTechs.join('|'))}" data-live-kind="${escAttr(project.links.liveKind || '')}">`,
-    `<a class="project-cover-link" href="${escAttr(href)}" aria-label="${escAttr(t.projectsSection.coverAriaPrefix + project.id)}" data-case-link>`,
+    `<a class="project-cover-link" href="${escAttr(href)}" aria-label="${escAttr(t.projectsSection.coverAriaPrefix + project.name)}" data-case-link>`,
     '<div class="visual project-cover uniform-cover">',
     `<div class="uniform-cover-heading"><span>${esc(project.name)}</span><small>${esc(loc.coverSubtitle)}</small></div>`,
     `<div class="uniform-cover-media">${media}</div>`,
@@ -126,15 +127,12 @@ export function renderHomePage(projects, lang) {
     `<p class="intro">${esc(t.hero.intro)}</p>`,
     '<div class="cta">',
     `<a class="btn main" href="#projetos">${esc(t.hero.ctaProjects)}</a>`,
-    `<a class="btn" download href="${escAttr(res.profile)}">${esc(t.hero.ctaProfile)}</a>`,
     `<a class="btn" download href="${escAttr(res.resume)}">${esc(t.hero.ctaResume)}</a>`,
-    `<a class="btn tonal" href="${escAttr(siteConfig.author.github)}" rel="noopener noreferrer" target="_blank">GitHub ↗</a>`,
-    `<a class="btn tonal" href="${escAttr(siteConfig.author.linkedin)}" rel="noopener noreferrer" target="_blank">LinkedIn ↗</a>`,
     '</div>',
     '</div>',
     '<figure class="hero-photo">',
     '<picture>',
-    '<source type="image/webp" srcset="/assets/profile/2-enzo-almeida-480.webp 480w, /assets/profile/1-enzo-almeida-840.webp 840w" sizes="(max-width:680px) 176px, 340px"/>',
+    '<source type="image/webp" srcset="/assets/profile/2-enzo-almeida-480.webp 480w, /assets/profile/1-enzo-almeida-840.webp 840w" sizes="(max-width:680px) 128px, (max-width:699px) 160px, (max-width:900px) 250px, 340px"/>',
     `<img alt="${escAttr(t.hero.photoAlt)}" width="840" height="1126" decoding="async" fetchpriority="high" src="/assets/profile/1-enzo-almeida-840.webp"/>`,
     '</picture>',
     '</figure>',
@@ -164,7 +162,7 @@ export function renderHomePage(projects, lang) {
     .map((group) => {
       const groupProjects = projects.filter((p) => p.group === group.id);
       return [
-        `<h3 class="group-title">${esc(group.title[lang])}</h3>`,
+        `<h3 class="group-title" id="${escAttr(group.anchor)}">${esc(group.title[lang])}</h3>`,
         `<div class="grid" data-project-group="${escAttr(group.id)}">${groupProjects.map((p) => renderProjectCard(p, lang)).join('')}</div>`
       ].join('');
     })
@@ -173,13 +171,11 @@ export function renderHomePage(projects, lang) {
   const featuredHtml = [
     '<section class="project-highlights" id="destaques" aria-labelledby="featured-title">',
     `<h3 id="featured-title" class="group-title">${esc(t.projectsSection.featuredTitle)}</h3>`,
-    '<div class="related-grid">',
+    '<div class="project-shortcuts">',
     getFeaturedProjects(projects)
       .map(
         (project) =>
-          `<a class="related-card" href="${escAttr(t.casePrefix + project.id + '/')}">` +
-          `<span class="related-tagline">${esc(project[lang].tagline)}</span>` +
-          `<strong>${esc(project.name)}</strong></a>`
+          `<a class="btn tonal" href="${escAttr(t.casePrefix + project.id + '/')}">${esc(project.name)}</a>`
       )
       .join(''),
     '</div>',
@@ -192,7 +188,13 @@ export function renderHomePage(projects, lang) {
     `<div class="eyebrow">${esc(t.projectsSection.eyebrow)}</div>`,
     `<h2>${esc(t.projectsSection.title)}</h2>`,
     `<p>${esc(t.projectsSection.description)}</p>`,
+    `<nav class="project-shortcuts" aria-label="${escAttr(t.projectsSection.groupNavigation)}">`,
+    ...projectGroups.map(
+      (group) =>
+        `<a class="btn tonal" href="${escAttr(t.homeUrl + '#' + group.anchor)}">${esc(group.title[lang])}</a>`
+    ),
     `<a class="btn tonal" href="#cronologia-academica">${esc(academic.title)}</a>`,
+    '</nav>',
     '</div></div>',
     featuredHtml,
     `<div class="project-controls" role="region" aria-label="${escAttr(t.projectsSection.controlsAria)}">`,
@@ -269,8 +271,8 @@ export function renderHomePage(projects, lang) {
     .map((group) => {
       const buttons = group.items
         .map((tech) => {
-          const matching = projects.filter(
-            (p) => (p.tags || []).includes(tech) || (p.cardTags || []).includes(tech)
+          const matching = projects.filter((p) =>
+            hasTechnologyTag([...(p.tags || []), ...(p.cardTags || [])], tech)
           );
           const count = matching.length;
           const countWord = count === 1 ? t.skillsSection.projectSingular : t.skillsSection.projectPlural;
