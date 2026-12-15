@@ -201,7 +201,22 @@
   margin-block-end: var(--space-5);
 }
 
+.project-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.sectionhead .project-shortcuts {
+  margin-block-start: var(--space-4);
+}
+
+.project-shortcuts a {
+  min-height: 44px;
+}
+
 .group-title {
+  scroll-margin-top: 88px;
   font-size: 20px;
   margin: 28px 0 var(--space-4);
   letter-spacing: -0.02em;

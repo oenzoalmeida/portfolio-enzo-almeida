@@ -122,10 +122,12 @@
 }
 
 @media (max-width: 699px) {
+  .hero {
+    gap: var(--space-4);
+  }
   .hero-photo {
-    order: -1;
     justify-self: start;
-    max-width: 220px;
+    max-width: 160px;
   }
 }
 
@@ -174,7 +176,14 @@
     display: none;
   }
   .hero {
-    padding: 54px 0 42px;
+    padding: var(--space-6) 0;
+  }
+  .hero .role {
+    font-size: clamp(22px, 6vw, 32px);
+    margin-block-end: var(--space-3);
+  }
+  .hero .cta {
+    margin-top: var(--space-4);
   }
   .hero h1 {
     font-size: clamp(43px, 12vw, 65px);
@@ -183,7 +192,7 @@
     font-size: 16px;
   }
   .hero-photo {
-    max-width: 176px;
+    max-width: 128px;
     border-radius: 16px;
   }
   .hero .cta .btn {

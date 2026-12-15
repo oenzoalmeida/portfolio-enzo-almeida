@@ -315,11 +315,12 @@ export const projects = [
       "React"
     ],
     "tags": [
-      "Java",
+      "Java 21",
       "Spring Boot",
       "WebSocket",
       "React",
-      "PostgreSQL"
+      "PostgreSQL",
+      "Flyway"
     ],
     "pt": {
       "coverSubtitle": "Atendimento em tempo real",
