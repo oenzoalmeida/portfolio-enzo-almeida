@@ -1,12 +1,12 @@
 import { hasTechnologyTag } from '../../assets/js/core/filter-engine.mjs';
 import { academicLabels, academicSemesters } from '../../content/academic.mjs';
 import { hasEditorialCover } from '../covers.mjs';
+import { renderFeaturedProjects } from './featured.mjs';
 // Template gerador da pagina inicial (PT-BR e EN) a partir da fonte unica de verdade.
 import {
   siteConfig,
   translations,
   projectGroups,
-  getFeaturedProjects,
   categories,
   availabilities,
   experienceSteps,
@@ -168,20 +168,6 @@ export function renderHomePage(projects, lang) {
     })
     .join('');
 
-  const featuredHtml = [
-    '<section class="project-highlights" id="destaques" aria-labelledby="featured-title">',
-    `<h3 id="featured-title" class="group-title">${esc(t.projectsSection.featuredTitle)}</h3>`,
-    '<div class="project-shortcuts">',
-    getFeaturedProjects(projects)
-      .map(
-        (project) =>
-          `<a class="btn tonal" href="${escAttr(t.casePrefix + project.id + '/')}">${esc(project.name)}</a>`
-      )
-      .join(''),
-    '</div>',
-    '</section>'
-  ].join('');
-
   const projectsHtml = [
     '<section class="section wrap" id="projetos">',
     '<div class="sectionhead"><div>',
@@ -196,7 +182,7 @@ export function renderHomePage(projects, lang) {
     `<a class="btn tonal" href="#cronologia-academica">${esc(academic.title)}</a>`,
     '</nav>',
     '</div></div>',
-    featuredHtml,
+    renderFeaturedProjects(projects, lang),
     `<div class="project-controls" role="region" aria-label="${escAttr(t.projectsSection.controlsAria)}">`,
     '<div class="controls-top">',
     '<div class="search-wrap">',

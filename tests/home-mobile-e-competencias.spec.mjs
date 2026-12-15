@@ -33,7 +33,7 @@ for (const [route, primary, resume, career, navName] of [
       await expect(page).toHaveURL(new RegExp('#' + id + '$'));
       await expect(page.locator('#' + id)).toBeVisible();
     }
-    await expect(page.locator('#destaques a')).toHaveCount(5);
+    await expect(page.locator('#destaques [data-featured-case-link]')).toHaveCount(5);
     await expect(page.locator('#projetos .project-cover-link')).toHaveCount(16);
     await expect(page.locator('#estudo-queueflow .project-cover-link')).toHaveAccessibleName(
       route === '/' ? 'Ver projeto: QueueDesk' : 'View project: QueueDesk'
@@ -48,7 +48,7 @@ for (const [route, primary, resume, career, navName] of [
     await expect(page.locator('#results-count strong').first()).toHaveText('1');
     await expect(page.locator('#estudo-conferevision')).toBeVisible();
     await expect(page.locator('#estudo-queueflow')).toBeHidden();
-    await expect(page.locator('#destaques a')).toHaveCount(5);
+    await expect(page.locator('#destaques [data-featured-case-link]')).toHaveCount(5);
   });
 
   test(`contagens, filtros e evidências de Java e Flyway coincidem (${route})`, async ({ page }) => {

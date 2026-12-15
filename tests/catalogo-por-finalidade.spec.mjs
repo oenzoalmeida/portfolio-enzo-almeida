@@ -5,7 +5,8 @@ const expectedProjects = {
   personal: ['autociclo', 'mountrack', 'dona-joana', 'cofre'],
   academic: ['conferevision', 'sistema-estoque', 'consumo-energia', 'calculadora-python', 'tls-lab']
 };
-const highlights = ['pentefino', 'queueflow', 'syncflow', 'ledgerflow', 'autociclo'];
+const highlights = ['queueflow', 'ledgerflow', 'syncflow', 'pentefino', 'autociclo'];
+const notFoundLinks = ['pentefino', 'queueflow', 'syncflow', 'ledgerflow', 'autociclo'];
 
 for (const spec of [
   {
@@ -35,7 +36,9 @@ for (const spec of [
       expect(observedIds.sort()).toEqual(ids.map((id) => 'estudo-' + id).sort());
     }
 
-    const highlightLinks = page.getByRole('region', { name: spec.title, exact: true }).getByRole('link');
+    const highlightLinks = page
+      .getByRole('region', { name: spec.title, exact: true })
+      .locator('[data-featured-case-link]');
     await expect(highlightLinks).toHaveCount(5);
     expect(
       await highlightLinks.evaluateAll((items) => items.map((item) => item.getAttribute('href')))
@@ -49,7 +52,7 @@ for (const spec of [
     await expect(page.locator('#results-count strong').nth(1)).toHaveText('16');
     await expect(page.locator('#estudo-pentefino')).toBeVisible();
     await expect(highlightLinks).toHaveCount(5);
-    await highlightLinks.first().click();
+    await highlightLinks.filter({ hasText: 'PenteFino' }).click();
     await expect(page).toHaveURL(new RegExp(prefix + 'pentefino/$'));
   });
 }
@@ -59,6 +62,6 @@ test('atalhos da página 404 preservam a seleção de destaques', async ({ page 
   expect(response.status()).toBe(404);
   const quickLinks = page.getByRole('region', { name: 'Acessos rápidos' }).getByRole('link');
   expect(await quickLinks.evaluateAll((items) => items.map((item) => item.getAttribute('href')))).toEqual(
-    highlights.map((id) => '/projetos/' + id + '/')
+    notFoundLinks.map((id) => '/projetos/' + id + '/')
   );
 });
