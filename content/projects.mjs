@@ -1018,6 +1018,7 @@ export const projects = [
         "items": [
           "Demonstração pública com contas de operação e leitura, publicadas no README",
           "Testes unitários, de integração com PostgreSQL real e experimentos reproduzíveis",
+          "Recuperação após falha: em um teste local com PostgreSQL, 40 tarefas foram concluídas após a parada de um worker. Oito foram reentregues em cada cenário. O código sem idempotência gerou oito lançamentos duplicados; com idempotência, nenhum.",
           "Capturas reais do painel em desktop e mobile no repositório"
         ]
       },
@@ -1160,6 +1161,7 @@ export const projects = [
         "items": [
           "Public demo with operator and reader accounts, published in the README",
           "Unit and integration tests with real PostgreSQL and reproducible experiments",
+          "Recovery after failure: in one local PostgreSQL test, all 40 tasks completed after a worker stopped. Eight were redelivered in each scenario. The non-idempotent handler wrote eight duplicate ledger entries; the idempotent handler wrote none.",
           "Real dashboard captures on desktop and mobile in the repository"
         ]
       },
