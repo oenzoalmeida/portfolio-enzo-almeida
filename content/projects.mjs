@@ -650,11 +650,11 @@ export const projects = [
     "pt": {
       "coverSubtitle": "Conferência visual",
       "status": null,
-      "tagline": "Visão computacional aplicada",
+      "tagline": "Projeto acadêmico · Processamento de Imagens",
       "summary": "Conferência de kits por imagem e vídeo, comparando objetos detectados com quantidades esperadas.",
       "metaDesc": "Conferência de kits por imagem e vídeo, comparando objetos detectados com quantidades esperadas.",
       "ogDesc": "Conferência de kits por imagem e vídeo, comparando objetos detectados com quantidades esperadas.",
-      "eyebrow": "IA & visão computacional · ESTUDO DE CASO",
+      "eyebrow": "PROJETO ACADÊMICO · PROCESSAMENTO DE IMAGENS",
       "lead": "Conferência de kits por imagem e vídeo, comparando objetos detectados com quantidades esperadas.",
       "sections": [
         {
@@ -787,11 +787,11 @@ export const projects = [
     "en": {
       "coverSubtitle": "Visual inspection",
       "status": null,
-      "tagline": "Applied computer vision",
+      "tagline": "Academic project · Image Processing",
       "summary": "Kit verification from images and video, comparing detected objects with expected quantities.",
       "metaDesc": "Kit verification from images and video, comparing detected objects with expected quantities.",
       "ogDesc": "Kit verification from images and video, comparing detected objects with expected quantities.",
-      "eyebrow": "AI & computer vision · CASE STUDY",
+      "eyebrow": "ACADEMIC PROJECT · IMAGE PROCESSING",
       "lead": "Kit verification from images and video, comparing detected objects with expected quantities.",
       "sections": [
         {
