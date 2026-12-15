@@ -12,7 +12,8 @@ A centralização em `content/projects.mjs` permite adicionar um novo projeto ao
    - Caso não haja captura autorizada, defina `coverSource: null` para que o build gere uma capa ilustrativa identificada automaticamente.
 3. **Adicione a entrada em `content/projects.mjs`**:
    - Escolha um `id` único em `kebab-case` (ex.: `meu-projeto`).
-   - Defina `group` (`featured`, `complementary` ou `academic`), `category` (`backend`, `web` ou `ia`), `applicationCategory`, `accent` (hex `#rrggbb`), `cardTags` (até 4 tags principais) e `tags` (stack completa).
+   - Defina `group` (`authorial` para projetos autorais, `personal` para uso pessoal e familiar ou `academic` para faculdade), `category` (`backend`, `web` ou `ia`), `applicationCategory`, `accent` (hex `#rrggbb`), `cardTags` (até 4 tags principais) e `tags` (stack completa).
+   - Se o projeto fizer parte da seleção editorial de Destaques, acrescente seu ID em `featuredProjectIds` no arquivo `content/site.mjs`. O destaque é um atalho e não substitui o grupo.
    - Preencha os objetos `pt` e `en` com paridade estrutural (`sections`, `screenshots`, `caseStudy.flow`, `rules`, `challenges`, `security`, `tests`, `learn` e `avail` com 4 itens).
    - Siga as regras de escrita do `AGENTS.md`: fatos verificáveis, sem travessões (`—`) e sem linguagem de busca de emprego.
 4. **Atualize competências (se houver tecnologia nova)**:

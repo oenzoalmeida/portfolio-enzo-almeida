@@ -14,7 +14,7 @@ export const projects = [
   {
     "id": "pentefino",
     "name": "PenteFino",
-    "group": "featured",
+    "group": "authorial",
     "category": "ia",
     "applicationCategory": "BusinessApplication",
     "accent": "#a78bfa",
@@ -291,7 +291,7 @@ export const projects = [
   {
     "id": "queueflow",
     "name": "QueueDesk",
-    "group": "featured",
+    "group": "authorial",
     "category": "backend",
     "applicationCategory": "BusinessApplication",
     "accent": "#34d399",
@@ -925,7 +925,7 @@ export const projects = [
   {
     "id": "syncflow",
     "name": "JobRelay",
-    "group": "featured",
+    "group": "authorial",
     "category": "web",
     "applicationCategory": "BusinessApplication",
     "accent": "#f59e0b",
@@ -1245,7 +1245,7 @@ export const projects = [
   {
     "id": "ledgerflow",
     "name": "LedgerFlow",
-    "group": "featured",
+    "group": "authorial",
     "category": "backend",
     "applicationCategory": "BusinessApplication",
     "accent": "#38bdf8",
@@ -1573,7 +1573,7 @@ export const projects = [
   {
     "id": "autociclo",
     "name": "AutoCiclo",
-    "group": "featured",
+    "group": "personal",
     "category": "web",
     "applicationCategory": "LifestyleApplication",
     "accent": "#f97316",
@@ -1890,7 +1890,7 @@ export const projects = [
   {
     "id": "mountrack",
     "name": "MounTrack",
-    "group": "complementary",
+    "group": "personal",
     "category": "web",
     "applicationCategory": "LifestyleApplication",
     "accent": "#34d399",
@@ -2155,7 +2155,7 @@ export const projects = [
   {
     "id": "dona-joana",
     "name": "Dona Joana Marmitaria",
-    "group": "complementary",
+    "group": "personal",
     "category": "web",
     "applicationCategory": "BusinessApplication",
     "accent": "#a3e635",
@@ -2408,7 +2408,7 @@ export const projects = [
   {
     "id": "cofre",
     "name": "Cofre",
-    "group": "complementary",
+    "group": "personal",
     "category": "web",
     "applicationCategory": "SecurityApplication",
     "accent": "#60a5fa",
@@ -2669,7 +2669,7 @@ export const projects = [
   {
     "id": "taskflow",
     "name": "NexoPlan",
-    "group": "complementary",
+    "group": "authorial",
     "category": "web",
     "applicationCategory": "ProductivityApplication",
     "accent": "#f87171",
@@ -2966,7 +2966,7 @@ export const projects = [
   {
     "id": "devjourney",
     "name": "DevJourney",
-    "group": "complementary",
+    "group": "authorial",
     "category": "web",
     "applicationCategory": "EducationalApplication",
     "accent": "#fbbf24",
@@ -3284,7 +3284,7 @@ export const projects = [
   {
     "id": "routelab",
     "name": "RouteLab",
-    "group": "complementary",
+    "group": "authorial",
     "category": "web",
     "applicationCategory": "EducationalApplication",
     "accent": "#a3e635",
