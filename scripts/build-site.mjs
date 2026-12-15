@@ -22,6 +22,7 @@ import {
   generateSitemapXml
 } from './templates/feeds.mjs';
 import { coverSvg, readEditorialCover, renderCovers } from './covers.mjs';
+import { renderCloudflareHeaders } from './hosting-headers.mjs';
 
 function stripModuleSyntax(code) {
   return code
@@ -154,6 +155,10 @@ writeFileSync(
 const output = 'dist';
 rmSync(output, { recursive: true, force: true });
 mkdirSync(output, { recursive: true });
+writeFileSync(
+  join(output, '_headers'),
+  renderCloudflareHeaders(JSON.parse(readFileSync('vercel.json', 'utf8')))
+);
 
 for (const path of [
   'index.html',

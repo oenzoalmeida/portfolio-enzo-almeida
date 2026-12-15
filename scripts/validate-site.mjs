@@ -9,6 +9,7 @@ import { Script } from 'node:vm';
 import { projects } from '../content/projects.mjs';
 import { experienceSteps, siteConfig, skillGroups, translations } from '../content/site.mjs';
 import { validateProjectsData, validateSiteData } from '../content/schema.mjs';
+import { renderCloudflareHeaders } from './hosting-headers.mjs';
 
 // 1. Validacao estrutural dos dados centralizados e paridade PT-BR/EN
 const schemaErrors = [
@@ -17,13 +18,19 @@ const schemaErrors = [
 ];
 assert.deepEqual(schemaErrors, [], 'Erros no schema de conteudo:\n' + schemaErrors.join('\n'));
 
-// 2. Validacao dos cabecalhos de seguranca em vercel.json
+// 2. A politica de seguranca existente tambem precisa chegar ao artefato do Cloudflare.
 const vercelCfg = JSON.parse(readFileSync('vercel.json', 'utf8'));
 const globalHeaders = vercelCfg.headers.find((h) => h.source === '/(.*)')?.headers || [];
 const cspHeader = globalHeaders.find((h) => h.key === 'Content-Security-Policy')?.value || '';
 assert.ok(cspHeader.includes("style-src 'self'"), 'CSP deve restringir style-src a self');
 assert.ok(!cspHeader.includes("'unsafe-inline'"), 'CSP nao deve conter unsafe-inline');
 assert.ok(globalHeaders.some((h) => h.key === 'Cross-Origin-Opener-Policy'), 'COOP ausente');
+
+assert.equal(
+  readFileSync('dist/_headers', 'utf8'),
+  renderCloudflareHeaders(vercelCfg),
+  'Regra de cabecalhos do Cloudflare ausente ou divergente: rode npm run build'
+);
 
 chdir('dist');
 
