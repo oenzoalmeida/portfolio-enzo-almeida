@@ -3982,7 +3982,7 @@ export const projects = [
       ],
       "hasAsideCover": true,
       "caseStudy": {
-        "ctx": "Evolução de um projeto acadêmico de cálculo de consumo. O usuário informa aparelhos e tarifa, e o sistema estima consumo, custo e projeção anual.",
+        "ctx": "O EnergyLab nasceu em 2025 como trabalho acadêmico de consumo de energia. Foi reconstruído em 2026: a versão 2.0 foi registrada no GitHub em 30/07/2026. O simulador permite comparar aparelhos nas mesmas condições de uso: um aparelho de 60 W ligado por 4 horas ao dia usa 7,2 kWh em 30 dias; um de 9 W nas mesmas condições usa 1,08 kWh. Valores ilustrativos, sem representar uma conta real.",
         "flow": [
           "Aparelhos e tarifa",
           "Cálculo em kWh",
@@ -4113,7 +4113,7 @@ export const projects = [
       ],
       "hasAsideCover": true,
       "caseStudy": {
-        "ctx": "An evolution of an academic energy-use project. Users enter appliances and tariff, and the system estimates consumption, cost and an annual projection.",
+        "ctx": "EnergyLab began in 2025 as an academic project on energy consumption. It was rebuilt in 2026: version 2.0 was recorded on GitHub on July 30, 2026. The simulator compares devices under the same usage conditions: a 60 W device used four hours a day consumes 7.2 kWh in 30 days; a 9 W device under the same assumptions consumes 1.08 kWh. These are illustrative values, not a real utility bill.",
         "flow": [
           "Appliances and tariff",
           "kWh calculation",
