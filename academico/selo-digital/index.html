@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Selo Digital | Laboratório de criptografia</title>
+<link rel="stylesheet" href="/academico/selo-digital/estilo.css">
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow">Laboratório acadêmico · Área fictícia</p>
+<h1>Selo Digital</h1>
+<p>O que acontece se alguém alterar um registro criptografado? Proteja o registro, abra o original e compare com uma cópia modificada.</p>
+</header>
+<div class="grid">
+<section class="panel" aria-labelledby="titulo-registro">
+<h2 id="titulo-registro">Registro de exemplo</h2>
+<p>Dados fictícios fixos. Nenhuma informação é digitada, coletada ou enviada.</p>
+<dl>
+<dt>Identificador</dt><dd id="identificador">RP-042</dd>
+<dt>Área restrita</dt><dd id="area">Setor B · Zona de contenção</dd>
+<dt>Registro</dt><dd id="registro">Acesso autorizado para inspeção simulada.</dd>
+</dl>
+</section>
+<section class="panel" aria-labelledby="titulo-etapas">
+<h2 id="titulo-etapas">Teste em três etapas</h2>
+<p>O teste de alteração troca um byte em uma cópia do texto cifrado. O original permanece intacto.</p>
+<div class="actions">
+<button type="button" class="primary" id="proteger" disabled>1. Proteger</button>
+<button type="button" id="abrir" disabled>2. Abrir original</button>
+<button type="button" id="alterar" disabled>3. Testar alteração</button>
+</div>
+<p id="estado" role="status" aria-live="polite" aria-atomic="true">Preparando o laboratório.</p>
+<noscript><p>Ative o JavaScript para executar o teste no navegador.</p></noscript>
+</section>
+</div>
+<section class="panel output" aria-labelledby="titulo-evidencia">
+<h2 id="titulo-evidencia">Resultados do teste</h2>
+<p>O Base64 abaixo serve apenas para mostrar os bytes cifrados como texto.</p>
+<h3>Texto cifrado (Base64)</h3>
+<pre id="cifrado">O resultado aparece aqui após proteger o registro.</pre>
+<h3>Resultado da abertura</h3>
+<pre id="resultado">Abra o original ou teste a alteração.</pre>
+</section>
+<details>
+<summary>O que o teste comprova?</summary>
+<p>A Web Crypto API usa AES-GCM de 256 bits. O navegador gera uma chave não exportável que fica na memória e um IV aleatório de 12 bytes por execução. AES-GCM autentica o conteúdo cifrado: a cópia alterada não pode ser aberta com a mesma chave e o mesmo IV.</p>
+<p>Recarregar a página descarta a chave. Este é um experimento de confidencialidade e integridade, sem login, armazenamento de arquivos ou controle de acesso real.</p>
+</details>
+<footer>Protótipo independente. Referência temática: 2024/2, sem comprovação do enunciado da turma ou de entrega naquele semestre.</footer>
+</main>
+<script defer src="/academico/selo-digital/demo.js"></script>
+</body>
+</html>

@@ -160,6 +160,7 @@ for (const path of [
   'en',
   'projetos',
   'acesso',
+  'academico',
   'style-guide',
   'robots.txt',
   'sitemap.xml',

@@ -227,7 +227,8 @@
   font-size: 43px;
 }
 
-.timeline {
+.timeline,
+.academic-timeline {
   border-left: 1px solid var(--line-strong);
   padding-left: 28px;
 }
