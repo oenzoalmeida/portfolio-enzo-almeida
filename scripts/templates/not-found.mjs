@@ -1,10 +1,10 @@
 // Template da pagina 404 personalizada (servida com status HTTP 404 na Vercel e no servidor local).
-import { translations } from '../../content/site.mjs';
+import { getFeaturedProjects, translations } from '../../content/site.mjs';
 import { esc, escAttr, renderDocument, renderFooter, renderHead, renderHeader } from './html.mjs';
 
 export function renderNotFoundPage(projects) {
   const tPt = translations.pt.notFound;
-  const featured = projects.filter((p) => p.group === 'featured').slice(0, 6);
+  const featured = getFeaturedProjects(projects);
 
   const head = renderHead({
     lang: 'pt',

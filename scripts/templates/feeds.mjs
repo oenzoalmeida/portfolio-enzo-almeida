@@ -1,4 +1,5 @@
 // Geracao automatizada de sitemap.xml, robots.txt, llms.txt, llms-full.txt e search-index.json.
+import { projectGroups } from '../../content/site.mjs';
 import { buildSearchEntries } from '../../assets/js/core/search-index.mjs';
 
 export function generateSitemapXml(projects, siteConfig) {
@@ -45,11 +46,11 @@ export function generateLlmsTxt(projects, siteConfig, experienceSteps) {
   const lines = [
     '# Enzo Almeida',
     '',
-    '> Desenvolvedor de Software Júnior na Zé Registra e estudante de Ciência da Computação (UNIP). Portfólio bilíngue (PT-BR e EN) com 15 estudos de caso de projetos pessoais e acadêmicos em desenvolvimento Full Stack, backend e IA aplicada.',
+    `> Desenvolvedor de Software Júnior na Zé Registra e estudante de Ciência da Computação (UNIP). Portfólio bilíngue (PT-BR e EN) com ${projects.length} estudos de caso de projetos autorais, de uso pessoal e familiar e da faculdade.`,
     '',
     '## Páginas principais',
-    `- [Portfólio (PT-BR)](${base}/): Página inicial com os 15 projetos, trajetória profissional, competências técnicas e contato.`,
-    `- [Portfolio (EN)](${base}/en/): English version with all 15 case studies, career summary, technical skills and contact.`,
+    `- [Portfólio (PT-BR)](${base}/): Página inicial com os ${projects.length} projetos, trajetória profissional, competências técnicas e contato.`,
+    `- [Portfolio (EN)](${base}/en/): English version with all ${projects.length} case studies, career summary, technical skills and contact.`,
     `- [Currículo profissional (PT-BR PDF)](${base}${siteConfig.resumes.pt.resume})`,
     `- [Professional Resume (EN PDF)](${base}${siteConfig.resumes.en.resume})`,
     `- [Versão completa para leitura técnica (llms-full.txt)](${base}/llms-full.txt)`,
@@ -57,7 +58,7 @@ export function generateLlmsTxt(projects, siteConfig, experienceSteps) {
     '## Trajetória profissional',
     ...experienceSteps.map((s) => `- ${s.title.pt} (${s.period.pt}): ${s.description.pt}`),
     '',
-    '## Estudos de caso (15 projetos)',
+    `## Estudos de caso (${projects.length} projetos)`,
     ...projects.map((p) => {
       const accessNote = p.isPrivate
         ? 'projeto privado, apenas informações técnicas autorizadas'
@@ -87,7 +88,7 @@ export function generateLlmsFullTxt(projects, siteConfig, experienceSteps, skill
     `E-mail profissional: ${siteConfig.author.email}`,
     '',
     '## Perfil profissional',
-    'Atua como Desenvolvedor de Software Júnior na Zé Registra e cursa Ciência da Computação na UNIP (desde 2024). Os 15 projetos listados neste portfólio são iniciativas pessoais e acadêmicas independentes da atuação na Zé Registra.',
+    `Atua como Desenvolvedor de Software Júnior na Zé Registra e cursa Ciência da Computação na UNIP (desde 2024). Os ${projects.length} projetos listados neste portfólio são iniciativas independentes da atuação na Zé Registra.`,
     '',
     '## Experiência e formação',
     ...experienceSteps.map((s) => `- **${s.title.pt}** (${s.period.pt}): ${s.description.pt}`),
@@ -104,7 +105,9 @@ export function generateLlmsFullTxt(projects, siteConfig, experienceSteps, skill
     lines.push(`### ${p.name}`);
     lines.push(`- URL PT-BR: ${base}/projetos/${p.id}/`);
     lines.push(`- URL EN: ${base}/en/projetos/${p.id}/`);
-    lines.push(`- Categoria: ${p.category} | Grupo: ${p.group}`);
+    lines.push(
+      `- Categoria: ${p.category} | Grupo: ${projectGroups.find(({ id }) => id === p.group)?.title.pt ?? p.group}`
+    );
     lines.push(`- Tecnologias: ${p.tags.join(', ')}`);
     lines.push(
       `- Código-fonte: ${p.isPrivate ? 'Privado (sem exposição de repositório ou ambiente interno)' : p.links.repo || 'Repositório não público'}`

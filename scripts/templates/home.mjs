@@ -5,6 +5,7 @@ import {
   siteConfig,
   translations,
   projectGroups,
+  getFeaturedProjects,
   categories,
   availabilities,
   experienceSteps,
@@ -46,6 +47,8 @@ export function renderProjectCard(project, lang) {
   const imgUrl = coverUrl(project.id, lang);
   const alt = coverAlt(project, lang);
   const allTechs = Array.from(new Set([...(project.tags || []), ...(project.cardTags || [])]));
+  const complementary =
+    project.group === 'academic' && !academicSemesters.some(({ projectId }) => projectId === project.id);
 
   const media =
     project.coverSource || hasEditorialCover(project, lang)
@@ -74,6 +77,7 @@ export function renderProjectCard(project, lang) {
     '</a>',
     '<div class="tilebody">',
     loc.status ? `<div class="project-status">${esc(loc.status)}</div>` : '',
+    complementary ? `<div class="project-status">${esc(t.projectsSection.academicComplement)}</div>` : '',
     `<span class="tagline">${esc(loc.tagline)}</span>`,
     `<h3>${esc(project.name)}</h3>`,
     `<p>${esc(loc.summary)}</p>`,
@@ -161,10 +165,26 @@ export function renderHomePage(projects, lang) {
       const groupProjects = projects.filter((p) => p.group === group.id);
       return [
         `<h3 class="group-title">${esc(group.title[lang])}</h3>`,
-        `<div class="grid">${groupProjects.map((p) => renderProjectCard(p, lang)).join('')}</div>`
+        `<div class="grid" data-project-group="${escAttr(group.id)}">${groupProjects.map((p) => renderProjectCard(p, lang)).join('')}</div>`
       ].join('');
     })
     .join('');
+
+  const featuredHtml = [
+    '<section class="project-highlights" id="destaques" aria-labelledby="featured-title">',
+    `<h3 id="featured-title" class="group-title">${esc(t.projectsSection.featuredTitle)}</h3>`,
+    '<div class="related-grid">',
+    getFeaturedProjects(projects)
+      .map(
+        (project) =>
+          `<a class="related-card" href="${escAttr(t.casePrefix + project.id + '/')}">` +
+          `<span class="related-tagline">${esc(project[lang].tagline)}</span>` +
+          `<strong>${esc(project.name)}</strong></a>`
+      )
+      .join(''),
+    '</div>',
+    '</section>'
+  ].join('');
 
   const projectsHtml = [
     '<section class="section wrap" id="projetos">',
@@ -174,6 +194,7 @@ export function renderHomePage(projects, lang) {
     `<p>${esc(t.projectsSection.description)}</p>`,
     `<a class="btn tonal" href="#cronologia-academica">${esc(academic.title)}</a>`,
     '</div></div>',
+    featuredHtml,
     `<div class="project-controls" role="region" aria-label="${escAttr(t.projectsSection.controlsAria)}">`,
     '<div class="controls-top">',
     '<div class="search-wrap">',

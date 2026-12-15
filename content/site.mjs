@@ -32,21 +32,25 @@ export const siteConfig = {
 
 export const projectGroups = [
   {
-    id: 'featured',
-    title: { pt: 'Principais projetos', en: 'Featured projects' }
+    id: 'authorial',
+    title: { pt: 'Projetos autorais', en: 'Independent projects' }
   },
   {
-    id: 'complementary',
-    title: {
-      pt: 'Projetos complementares e estudos de caso',
-      en: 'Additional projects and case studies'
-    }
+    id: 'personal',
+    title: { pt: 'Uso pessoal e familiar', en: 'Personal and family projects' }
   },
   {
     id: 'academic',
-    title: { pt: 'Projetos acadêmicos', en: 'Academic projects' }
+    title: { pt: 'Faculdade', en: 'Academic projects' }
   }
 ];
+
+export const featuredProjectIds = ['pentefino', 'queueflow', 'syncflow', 'ledgerflow', 'autociclo'];
+
+export function getFeaturedProjects(projects) {
+  const projectsById = new Map(projects.map((project) => [project.id, project]));
+  return featuredProjectIds.flatMap((id) => (projectsById.has(id) ? [projectsById.get(id)] : []));
+}
 
 export const categories = [
   { id: 'all', label: { pt: 'Todos', en: 'All' } },
@@ -189,8 +193,10 @@ export const translations = {
     projectsSection: {
       eyebrow: 'PORTFÓLIO',
       title: 'Projetos',
+      featuredTitle: 'Destaques',
+      academicComplement: 'Projeto acadêmico complementar',
       description:
-        'Projetos pessoais de desenvolvimento de software, com as soluções implementadas e as decisões técnicas de cada sistema.',
+        'Projetos autorais, de uso pessoal e familiar e da faculdade. Os estudos de caso mostram as soluções implementadas e as decisões técnicas de cada sistema.',
       controlsAria: 'Busca e filtros de projetos',
       searchLabel: 'Buscar projetos por nome ou tecnologia',
       searchPlaceholder: 'Buscar por nome ou tecnologia (ex.: Java, React, Python)...',
@@ -328,8 +334,10 @@ export const translations = {
     projectsSection: {
       eyebrow: 'PORTFOLIO',
       title: 'Projects',
+      featuredTitle: 'Highlights',
+      academicComplement: 'Additional academic project',
       description:
-        'Personal software projects, featuring implemented solutions and the technical decisions behind each system.',
+        'Independent, personal and family, and academic projects. The case studies describe the solutions and technical decisions behind each system.',
       controlsAria: 'Project search and filters',
       searchLabel: 'Search projects by name or technology',
       searchPlaceholder: 'Search by name or technology (e.g. Java, React, Python)...',

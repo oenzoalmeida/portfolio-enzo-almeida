@@ -197,6 +197,10 @@
   margin: 0;
 }
 
+.project-highlights {
+  margin-block-end: var(--space-5);
+}
+
 .group-title {
   font-size: 20px;
   margin: 28px 0 var(--space-4);

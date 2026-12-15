@@ -17,4 +17,4 @@ for(const prefix of ['/','/en/'])test('language navigation and resume '+prefix,a
 
 for(const prefix of ['', '/en'])test('project covers and private links '+prefix,async({page})=>{await page.goto(prefix+'/');for(const id of ids){const card=page.locator('#estudo-'+id);await expect(card.locator('.project-cover-link')).toHaveAttribute('href',prefix+'/projetos/'+id+'/');}for(const id of ['pentefino','mountrack','dona-joana','cofre']){await page.goto(prefix+'/projetos/'+id+'/');await expect(page.locator('main a[href*="github.com/oenzoalmeida/"]')).toHaveCount(0);}});
 
-for(const prefix of ['', '/en'])test('project grouping '+prefix,async({page})=>{await page.goto(prefix+'/');const groups=page.locator('#projetos > .grid');await expect(groups).toHaveCount(3);for(const [i,n] of [5,6,5].entries())await expect(groups.nth(i).locator('article')).toHaveCount(n);});
+for(const prefix of ['', '/en'])test('project grouping '+prefix,async({page})=>{await page.goto(prefix+'/');const groups=page.locator('#projetos > .grid');await expect(groups).toHaveCount(3);for(const [i,n] of [7,4,5].entries())await expect(groups.nth(i).locator('article')).toHaveCount(n);});
