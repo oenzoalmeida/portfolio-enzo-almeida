@@ -654,7 +654,7 @@ export const projects = [
       "summary": "Conferência de kits por imagem e vídeo, comparando objetos detectados com quantidades esperadas.",
       "metaDesc": "Conferência de kits por imagem e vídeo, comparando objetos detectados com quantidades esperadas.",
       "ogDesc": "Conferência de kits por imagem e vídeo, comparando objetos detectados com quantidades esperadas.",
-      "eyebrow": "PROJETO ACADÊMICO · PROCESSAMENTO DE IMAGENS",
+      "eyebrow": "PROJETO ACADÊMICO · PROCESSAMENTO DE IMAGENS · UNIP 2026/2",
       "lead": "Conferência de kits por imagem e vídeo, comparando objetos detectados com quantidades esperadas.",
       "sections": [
         {
@@ -791,7 +791,7 @@ export const projects = [
       "summary": "Kit verification from images and video, comparing detected objects with expected quantities.",
       "metaDesc": "Kit verification from images and video, comparing detected objects with expected quantities.",
       "ogDesc": "Kit verification from images and video, comparing detected objects with expected quantities.",
-      "eyebrow": "ACADEMIC PROJECT · IMAGE PROCESSING",
+      "eyebrow": "ACADEMIC PROJECT · IMAGE PROCESSING · UNIP 2026/2",
       "lead": "Kit verification from images and video, comparing detected objects with expected quantities.",
       "sections": [
         {
