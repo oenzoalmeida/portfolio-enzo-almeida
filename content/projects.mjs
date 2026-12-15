@@ -3981,7 +3981,7 @@ export const projects = [
       ],
       "hasAsideCover": true,
       "caseStudy": {
-        "ctx": "Evolução de um projeto acadêmico de cálculo de consumo. O usuário informa aparelhos e tarifa, e o sistema estima consumo, custo e projeção anual.",
+        "ctx": "Evolução de um projeto acadêmico sobre consumo consciente. O primeiro registro no GitHub é de 30/07/2026 e já apresenta a versão 2.0. O simulador permite comparar hábitos: um aparelho de 60 W ligado por 4 horas ao dia usa 7,2 kWh em 30 dias; um de 9 W nas mesmas condições usa 1,08 kWh. Valores ilustrativos, sem representar uma conta real.",
         "flow": [
           "Aparelhos e tarifa",
           "Cálculo em kWh",
@@ -4112,7 +4112,7 @@ export const projects = [
       ],
       "hasAsideCover": true,
       "caseStudy": {
-        "ctx": "An evolution of an academic energy-use project. Users enter appliances and tariff, and the system estimates consumption, cost and an annual projection.",
+        "ctx": "An evolution of an academic project on energy conservation. The earliest GitHub record is July 30, 2026, and already describes version 2.0. The simulator compares habits: a 60 W device used four hours a day consumes 7.2 kWh in 30 days; a 9 W device under the same assumptions consumes 1.08 kWh. These are illustrative values, not a real utility bill.",
         "flow": [
           "Appliances and tariff",
           "kWh calculation",
