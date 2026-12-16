@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AutoCiclo | Maintenance demo</title>
+<link rel="stylesheet" href="../demo.css">
+<script type="module" src="../demo.js"></script>
+</head>
+<body>
+<header class="shell top">
+<a href="/en/projetos/autociclo/">Back to project</a>
+<a href="../" lang="pt-BR">Português</a>
+</header>
+<main class="shell">
+<p class="eyebrow">Demo · fictional data</p>
+<h1>AutoCiclo</h1>
+<p class="intro">Log a service and see the work and its cost appear in the vehicle history.</p>
+<section class="panel overview" aria-labelledby="vehicle">
+<div><h2 id="vehicle">Sample car</h2><p id="mileage">42,000 km on the odometer</p></div>
+<div><h2>Maintenance spending</h2><p id="spending">R$ 180,00</p></div>
+</section>
+<div class="grid">
+<section class="panel" aria-labelledby="register">
+<h2 id="register">Log maintenance</h2>
+<form id="entry">
+<fieldset disabled id="fields">
+<legend>Service details</legend>
+<label for="service">Completed service</label>
+<select id="service" name="service" required>
+<option value="oil">Oil change</option>
+<option value="tires">Tire rotation</option>
+<option value="brakes">Brake inspection</option>
+</select>
+<label for="date">Date</label>
+<input type="date" id="date" name="date" value="2026-06-15" min="2026-01-01" max="2026-12-31" required>
+<label for="km">Odometer (km)</label>
+<input type="number" inputmode="numeric" id="km" name="km" value="42500" min="0" max="999999" step="1" required>
+<label for="amount">Service cost (BRL)</label>
+<input type="text" inputmode="decimal" id="amount" name="amount" value="240.00" maxlength="9" aria-describedby="amount-hint" required>
+<p class="hint" id="amount-hint">Example: 240.00, without a thousands separator.</p>
+<div class="actions"><button type="submit">Log service</button><button type="button" class="secondary" id="reset">Reset example</button></div>
+</fieldset>
+</form>
+<noscript><p>Enable JavaScript to try it. The sample history remains available below.</p></noscript>
+<p id="result" role="status" aria-atomic="true"></p>
+</section>
+<section class="panel" aria-labelledby="history-label">
+<h2 id="history-label">History</h2>
+<ol id="history">
+<li><strong>Tire rotation</strong><p>May 10, 2026 · 42,000 km · R$ 180.00</p></li>
+</ol>
+</section>
+</div>
+<p class="foot">This version uses a fictional vehicle and does not connect to AutoCiclo. There is no sign-up or upload. Changes are discarded when you close or reload the page.</p>
+</main>
+</body>
+</html>

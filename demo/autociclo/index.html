@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AutoCiclo | Demo de manutenção</title>
+<link rel="stylesheet" href="demo.css">
+<script type="module" src="demo.js"></script>
+</head>
+<body>
+<header class="shell top">
+<a href="/projetos/autociclo/">Voltar ao projeto</a>
+<a href="en/" lang="en">English</a>
+</header>
+<main class="shell">
+<p class="eyebrow">Demonstração · dados fictícios</p>
+<h1>AutoCiclo</h1>
+<p class="intro">Registre uma manutenção e veja o serviço e o gasto entrarem no histórico do veículo.</p>
+<section class="panel overview" aria-labelledby="vehicle">
+<div><h2 id="vehicle">Carro de exemplo</h2><p id="mileage">42.000 km no odômetro</p></div>
+<div><h2>Gastos em manutenção</h2><p id="spending">R$ 180,00</p></div>
+</section>
+<div class="grid">
+<section class="panel" aria-labelledby="register">
+<h2 id="register">Registrar manutenção</h2>
+<form id="entry">
+<fieldset disabled id="fields">
+<legend>Detalhes do serviço</legend>
+<label for="service">Serviço realizado</label>
+<select id="service" name="service" required>
+<option value="oil">Troca de óleo</option>
+<option value="tires">Rodízio de pneus</option>
+<option value="brakes">Revisão de freios</option>
+</select>
+<label for="date">Data</label>
+<input type="date" id="date" name="date" value="2026-06-15" min="2026-01-01" max="2026-12-31" required>
+<label for="km">Quilometragem (km)</label>
+<input type="number" inputmode="numeric" id="km" name="km" value="42500" min="0" max="999999" step="1" required>
+<label for="amount">Valor do serviço (R$)</label>
+<input type="text" inputmode="decimal" id="amount" name="amount" value="240,00" maxlength="9" aria-describedby="amount-hint" required>
+<p class="hint" id="amount-hint">Exemplo: 240,00, sem ponto de milhar.</p>
+<div class="actions"><button type="submit">Registrar serviço</button><button type="button" class="secondary" id="reset">Reiniciar exemplo</button></div>
+</fieldset>
+</form>
+<noscript><p>Ative JavaScript para testar. O histórico de exemplo abaixo continua disponível.</p></noscript>
+<p id="result" role="status" aria-atomic="true"></p>
+</section>
+<section class="panel" aria-labelledby="history-label">
+<h2 id="history-label">Histórico</h2>
+<ol id="history">
+<li><strong>Rodízio de pneus</strong><p>10/05/2026 · 42.000 km · R$ 180,00</p></li>
+</ol>
+</section>
+</div>
+<p class="foot">Esta versão usa um veículo fictício e não se conecta ao AutoCiclo. Não pede cadastro, não faz upload e descarta as alterações ao fechar ou recarregar a página.</p>
+</main>
+</body>
+</html>
