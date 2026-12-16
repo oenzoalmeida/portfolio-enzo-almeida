@@ -64,7 +64,7 @@ export const categories = [
 
 export const availabilities = [
   { id: 'all', label: { pt: 'Todos', en: 'All' } },
-  { id: 'open-source', label: { pt: 'Código aberto', en: 'Open source' } },
+  { id: 'open-source', label: { pt: 'Código público', en: 'Public code' } },
   { id: 'demo', label: { pt: 'Demo online', en: 'Live demo' } },
   { id: 'private', label: { pt: 'Privado', en: 'Private' } }
 ];

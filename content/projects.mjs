@@ -18,12 +18,12 @@ export const projects = [
     "category": "ia",
     "applicationCategory": "BusinessApplication",
     "accent": "#a78bfa",
-    "isPrivate": true,
+    "isPrivate": false,
     "hasCompactAccess": true,
     "coverSource": "pentefino/interface.png",
     "appAccess": false,
     "links": {
-      "repo": null,
+      "repo": "https://github.com/oenzoalmeida/pentefino-publico",
       "live": null,
       "liveLabel": null
     },
@@ -41,7 +41,7 @@ export const projects = [
     ],
     "pt": {
       "coverSubtitle": "PDF e IA",
-      "status": "Em desenvolvimento · projeto privado",
+      "status": "Em desenvolvimento · código público",
       "tagline": "Revisão assistida de PDFs",
       "summary": "Ferramenta em desenvolvimento para identificar inconsistências em PDFs com análise assistida por IA.",
       "metaDesc": "Ferramenta em desenvolvimento para identificar inconsistências em PDFs com análise assistida por IA.",
@@ -64,7 +64,7 @@ export const projects = [
         {
           "heading": "Arquitetura",
           "paragraphs": [
-            "Backend Java/Spring Boot, frontend React e PostgreSQL, com autenticação, validação de PDFs, processamento assíncrono, tratamento de falhas e validação estruturada das respostas da IA. Código-fonte privado."
+            "Backend Java/Spring Boot, frontend React e PostgreSQL, com autenticação, validação de PDFs, processamento assíncrono, tratamento de falhas e validação estruturada das respostas da IA. Uma cópia revisada do código está disponível no GitHub."
           ],
           "flow": [
             "PDF",
@@ -104,8 +104,14 @@ export const projects = [
       ],
       "asideBlocks": [
         {
+          "type": "link",
+          "label": "Código no GitHub",
+          "href": "https://github.com/oenzoalmeida/pentefino-publico",
+          "variant": "main"
+        },
+        {
           "type": "note",
-          "text": "Projeto privado, em desenvolvimento."
+          "text": "Cópia revisada para consulta. Sem demonstração pública."
         }
       ],
       "hasAsideCover": false,
@@ -148,15 +154,15 @@ export const projects = [
         ],
         "tests": [
           "Backend com JUnit e MockMvc, incluindo concorrência do worker e o adapter do Gemini contra um servidor HTTP local. Frontend com Vitest e Testing Library, com um fluxo completo pela interface.",
-          "Números do README: 91 testes de backend (1 ignorado) e 25 de frontend. Nenhum teste chama a API real do Gemini."
+          "Na cópia pública, passaram 95 testes de backend e 33 de frontend. O teste de integração com S3 não foi executado. Nenhum teste chama a API real do Gemini."
         ],
         "learn": [
           "Uma fila em banco atende bem um MVP e permite escalar para mais instâncias sem trocar de mecanismo.",
           "Resposta de IA é entrada não confiável: precisa de validação antes de ser gravada."
         ],
-        "status": "MVP funcional de ponta a ponta, em desenvolvimento. O código é privado e não há demonstração pública autorizada. Não processa PDFs sem texto nativo (sem OCR), e o Gemini real ainda precisa de ajuste fino de parsing no uso contínuo.",
+        "status": "MVP funcional de ponta a ponta, em desenvolvimento. Uma cópia revisada do código pode ser consultada no GitHub. Não há demonstração pública. Não processa PDFs sem texto nativo (sem OCR), e o Gemini real ainda precisa de ajuste fino de parsing no uso contínuo.",
         "avail": [
-          "Privado",
+          "Cópia pública",
           "Não divulgada",
           "Disponível",
           "Em desenvolvimento"
@@ -165,7 +171,7 @@ export const projects = [
     },
     "en": {
       "coverSubtitle": "PDF and AI",
-      "status": "In development · private project",
+      "status": "In development · public code",
       "tagline": "AI-assisted PDF review",
       "summary": "A tool in development to identify inconsistencies in PDFs using AI-assisted analysis.",
       "metaDesc": "A tool in development to identify inconsistencies in PDFs using AI-assisted analysis.",
@@ -188,7 +194,7 @@ export const projects = [
         {
           "heading": "Architecture",
           "paragraphs": [
-            "Java/Spring Boot backend, React frontend and PostgreSQL, with authentication, PDF validation, asynchronous processing, failure handling and structured AI response validation. Private source code."
+            "Java/Spring Boot backend, React frontend and PostgreSQL, with authentication, PDF validation, asynchronous processing, failure handling and structured AI response validation. A reviewed copy of the code is available on GitHub."
           ],
           "flow": [
             "PDF",
@@ -228,8 +234,14 @@ export const projects = [
       ],
       "asideBlocks": [
         {
+          "type": "link",
+          "label": "Code on GitHub",
+          "href": "https://github.com/oenzoalmeida/pentefino-publico",
+          "variant": "main"
+        },
+        {
           "type": "note",
-          "text": "Private project in development."
+          "text": "Reviewed copy for reference. No public demo."
         }
       ],
       "hasAsideCover": false,
@@ -272,15 +284,15 @@ export const projects = [
         ],
         "tests": [
           "Backend with JUnit and MockMvc, including worker concurrency and the Gemini adapter against a local HTTP server. Frontend with Vitest and Testing Library, including a full flow through the UI.",
-          "README figures: 91 backend tests (1 skipped) and 25 frontend tests. No test calls the real Gemini API."
+          "The public copy passed 95 backend and 33 frontend tests. The S3 integration test was not run. No test calls the real Gemini API."
         ],
         "learn": [
           "A database-backed queue serves an MVP well and scales to more instances without changing the mechanism.",
           "AI output is untrusted input and needs validation before it is stored."
         ],
-        "status": "Working end-to-end MVP, still in development. The code is private and no public demo is authorized. It does not process PDFs without native text (no OCR), and the live Gemini integration may still need parsing adjustments.",
+        "status": "Working end-to-end MVP, still in development. A reviewed copy of the code is available on GitHub. There is no public demo. It does not process PDFs without native text (no OCR), and the live Gemini integration may still need parsing adjustments.",
         "avail": [
-          "Private",
+          "Public copy",
           "Not published",
           "Available",
           "In development"

@@ -23,12 +23,12 @@ for (const lang of ['pt', 'en']) {
     await expect(count).toContainText('16');
     await expect(page.locator('#estudo-ledgerflow')).toBeVisible();
 
-    // Filtros combináveis: categoria IA + acesso privado (PenteFino)
+    // Filtros combináveis: categoria IA + código público
     await page.locator('[data-filter-category="ia"]').click();
-    await page.locator('[data-filter-availability="private"]').click();
+    await page.locator('[data-filter-availability="open-source"]').click();
     await expect(page.locator('#estudo-pentefino')).toBeVisible();
-    await expect(page.locator('#estudo-conferevision')).toBeHidden();
-    await expect(count).toContainText('1');
+    await expect(page.locator('#estudo-conferevision')).toBeVisible();
+    await expect(count).toContainText('2');
 
     // Estado vazio: busca impossível
     await search.fill('tecnologia-inexistente-xyz');
@@ -50,7 +50,7 @@ for (const lang of ['pt', 'en']) {
     for (const id of ['calculadora-python', 'ledgerflow', 'devjourney']) {
       await expect(page.locator(`#estudo-${id}`)).toBeVisible();
     }
-    for (const id of ['autociclo', 'taskflow', 'conferevision', 'cofre', 'tls-lab']) {
+    for (const id of ['autociclo', 'taskflow', 'conferevision', 'cofre', 'tls-lab', 'pentefino']) {
       await expect(page.locator(`#estudo-${id}`)).toBeHidden();
     }
 

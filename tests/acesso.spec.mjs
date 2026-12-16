@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 // Cobertura especifica das 16 paginas de acesso (8 projetos, PT+EN).
 const dests={
- pentefino:{name:'PenteFino',system:null,github:null},
+ pentefino:{name:'PenteFino',system:null,github:'https://github.com/oenzoalmeida/pentefino-publico'},
  queueflow:{name:'QueueDesk',system:'https://queueflow-backend-oe.azurewebsites.net',github:'https://github.com/oenzoalmeida/queueflow'},
  conferevision:{name:'ConfereVision',system:'https://conferevision.vercel.app',github:'https://github.com/oenzoalmeida/ConfereVision'},
  syncflow:{name:'JobRelay',system:'https://syncflow-demo-oe-bzgygpc9h0hub0h5.brazilsouth-01.azurewebsites.net',github:'https://github.com/oenzoalmeida/syncflow'},
