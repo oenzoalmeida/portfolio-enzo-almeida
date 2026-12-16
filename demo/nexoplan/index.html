@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>NexoPlan | Laboratório de planejamento</title>
+<link rel="stylesheet" href="demo.css">
+<script type="module" src="demo.js"></script>
+</head><body>
+<header class="shell top">
+<a href="/projetos/taskflow/">Voltar ao projeto</a>
+<a href="en/" lang="en">English</a>
+</header>
+<main class="shell">
+<p class="tag">Laboratório de planejamento</p><h1>NexoPlan</h1>
+<p>Se uma tarefa atrasar, a entrega também atrasa? Mude a duração da interface e veja quando a folga acaba.</p>
+<section aria-labelledby="scenario">
+<h2 id="scenario">Projeto de exemplo</h2>
+<p>A integração só começa depois da API e da interface. A publicação só começa depois da integração.</p>
+<label for="delay">Atraso adicional na interface</label>
+<select id="delay" disabled><option value="0">0 dias</option><option value="1">1 dia</option><option value="2">2 dias</option><option value="3">3 dias</option></select>
+<noscript><p>Ative JavaScript para recalcular o cenário. Sem atraso, a entrega prevista é no dia 10.</p></noscript>
+</section>
+<section aria-labelledby="result">
+<h2 id="result">Resultado</h2>
+<p id="result-status" role="status" aria-atomic="true">Entrega prevista no dia 10. A interface tem 2 dias de folga.</p>
+<div id="timeline" hidden>
+<table><caption>Cronograma mais cedo, a partir do dia zero</caption>
+<thead><tr><th scope="col">Tarefa</th><th scope="col">Início</th><th scope="col">Fim</th><th scope="col">Folga</th></tr></thead><tbody id="schedule"></tbody></table>
+</div>
+<p class="note">A folga é quanto uma tarefa pode atrasar, sozinha, sem mudar a entrega. O cenário é fictício, ignora feriados e não se conecta à aplicação.</p>
+<details><summary>Sobre o cálculo</summary><p>O cronograma é calculado neste navegador com o módulo de caminho crítico do laboratório do NexoPlan. <a href="LICENSE.txt">Licença do módulo</a></p></details>
+</section></main></body></html>

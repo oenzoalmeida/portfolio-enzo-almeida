@@ -1,0 +1,43 @@
+export const tasks = [
+  {
+    "id": "design",
+    "duration": 2,
+    "dependsOn": []
+  },
+  {
+    "id": "api",
+    "duration": 4,
+    "dependsOn": [
+      "design"
+    ]
+  },
+  {
+    "id": "ui",
+    "duration": 2,
+    "dependsOn": [
+      "design"
+    ]
+  },
+  {
+    "id": "integration",
+    "duration": 3,
+    "dependsOn": [
+      "api",
+      "ui"
+    ]
+  },
+  {
+    "id": "release",
+    "duration": 1,
+    "dependsOn": [
+      "integration"
+    ]
+  },
+  {
+    "id": "documentation",
+    "duration": 2,
+    "dependsOn": [
+      "design"
+    ]
+  }
+];

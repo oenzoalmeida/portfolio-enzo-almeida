@@ -106,7 +106,8 @@ for (const { prefix, action, code, direct, close, labels, pix, sandbox } of vers
 const portfolioDemos = [
   ['pentefino', 'pentefino'],
   ['conferevision', 'conferevision'],
-  ['consumo-energia', 'energylab']
+  ['consumo-energia', 'energylab'],
+  ['taskflow', 'nexoplan']
 ];
 
 for (const en of [false, true]) {
