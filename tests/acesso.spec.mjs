@@ -9,7 +9,7 @@ const dests={
  ledgerflow:{name:'LedgerFlow',system:'https://ledgerflow-demo-oe-ecbweqg6engeg4hx.brazilsouth-01.azurewebsites.net',github:'https://github.com/oenzoalmeida/ledgerflow'},
  routelab:{name:'RouteLab',system:'https://routelab-c6r.pages.dev',github:'https://github.com/oenzoalmeida/routelab'},
  devjourney:{name:'DevJourney',system:'https://devjourney-app.netlify.app',github:'https://github.com/oenzoalmeida/devjourney'},
- autociclo:{name:'AutoCiclo',system:'https://autociclo.vercel.app',github:'https://github.com/oenzoalmeida/autociclo'}};
+ autociclo:{name:'AutoCiclo',system:'/demo/autociclo/',app:'https://autociclo.vercel.app',github:'https://github.com/oenzoalmeida/autociclo'}};
 for(const [slug,d] of Object.entries(dests)){
  for(const en of [false,true]){
   test('acesso '+slug+(en?' EN':' PT'),async({page},info)=>{
@@ -24,7 +24,7 @@ for(const [slug,d] of Object.entries(dests)){
    const btns=page.locator('main a.btn');
    const expected=(d.system?1:0)+(d.github?1:0)+(d.app?1:0)+1;
    await expect(btns).toHaveCount(expected);
-   if(d.system){const b=page.locator('main a.btn.primary').first();await expect(b).toHaveAttribute('href',d.system+(['pentefino','conferevision'].includes(slug)&&en?'en/':''));await expect(b).toHaveAttribute('rel',/noopener/);if(slug==='autociclo')await expect(b).toHaveText(en?'View presentation':'Ver apresentação');}
+   if(d.system){const b=page.locator('main a.btn.primary').first();await expect(b).toHaveAttribute('href',d.system+(['pentefino','conferevision','autociclo'].includes(slug)&&en?'en/':''));await expect(b).toHaveAttribute('rel',/noopener/);if(slug==='autociclo')await expect(b).toHaveText(en?'Try the demo':'Testar demonstração');}
    if(d.app) await expect(page.locator('main a.btn[href="'+d.app+'"]')).toHaveCount(1);
    if(d.github){await expect(page.locator('main a.btn[href="'+d.github+'"]')).toHaveCount(1);}
    else{await expect(page.locator('main a[href*="github.com"]')).toHaveCount(0);}
