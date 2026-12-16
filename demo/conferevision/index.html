@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ConfereVision | Demonstração simulada</title>
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header class="shell top">
+  <a href="/projetos/conferevision/">Voltar ao projeto</a>
+  <a href="en/" lang="en">English</a>
+</header>
+<main class="shell">
+  <p class="tag">Demonstração simulada</p>
+  <h1>ConfereVision</h1>
+  <p>Veja como uma conferência compara as peças de um kit com a lista esperada. Os resultados são preparados com formas geométricas. Esta demo não lê imagens nem executa detecção.</p>
+  <h2>Escolha um exemplo</h2>
+  <details name="cases" open>
+  <summary>Kit completo</summary>
+  <div class="case">
+    <div class="pieces" aria-hidden="true"><span class="piece circle"></span><span class="piece circle"></span><span class="piece square"></span><span class="piece square"></span><span class="piece triangle"></span></div>
+    <p class="verdict">Quantidades conferem</p>
+    <table>
+      <caption>Comparação por peça</caption>
+      <thead><tr><th scope="col">Peça</th><th scope="col">Esperado</th><th scope="col">Observado</th><th scope="col">Situação</th></tr></thead>
+      <tbody><tr><th scope="row">Círculos</th><td>2</td><td>2</td><td>Confere</td></tr><tr><th scope="row">Quadrados</th><td>2</td><td>2</td><td>Confere</td></tr><tr><th scope="row">Triângulos</th><td>1</td><td>1</td><td>Confere</td></tr></tbody>
+    </table>
+  </div>
+</details><details name="cases">
+  <summary>Kit com divergências</summary>
+  <div class="case">
+    <div class="pieces" aria-hidden="true"><span class="piece circle"></span><span class="piece square"></span><span class="piece square"></span><span class="piece triangle"></span><span class="piece triangle"></span></div>
+    <p class="verdict">Revisar: 1 círculo a menos e 1 triângulo a mais.</p>
+    <table>
+      <caption>Comparação por peça</caption>
+      <thead><tr><th scope="col">Peça</th><th scope="col">Esperado</th><th scope="col">Observado</th><th scope="col">Situação</th></tr></thead>
+      <tbody><tr><th scope="row">Círculos</th><td>2</td><td>1</td><td>Falta: 1</td></tr><tr><th scope="row">Quadrados</th><td>2</td><td>2</td><td>Confere</td></tr><tr><th scope="row">Triângulos</th><td>1</td><td>2</td><td>Excesso: 1</td></tr></tbody>
+    </table>
+  </div>
+</details>
+  <p class="note">No sistema real, faltas e excedentes são indícios para revisão humana.</p>
+</main></body></html>

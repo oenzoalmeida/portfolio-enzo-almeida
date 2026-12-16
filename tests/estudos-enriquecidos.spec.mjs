@@ -35,8 +35,8 @@ const applicationLinks = [
   [
     "conferevision",
     "https://conferevision.vercel.app",
-    "Acessar aplicação",
-    "Open application",
+    "Abrir aplicação (com login)",
+    "Open application (sign-in required)",
     "Acesso com login",
     "Sign-in required"
   ],
@@ -54,9 +54,17 @@ for (const [id, href, ptLink, enLink, ptAccess, enAccess] of applicationLinks) {
   for (const [prefix, label, field, access] of [['',ptLink,'Aplicação',ptAccess],['/en',enLink,'Application',enAccess]]) {
    await page.goto(prefix + '/');
    await page.locator('#estudo-' + id + ' .project-cover-link').click();
-   await expect(page.getByRole('dialog').locator('.destination-choices a').first()).toHaveAttribute('href', href);
+   const demo = id === 'conferevision';
+   const catalogHref = demo ? 'https://portfolio-enzo-almeida.pages.dev/demo/conferevision/' : href;
+   await expect(page.getByRole('dialog').locator('.destination-choices a').first()).toHaveAttribute('href', catalogHref);
    await page.goto(prefix + '/projetos/' + id + '/');
    await expect(page.getByRole('link', {name: label, exact: true})).toHaveAttribute('href', href);
+   if (demo) {
+    const demoLabel = prefix ? 'Open simulated demo' : 'Abrir demonstração simulada';
+    await expect(page.getByRole('link', {name: demoLabel, exact: true})).toHaveAttribute(
+     'href', '/demo/conferevision/' + (prefix ? 'en/' : '')
+    );
+   }
    const availability = page.locator('dl.availability > div').filter({has: page.getByText(field, {exact: true})});
    await expect(availability.locator('dd')).toHaveText(access);
   }
