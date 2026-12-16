@@ -1,17 +1,21 @@
 # Portfólio de Enzo Almeida
 
-Site de apresentação profissional de Enzo Almeida, desenvolvedor de software júnior na Zé Registra e estudante de Ciência da Computação (UNIP). Reúne 16 estudos de caso de projetos pessoais e acadêmicos em português (`pt-BR`) e inglês (`en`), 12 páginas compactas de acesso (`/acesso/`), currículos nos dois idiomas e arquitetura estática sem frameworks de runtime.
+Site de apresentação profissional de Enzo Almeida, desenvolvedor de software júnior na Zé Registra e estudante de Ciência da Computação (UNIP). Reúne 16 projetos, com estudos de caso e currículos em português e inglês. Os projetos estão organizados por finalidade: autorais, de uso pessoal e familiar e da faculdade.
 
-Produção: https://portfolio-enzo-almeida.pages.dev/
+**[Abrir o portfólio oficial](https://portfolio-enzo-almeida.pages.dev/)** · [English version](https://portfolio-enzo-almeida.pages.dev/en/)
+
+[![Página inicial com apresentação, currículo e entrada para os projetos](docs/portfolio-preview.webp)](https://portfolio-enzo-almeida.pages.dev/)
+
+Captura da página inicial em desktop. O link acima abre a versão publicada.
 
 ## Arquitetura e fonte única de verdade
 
-O projeto preserva HTML, CSS e JavaScript estáticos no navegador (zero dependências de runtime) com geração determinística em Node.js ESM:
+O projeto preserva HTML, CSS e JavaScript estáticos no navegador (zero dependências de runtime) com geração em Node.js ESM. O build escreve somente em `dist/`, a pasta publicada no Cloudflare Pages:
 
 - `content/projects.mjs`: fonte única de verdade dos 16 projetos (metadados, links, stack, estudos de caso PT-BR e EN, capturas e fronteiras de privacidade).
 - `content/site.mjs`: identidade profissional, experiência, competências técnicas com evidências práticas e dicionário de traduções PT-BR/EN.
 - `content/schema.mjs`: validação automatizada de schema, paridade bilíngue, regras editoriais e privacidade.
-- `scripts/templates/`: templates reutilizáveis para home (`/` e `/en/`), estudos de caso em português e inglês, página `404.html`, Style Guide interno (`/style-guide/`, `noindex`) e feeds (`sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, `assets/search-index.json`).
+- `scripts/templates/`: templates reutilizáveis para home (`/` e `/en/`), estudos de caso em português e inglês, página `404.html`, Style Guide interno (`/style-guide/`, `noindex`), 16 rotas compactas de acesso (oito por idioma) e feeds (`sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, `assets/search-index.json`).
 - `assets/css/` (`01-tokens.css` a `08-responsive.css`) e `assets/acesso.css`: design system modular consolidado em `assets/site.css` no build.
 - `assets/js/core/` e `assets/js/modules/`: lógica pura testável (filtros, busca global e projetos relacionados) separada da camada de DOM (navegação, Command Palette `Ctrl+K`, Lightbox de capturas e efeitos visuais `#221`), consolidada em `assets/site.js`.
 
@@ -20,15 +24,12 @@ O projeto preserva HTML, CSS e JavaScript estáticos no navegador (zero dependê
 Requer Node.js 22.
 
 ```sh
-npm install
-npm run lint
-npm run test:unit
-npm run build
-npm run validate
+npm ci
+npm run check:all
 node scripts/serve-dist.mjs
 ```
 
-Acesse http://127.0.0.1:8000 (ou http://127.0.0.1:8000/style-guide/ para o catálogo interno de componentes).
+Acesse http://127.0.0.1:8000. Para os testes de navegador, instale o Chromium uma vez com `npx playwright install chromium` e execute `npm test` depois de encerrar o servidor local.
 
 ### Principais comandos
 

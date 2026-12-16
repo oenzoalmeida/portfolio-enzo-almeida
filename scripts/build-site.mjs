@@ -1,11 +1,8 @@
-// Pipeline de build estatico deterministico:
-// 1. Valida schema e paridade PT-BR/EN da fonte unica de verdade (content/).
-// 2. Consolida CSS (assets/css/* -> assets/site.css) e JS (assets/js/* -> assets/site.js).
-// 3. Gera paginas HTML (/, /en/, 28 estudos de caso, 404.html, /style-guide/) e feeds (sitemap.xml, robots.txt, llms.txt, llms-full.txt, search-index.json).
-// 4. Monta dist/ somente com artefatos necessarios de publicacao e gera 14 OG PNGs + 28 capas 1200x630.
+// Gera a versão publicada do portfólio exclusivamente em dist/.
+// A fonte permanece em content/, scripts/ e nos ativos estáticos versionados.
 
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
 import { projects } from '../content/projects.mjs';
 import { experienceSteps, siteConfig, skillGroups, translations } from '../content/site.mjs';
@@ -47,7 +44,6 @@ function bundleCss() {
     .sort();
   const bundled =
     cssModules.map((f) => readFileSync(join('assets', 'css', f), 'utf8').trim()).join('\n\n') + '\n';
-  writeFileSync(join('assets', 'site.css'), bundled);
   const minified = minifyCss(bundled);
   return { count: cssModules.length, bytes: Buffer.byteLength(minified), minified };
 }
@@ -101,15 +97,13 @@ function bundleJs() {
     ''
   ].join('\n');
 
-  writeFileSync(join('assets', 'site.js'), bundled);
   const compacted = compactJs(bundled);
   return { count: coreFiles.length + modFiles.length, bytes: Buffer.byteLength(compacted), compacted };
 }
 
 function writePage(baseDir, relPath, content) {
   const full = join(baseDir, relPath);
-  const dir = full.slice(0, Math.max(full.lastIndexOf('/'), full.lastIndexOf('\\')));
-  if (dir) mkdirSync(dir, { recursive: true });
+  mkdirSync(dirname(full), { recursive: true });
   writeFileSync(full, content);
 }
 
@@ -127,62 +121,50 @@ if (dataErrors.length > 0) {
 const cssStats = bundleCss();
 const jsStats = bundleJs();
 
-// 3. Geracao de paginas HTML e feeds (mantidos sincronizados na raiz e copiados para dist/)
-writePage('.', 'index.html', renderHomePage(projects, 'pt'));
-writePage('.', join('en', 'index.html'), renderHomePage(projects, 'en'));
+// 3. Geracao de paginas HTML e feeds diretamente em dist/
+const output = 'dist';
+rmSync(output, { recursive: true, force: true });
+mkdirSync(output, { recursive: true });
+writePage(output, 'index.html', renderHomePage(projects, 'pt'));
+writePage(output, join('en', 'index.html'), renderHomePage(projects, 'en'));
 
 for (const project of projects) {
-  writePage('.', join('projetos', project.id, 'index.html'), renderCaseStudyPage(project, projects, 'pt'));
+  writePage(output, join('projetos', project.id, 'index.html'), renderCaseStudyPage(project, projects, 'pt'));
   writePage(
-    '.',
+    output,
     join('en', 'projetos', project.id, 'index.html'),
     renderCaseStudyPage(project, projects, 'en')
   );
 }
 
-writePage('.', '404.html', renderNotFoundPage(projects));
-writePage('.', join('style-guide', 'index.html'), renderStyleGuidePage(projects));
-writeFileSync('sitemap.xml', generateSitemapXml(projects, siteConfig));
-writeFileSync('robots.txt', generateRobotsTxt(siteConfig));
-writeFileSync('llms.txt', generateLlmsTxt(projects, siteConfig, experienceSteps));
-writeFileSync('llms-full.txt', generateLlmsFullTxt(projects, siteConfig, experienceSteps, skillGroups));
-writeFileSync(
+writePage(output, '404.html', renderNotFoundPage(projects));
+writePage(output, join('style-guide', 'index.html'), renderStyleGuidePage(projects));
+writePage(output, 'sitemap.xml', generateSitemapXml(projects, siteConfig));
+writePage(output, 'robots.txt', generateRobotsTxt(siteConfig));
+writePage(output, 'llms.txt', generateLlmsTxt(projects, siteConfig, experienceSteps));
+writePage(output, 'llms-full.txt', generateLlmsFullTxt(projects, siteConfig, experienceSteps, skillGroups));
+writePage(
+  output,
   join('assets', 'search-index.json'),
   generateSearchIndexJson(projects, experienceSteps, skillGroups)
 );
 
-// 4. Montagem limpa de dist/ (sem fragmentos fonte assets/css/, assets/js/ nem thumbnails obsoletos)
-const output = 'dist';
-rmSync(output, { recursive: true, force: true });
-mkdirSync(output, { recursive: true });
+// 4. Copia apenas os arquivos estaticos de origem e consolida os bundles
 writeFileSync(
   join(output, '_headers'),
   renderCloudflareHeaders(JSON.parse(readFileSync('vercel.json', 'utf8')))
 );
 
-for (const path of [
-  'index.html',
-  '404.html',
-  'en',
-  'projetos',
-  'acesso',
-  'academico',
-  'style-guide',
-  'robots.txt',
-  'sitemap.xml',
-  'llms.txt',
-  'llms-full.txt',
-  'og-image.png',
-  'og-image-v2.png'
-]) {
-  cpSync(path, join(output, path), { recursive: true });
+for (const path of ['acesso', join('en', 'acesso'), 'academico', 'og-image.png', 'og-image-v2.png']) {
+  const destination = join(output, path);
+  mkdirSync(dirname(destination), { recursive: true });
+  cpSync(path, destination, { recursive: true });
 }
 
 mkdirSync(join(output, 'assets'), { recursive: true });
 for (const assetPath of [
   'acesso.css',
   'style-guide.css',
-  'search-index.json',
   'curriculo-enzo-almeida.pdf',
   'curriculo-enzo-almeida-en.pdf',
   'perfil-profissional-enzo-almeida.pdf',
@@ -195,7 +177,7 @@ for (const assetPath of [
 writeFileSync(join(output, 'assets', 'site.css'), cssStats.minified);
 writeFileSync(join(output, 'assets', 'site.js'), jsStats.compacted);
 
-// 5. Renderizacao das 14 imagens Open Graph (1200x630) em PNG
+// 5. Renderizacao das imagens Open Graph (1200x630) em PNG
 mkdirSync(join(output, 'assets', 'og'), { recursive: true });
 for (const project of projects) {
   const editorial = readEditorialCover(project, 'pt');
@@ -221,9 +203,17 @@ for (const project of projects) {
   writeFileSync(join(output, 'assets', 'og', project.id + '.png'), png.asPng());
 }
 
-// 6. Renderizacao das 28 capas padronizadas 1200x630 (PT-BR e EN)
+// 6. Renderizacao das capas padronizadas 1200x630 (PT-BR e EN)
 const renderedCovers = renderCovers(output, projects);
+const accessPages = ['acesso', join('en', 'acesso')].reduce(
+  (total, path) =>
+    total +
+    readdirSync(join(output, path), { withFileTypes: true }).filter(
+      (entry) => entry.isDirectory() && existsSync(join(output, path, entry.name, 'index.html'))
+    ).length,
+  0
+);
 
 console.log(
-  `Build estático concluído: ${projects.length * 2 + 2} páginas principais, 12 páginas de acesso, 404, Style Guide, ${projects.length} imagens OG, ${renderedCovers} capas, CSS (${cssStats.count} módulos, ${cssStats.bytes} B) e JS (${jsStats.count} módulos, ${jsStats.bytes} B).`
+  `Build estático concluído: ${projects.length * 2 + 2} páginas principais, ${accessPages} páginas de acesso, 404, Style Guide, ${projects.length} imagens OG, ${renderedCovers} capas, CSS (${cssStats.count} módulos, ${cssStats.bytes} B) e JS (${jsStats.count} módulos, ${jsStats.bytes} B).`
 );

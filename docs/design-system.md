@@ -17,7 +17,7 @@ Os oito módulos são concatenados em ordem determinística:
 7. `assets/css/07-effects.css`: efeitos visuais nativos (#221) com fallback para `prefers-reduced-motion: reduce` e `forced-colors: active`.
 8. `assets/css/08-responsive.css`: breakpoints consolidados para desktop, tablet largo (`768px` a `960px`), tablet estreito (`700px` a `767px`) e mobile (`<= 680px` e `<= 420px`).
 
-As 12 páginas compactas de `/acesso/` utilizam `assets/acesso.css`, eliminando blocos `<style>` inline e viabilizando `Content-Security-Policy` com `style-src 'self'`.
+As 16 páginas compactas de `/acesso/` utilizam `assets/acesso.css`, eliminando blocos `<style>` inline e viabilizando `Content-Security-Policy` com `style-src 'self'`.
 
 ## 2. Design Tokens Semânticos
 

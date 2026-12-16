@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /style-guide/
-Sitemap: https://portfolio-enzo-almeida.pages.dev/sitemap.xml
