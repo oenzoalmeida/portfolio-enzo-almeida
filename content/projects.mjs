@@ -1621,11 +1621,11 @@ export const projects = [
     "appAccess": true,
     "links": {
       "repo": "https://github.com/oenzoalmeida/autociclo",
-      "live": "https://autociclo.vercel.app",
-      "liveKind": "presentation",
+      "live": "https://portfolio-enzo-almeida.pages.dev/demo/autociclo/",
+      "liveKind": "demo",
       "liveLabel": {
-        "pt": "Ver apresentação",
-        "en": "View presentation"
+        "pt": "Testar demonstração",
+        "en": "Try the demo"
       }
     },
     "cardTags": [
@@ -1720,6 +1720,12 @@ export const projects = [
         {
           "type": "link",
           "variant": "main",
+          "href": "/demo/autociclo/",
+          "label": "Testar demonstração"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
           "href": "https://autociclo.vercel.app",
           "label": "Ver apresentação"
         },
@@ -1862,6 +1868,12 @@ export const projects = [
         {
           "type": "link",
           "variant": "main",
+          "href": "/demo/autociclo/en/",
+          "label": "Try the demo"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
           "href": "https://autociclo.vercel.app",
           "label": "View presentation"
         },

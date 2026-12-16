@@ -54,17 +54,19 @@ for (const [id, href, ptLink, enLink, ptAccess, enAccess] of applicationLinks) {
   for (const [prefix, label, field, access] of [['',ptLink,'Aplicação',ptAccess],['/en',enLink,'Application',enAccess]]) {
    await page.goto(prefix + '/');
    await page.locator('#estudo-' + id + ' .project-cover-link').click();
-   const demo = id === 'conferevision';
+   const demo = ['conferevision', 'autociclo'].includes(id);
    const catalogHref = demo
-    ? 'https://portfolio-enzo-almeida.pages.dev/demo/conferevision/' + (prefix ? 'en/' : '')
+    ? 'https://portfolio-enzo-almeida.pages.dev/demo/' + id + '/' + (prefix ? 'en/' : '')
     : href;
    await expect(page.getByRole('dialog').locator('.destination-choices a').first()).toHaveAttribute('href', catalogHref);
    await page.goto(prefix + '/projetos/' + id + '/');
    await expect(page.getByRole('link', {name: label, exact: true})).toHaveAttribute('href', href);
    if (demo) {
-    const demoLabel = prefix ? 'Open simulated demo' : 'Abrir demonstração simulada';
+    const demoLabel = id === 'autociclo'
+     ? (prefix ? 'Try the demo' : 'Testar demonstração')
+     : (prefix ? 'Open simulated demo' : 'Abrir demonstração simulada');
     await expect(page.getByRole('link', {name: demoLabel, exact: true})).toHaveAttribute(
-     'href', '/demo/conferevision/' + (prefix ? 'en/' : '')
+     'href', '/demo/' + id + '/' + (prefix ? 'en/' : '')
     );
    }
    const availability = page.locator('dl.availability > div').filter({has: page.getByText(field, {exact: true})});
