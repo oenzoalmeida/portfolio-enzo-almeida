@@ -125,7 +125,7 @@ export function renderStyleGuidePage(projects) {
     '<a href="#sg-tipografia">Tipografia</a>',
     '<a href="#sg-componentes">Componentes</a>',
     '<a href="#sg-estados">Estados e A11y</a>',
-    '<a class="outline" href="/">Voltar ao portfólio ↗</a>',
+    '<a class="outline" href="/">Voltar ao portfólio</a>',
     '</div>',
     '</nav>',
     '</header>'

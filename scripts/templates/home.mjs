@@ -63,6 +63,8 @@ export function renderProjectCard(project, lang) {
 
   const destinations = renderDestinationLinks(project, lang);
   const destinationCopyForLang = destinationCopy[lang];
+  const accessLabel =
+    !project.isPrivate && project.links.live ? destinationCopyForLang.kinds[project.links.liveKind] : null;
   const cardLinks = [
     destinations
       ? `<a href="${escAttr(href)}" aria-label="${escAttr(t.projectsSection.coverAriaPrefix + project.name)}" data-open-destinations hidden>${esc(destinationCopyForLang.open)}</a>`
@@ -81,6 +83,9 @@ export function renderProjectCard(project, lang) {
     '</a>',
     '<div class="tilebody">',
     loc.status ? `<div class="project-status">${esc(loc.status)}</div>` : '',
+    accessLabel && loc.status !== accessLabel
+      ? `<div class="project-status" data-card-access>${esc(accessLabel)}</div>`
+      : '',
     complementary ? `<div class="project-status">${esc(t.projectsSection.academicComplement)}</div>` : '',
     `<span class="tagline">${esc(loc.tagline)}</span>`,
     `<h3>${esc(project.name)}</h3>`,
@@ -303,8 +308,8 @@ export function renderHomePage(projects, lang) {
     '</div>',
     '<div class="cta">',
     `<a class="btn main" href="mailto:${escAttr(siteConfig.author.email)}">${esc(siteConfig.author.email)}</a>`,
-    `<a aria-label="${escAttr(t.contactSection.linkedinAria)}" class="btn main" href="${escAttr(siteConfig.author.linkedin)}" rel="noopener noreferrer" target="_blank">LinkedIn ↗</a>`,
-    `<a class="btn" href="${escAttr(siteConfig.author.github)}" rel="noopener noreferrer" target="_blank">GitHub ↗</a>`,
+    `<a aria-label="${escAttr(t.contactSection.linkedinAria)}" class="btn main" href="${escAttr(siteConfig.author.linkedin)}" rel="noopener noreferrer" target="_blank">LinkedIn</a>`,
+    `<a class="btn" href="${escAttr(siteConfig.author.github)}" rel="noopener noreferrer" target="_blank">GitHub</a>`,
     `<a class="btn" download="${escAttr(res.profileFile)}" href="${escAttr(res.profile)}">${esc(t.contactSection.profileBtn)}</a>`,
     `<a class="btn" download="${escAttr(res.resumeFile)}" href="${escAttr(res.resume)}">${esc(t.contactSection.resumeBtn)}</a>`,
     '</div>',

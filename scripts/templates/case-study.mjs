@@ -1,3 +1,4 @@
+import { caseOpenings, caseOpeningLabels } from '../../content/case-openings.mjs';
 import { hasEditorialCover } from '../covers.mjs';
 // Template reutilizavel para as 28 paginas de estudos de caso (PT-BR e EN).
 import { existsSync, readFileSync } from 'node:fs';
@@ -38,6 +39,7 @@ export function renderCaseStudyPage(project, allProjects, lang) {
   const cs = t.caseStudy;
   const loc = project[lang];
   const detail = loc.caseStudy;
+  const opening = caseOpenings[project.id];
   const canonicalPath = t.casePrefix + project.id + '/';
   const altPath = t.altCasePrefix + project.id + '/';
   const categoryObj = categories.find((c) => c.id === project.category);
@@ -196,21 +198,42 @@ export function renderCaseStudyPage(project, allProjects, lang) {
   }
   const evidenceHtml = `${h2(cs.evidenceHeading)}<div class="evidence">${evidenceParts.join('')}</div>`;
 
-  const screenshotsHtml = (loc.screenshots || [])
-    .map((shot, idx) => {
-      const dims = readPngDimensions(shot.src);
-      const dimAttrs = dims ? ` width="${dims.width}" height="${dims.height}"` : '';
-      return [
-        '<figure class="screenshot">',
-        `<button type="button" class="screenshot-trigger" data-lightbox-trigger data-lightbox-index="${idx}" data-lightbox-src="${escAttr(shot.src)}" data-lightbox-alt="${escAttr(shot.alt)}" data-lightbox-caption="${escAttr(shot.caption)}" data-lightbox-kind="real" aria-label="${escAttr(cs.galleryZoomHint + ': ' + shot.alt)}">`,
-        `<img alt="${escAttr(shot.alt)}" src="${escAttr(shot.src)}"${dimAttrs} loading="lazy" decoding="async"/>`,
-        `<span class="screenshot-zoom-hint" aria-hidden="true">${esc(cs.galleryZoomHint)} ⤢</span>`,
-        '</button>',
-        `<figcaption>${esc(shot.caption)}</figcaption>`,
-        '</figure>'
-      ].join('');
-    })
+  const evidenceHref = `#${headings.at(-1).id}`;
+  const renderScreenshot = (shot, idx) => {
+    const dims = readPngDimensions(shot.src);
+    const dimAttrs = dims ? ` width="${dims.width}" height="${dims.height}"` : '';
+    return [
+      '<figure class="screenshot">',
+      `<button type="button" class="screenshot-trigger" data-lightbox-trigger data-lightbox-index="${idx}" data-lightbox-src="${escAttr(shot.src)}" data-lightbox-alt="${escAttr(shot.alt)}" data-lightbox-caption="${escAttr(shot.caption)}" data-lightbox-kind="real" aria-label="${escAttr(cs.galleryZoomHint + ': ' + shot.alt)}">`,
+      `<img alt="${escAttr(shot.alt)}" src="${escAttr(shot.src)}"${dimAttrs} loading="lazy" decoding="async"/>`,
+      `<span class="screenshot-zoom-hint" aria-hidden="true">${esc(cs.galleryZoomHint)}</span>`,
+      '</button>',
+      `<figcaption>${esc(shot.caption)}</figcaption>`,
+      '</figure>'
+    ].join('');
+  };
+  const screenshots = loc.screenshots || [];
+  const leadShot = opening && screenshots.find((shot) => shot.src === opening.shot);
+  if (opening && !leadShot) throw Error(`Captura de abertura ausente: ${project.id} (${lang})`);
+  const screenshotsHtml = screenshots
+    .filter((shot) => shot !== leadShot)
+    .map((shot, index) => renderScreenshot(shot, index + (leadShot ? 1 : 0)))
     .join('');
+  const openingCopy = caseOpeningLabels[lang];
+  const openingHtml = opening
+    ? [
+        '<section class="case-opening" aria-labelledby="case-opening-title">',
+        `<h2 id="case-opening-title">${esc(openingCopy.title)}</h2>`,
+        '<dl>',
+        ...opening[lang].map(
+          (value, index) => `<div><dt>${esc(openingCopy.fields[index])}</dt><dd>${esc(value)}</dd></div>`
+        ),
+        '</dl>',
+        `<a class="case-evidence-link" href="${escAttr(evidenceHref)}">${esc(openingCopy.evidence)}</a>`,
+        renderScreenshot(leadShot, 0),
+        '</section>'
+      ].join('')
+    : '';
 
   // 4. Projetos relacionados (calculados por categoria e tecnologias em comum)
   const related = getRelatedProjects(project, allProjects, 3);
@@ -253,7 +276,7 @@ export function renderCaseStudyPage(project, allProjects, lang) {
   // 6. Indice de secoes (TOC) gerado a partir dos h2 coletados
   const tocHtml =
     headings.length >= 4
-      ? `<nav class="case-toc" aria-label="${escAttr(cs.tocAria)}"><details open data-case-toc><summary class="case-toc-title">${esc(cs.tocTitle)}</summary><ol>${headings.map((item) => `<li><a href="#${escAttr(item.id)}">${esc(item.text)}</a></li>`).join('')}</ol></details></nav>`
+      ? `<nav class="case-toc" aria-label="${escAttr(cs.tocAria)}"><details${opening ? '' : ' open'} data-case-toc><summary class="case-toc-title">${esc(cs.tocTitle)}</summary><ol>${headings.map((item) => `<li><a href="#${escAttr(item.id)}">${esc(item.text)}</a></li>`).join('')}</ol></details></nav>`
       : '';
 
   // 7. Aside lateral
@@ -263,14 +286,14 @@ export function renderCaseStudyPage(project, allProjects, lang) {
         return `<p>${esc(block.text)}</p>`;
       }
       const cls = block.variant === 'main' ? 'btn main' : 'btn';
-      return `<a class="${cls}" href="${escAttr(block.href)}" rel="noopener noreferrer" target="_blank">${esc(block.label)} ↗</a>`;
+      return `<a class="${cls}" href="${escAttr(block.href)}" rel="noopener noreferrer" target="_blank">${esc(block.label)}</a>`;
     })
     .join('');
 
   const asideCoverHtml = hasEditorialCover(project, lang)
     ? `<figure class="aside-cover"><img alt="${escAttr(coverAlt(project, lang))}" src="${escAttr(coverUrl(project.id, lang))}" width="1200" height="630" loading="lazy" decoding="async"/></figure>`
     : loc.hasAsideCover && project.coverSource
-      ? `<figure class="aside-cover"><button type="button" class="screenshot-trigger" data-lightbox-trigger data-lightbox-index="0" data-lightbox-src="${escAttr(coverUrl(project.id, lang))}" data-lightbox-alt="${escAttr(coverAlt(project, lang))}" data-lightbox-caption="${escAttr(coverAlt(project, lang))}" data-lightbox-kind="real" aria-label="${escAttr(cs.galleryZoomHint + ': ' + coverAlt(project, lang))}"><img alt="${escAttr(coverAlt(project, lang))}" src="${escAttr(coverUrl(project.id, lang))}" width="1200" height="630" loading="lazy" decoding="async"/><span class="screenshot-zoom-hint" aria-hidden="true">${esc(cs.galleryZoomHint)} ⤢</span></button></figure>`
+      ? `<figure class="aside-cover"><button type="button" class="screenshot-trigger" data-lightbox-trigger data-lightbox-index="0" data-lightbox-src="${escAttr(coverUrl(project.id, lang))}" data-lightbox-alt="${escAttr(coverAlt(project, lang))}" data-lightbox-caption="${escAttr(coverAlt(project, lang))}" data-lightbox-kind="real" aria-label="${escAttr(cs.galleryZoomHint + ': ' + coverAlt(project, lang))}"><img alt="${escAttr(coverAlt(project, lang))}" src="${escAttr(coverUrl(project.id, lang))}" width="1200" height="630" loading="lazy" decoding="async"/><span class="screenshot-zoom-hint" aria-hidden="true">${esc(cs.galleryZoomHint)}</span></button></figure>`
       : '';
 
   const asideHtml = `<aside><h3>${esc(cs.asideTitle)}</h3>${asideBlocksHtml}${asideCoverHtml}</aside>`;
@@ -304,7 +327,7 @@ export function renderCaseStudyPage(project, allProjects, lang) {
     '</div>'
   ].join('');
 
-  const articleHtml = `<article>${tocHtml}${editorialHtml}${enrichedHtml}${evidenceHtml}${screenshotsHtml}${relatedHtml}${pagerHtml}</article>`;
+  const articleHtml = `<article>${openingHtml}${tocHtml}${editorialHtml}${enrichedHtml}${evidenceHtml}${screenshotsHtml}${relatedHtml}${pagerHtml}</article>`;
   const main = `<main id="conteudo" class="case wrap">${navBarHtml}${caseHeroHtml}<div class="case-layout">${articleHtml}${asideHtml}</div></main>`;
   const footer = renderFooter({ lang });
 
