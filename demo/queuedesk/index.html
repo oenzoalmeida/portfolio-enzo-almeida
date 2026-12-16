@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>QueueDesk | Demonstração de atendimento</title>
+<link rel="stylesheet" href="demo.css"><script type="module" src="demo.js"></script>
+</head><body>
+<header class="shell top">
+<a href="/projetos/queueflow/">Voltar ao projeto</a>
+<a href="en/" lang="en">English</a>
+</header>
+<main class="shell">
+<p class="tag">Demonstração interativa</p><h1>QueueDesk</h1>
+<p>Emita uma senha no totem, chame no guichê e acompanhe a mudança no painel.</p>
+<p class="note">Tudo acontece neste navegador, com senhas fictícias e sem login. A fila segue a ordem de emissão neste exemplo. Ela não reproduz as regras de prioridade da aplicação real.</p>
+<noscript><p>Ative JavaScript para experimentar as etapas de atendimento.</p></noscript>
+<div class="layout">
+<section aria-labelledby="kiosk">
+<h2 id="kiosk">1. Totem</h2>
+<form id="ticket-form">
+<fieldset><legend>Tipo de atendimento</legend>
+<label><input type="radio" name="type" value="normal" checked>Atendimento normal</label>
+<label><input type="radio" name="type" value="priority">Atendimento prioritário</label>
+</fieldset>
+<button id="issue" type="submit" disabled>Emitir minha senha</button>
+</form>
+<p class="counts">Última senha emitida: <strong id="last-issued">∅</strong></p>
+<p class="note">Até cinco senhas podem aguardar no exemplo.</p>
+</section>
+<section aria-labelledby="desk">
+<h2 id="desk">2. Guichê 01</h2>
+<div class="actions">
+<button id="call" type="button" disabled>Chamar próximo</button>
+<button id="start" type="button" disabled>Iniciar atendimento</button>
+<button id="finish" type="button" disabled>Finalizar atendimento</button>
+</div>
+<p class="counts">Atendimentos finalizados: <strong id="served">0</strong></p>
+</section>
+<section aria-labelledby="display">
+<h2 id="display">3. Painel de chamadas</h2>
+<p id="current" class="readout">Nenhuma senha chamada</p>
+<p id="phase"></p>
+<p class="counts">Aguardando: <strong id="waiting">0</strong></p>
+<p id="waiting-empty">Ninguém aguardando.</p>
+<ol id="waiting-list" aria-label="Senhas aguardando"></ol>
+</section>
+</div>
+<p id="activity" role="status" aria-atomic="true"></p>
+<button id="reset" type="button" disabled>Reiniciar demonstração</button>
+</main></body></html>

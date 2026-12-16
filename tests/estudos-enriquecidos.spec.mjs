@@ -27,8 +27,8 @@ const applicationLinks = [
   [
     "queueflow",
     "https://queueflow-backend-oe.azurewebsites.net",
-    "Acessar aplicação",
-    "Open application",
+    "Abrir aplicação (com login)",
+    "Open application (sign-in required)",
     "Acesso com login",
     "Sign-in required"
   ],
@@ -54,19 +54,20 @@ for (const [id, href, ptLink, enLink, ptAccess, enAccess] of applicationLinks) {
   for (const [prefix, label, field, access] of [['',ptLink,'Aplicação',ptAccess],['/en',enLink,'Application',enAccess]]) {
    await page.goto(prefix + '/');
    await page.locator('#estudo-' + id + ' .project-cover-link').click();
-   const demo = ['conferevision', 'autociclo'].includes(id);
+   const demo = { conferevision: 'conferevision', autociclo: 'autociclo', queueflow: 'queuedesk' }[id];
    const catalogHref = demo
-    ? 'https://portfolio-enzo-almeida.pages.dev/demo/' + id + '/' + (prefix ? 'en/' : '')
+    ? 'https://portfolio-enzo-almeida.pages.dev/demo/' + demo + '/' + (prefix ? 'en/' : '')
     : href;
    await expect(page.getByRole('dialog').locator('.destination-choices a').first()).toHaveAttribute('href', catalogHref);
    await page.goto(prefix + '/projetos/' + id + '/');
    await expect(page.getByRole('link', {name: label, exact: true})).toHaveAttribute('href', href);
    if (demo) {
-    const demoLabel = id === 'autociclo'
-     ? (prefix ? 'Try the demo' : 'Testar demonstração')
+    const demoLabel = id === 'queueflow'
+     ? (prefix ? 'Open service desk demo' : 'Abrir demonstração de atendimento')
+     : id === 'autociclo' ? (prefix ? 'Try the demo' : 'Testar demonstração')
      : (prefix ? 'Open simulated demo' : 'Abrir demonstração simulada');
     await expect(page.getByRole('link', {name: demoLabel, exact: true})).toHaveAttribute(
-     'href', '/demo/' + id + '/' + (prefix ? 'en/' : '')
+     'href', '/demo/' + demo + '/' + (prefix ? 'en/' : '')
     );
    }
    const availability = page.locator('dl.availability > div').filter({has: page.getByText(field, {exact: true})});
