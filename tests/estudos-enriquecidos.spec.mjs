@@ -54,7 +54,7 @@ for (const [id, href, ptLink, enLink, ptAccess, enAccess] of applicationLinks) {
   for (const [prefix, label, field, access] of [['',ptLink,'Aplicação',ptAccess],['/en',enLink,'Application',enAccess]]) {
    await page.goto(prefix + '/');
    await page.locator('#estudo-' + id + ' .project-cover-link').click();
-   const demo = { conferevision: 'conferevision', queueflow: 'queuedesk' }[id];
+   const demo = { conferevision: 'conferevision', autociclo: 'autociclo', queueflow: 'queuedesk' }[id];
    const catalogHref = demo
     ? 'https://portfolio-enzo-almeida.pages.dev/demo/' + demo + '/' + (prefix ? 'en/' : '')
     : href;
@@ -64,6 +64,7 @@ for (const [id, href, ptLink, enLink, ptAccess, enAccess] of applicationLinks) {
    if (demo) {
     const demoLabel = id === 'queueflow'
      ? (prefix ? 'Open service desk demo' : 'Abrir demonstração de atendimento')
+     : id === 'autociclo' ? (prefix ? 'Try the demo' : 'Testar demonstração')
      : (prefix ? 'Open simulated demo' : 'Abrir demonstração simulada');
     await expect(page.getByRole('link', {name: demoLabel, exact: true})).toHaveAttribute(
      'href', '/demo/' + demo + '/' + (prefix ? 'en/' : '')

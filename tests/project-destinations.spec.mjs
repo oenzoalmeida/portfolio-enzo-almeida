@@ -68,7 +68,7 @@ for (const { prefix, action, code, direct, close, labels, pix, sandbox } of vers
 
     for (const [id, label] of [
       ['ledgerflow', labels[1]],
-      ['autociclo', labels[2]]
+      ['autociclo', labels[1]]
     ]) {
       await page.locator('#estudo-' + id + ' .project-cover-link').click();
       const openDialog = page.getByRole('dialog');
@@ -108,6 +108,7 @@ const portfolioDemos = [
   ['conferevision', 'conferevision'],
   ['consumo-energia', 'energylab'],
   ['taskflow', 'nexoplan'],
+  ['autociclo', 'autociclo'],
   ['queueflow', 'queuedesk']
 ];
 
