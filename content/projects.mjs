@@ -653,11 +653,11 @@ export const projects = [
     "appAccess": true,
     "links": {
       "repo": "https://github.com/oenzoalmeida/ConfereVision",
-      "live": "https://conferevision.vercel.app",
-      "liveKind": "login",
+      "live": "https://portfolio-enzo-almeida.pages.dev/demo/conferevision/",
+      "liveKind": "demo",
       "liveLabel": {
-        "pt": "Acessar aplicação",
-        "en": "Open application"
+        "pt": "Demonstração simulada",
+        "en": "Simulated demo"
       }
     },
     "cardTags": [
@@ -748,8 +748,14 @@ export const projects = [
         {
           "type": "link",
           "variant": "main",
+          "href": "/demo/conferevision/",
+          "label": "Abrir demonstração simulada"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
           "href": "https://conferevision.vercel.app",
-          "label": "Acessar aplicação"
+          "label": "Abrir aplicação (com login)"
         },
         {
           "type": "link",
@@ -885,8 +891,14 @@ export const projects = [
         {
           "type": "link",
           "variant": "main",
+          "href": "/demo/conferevision/en/",
+          "label": "Open simulated demo"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
           "href": "https://conferevision.vercel.app",
-          "label": "Open application"
+          "label": "Open application (sign-in required)"
         },
         {
           "type": "link",
