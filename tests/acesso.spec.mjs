@@ -24,7 +24,7 @@ for(const [slug,d] of Object.entries(dests)){
    const btns=page.locator('main a.btn');
    const expected=(d.system?1:0)+(d.github?1:0)+1;
    await expect(btns).toHaveCount(expected);
-   if(d.system){const b=page.locator('main a.btn.primary').first();await expect(b).toHaveAttribute('href',d.system);await expect(b).toHaveAttribute('rel',/noopener/);}
+   if(d.system){const b=page.locator('main a.btn.primary').first();await expect(b).toHaveAttribute('href',d.system);await expect(b).toHaveAttribute('rel',/noopener/);if(slug==='autociclo')await expect(b).toHaveText(en?'View presentation':'Ver apresentação');}
    if(d.github){await expect(page.locator('main a.btn[href="'+d.github+'"]')).toHaveCount(1);}
    else{await expect(page.locator('main a[href*="github.com"]')).toHaveCount(0);}
    const details=page.locator('main a.btn[href$="/projetos/'+slug+'/"]');

@@ -1599,8 +1599,8 @@ export const projects = [
       "live": "https://autociclo.vercel.app",
       "liveKind": "presentation",
       "liveLabel": {
-        "pt": "Acessar aplicação",
-        "en": "Open application"
+        "pt": "Ver apresentação",
+        "en": "View presentation"
       }
     },
     "cardTags": [
@@ -1696,7 +1696,7 @@ export const projects = [
           "type": "link",
           "variant": "main",
           "href": "https://autociclo.vercel.app",
-          "label": "Acessar aplicação"
+          "label": "Ver apresentação"
         },
         {
           "type": "link",
@@ -1838,7 +1838,7 @@ export const projects = [
           "type": "link",
           "variant": "main",
           "href": "https://autociclo.vercel.app",
-          "label": "Open application"
+          "label": "View presentation"
         },
         {
           "type": "link",
