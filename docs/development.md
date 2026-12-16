@@ -11,7 +11,7 @@ Orientações práticas para configurar o ambiente local, editar módulos e vali
 ## Instalação e execução local
 
 ```sh
-npm install
+npm ci
 npm run build
 npm run validate
 node scripts/serve-dist.mjs
@@ -38,7 +38,7 @@ Rotas úteis durante o desenvolvimento:
 | Templates HTML ou feeds | `scripts/templates/*.mjs` | Todas as páginas HTML e feeds |
 | Dados dos currículos em PDF | `scripts/resume-data.mjs` | `assets/*.pdf` (via `npm run resumes`) |
 
-Evite editar manualmente arquivos gerados (`index.html`, `en/index.html`, `projetos/*/index.html`, `assets/site.css`, `assets/site.js`, `sitemap.xml`, `llms.txt`), pois o próximo `npm run build` sobrescreve esses arquivos a partir das fontes.
+Os caminhos gerados na tabela são relativos a `dist/`, exceto os PDFs gerados pelo comando separado `npm run resumes`. Edite as fontes, não a saída do build.
 
 ## Rotina de verificação antes do commit
 

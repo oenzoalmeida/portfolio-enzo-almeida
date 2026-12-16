@@ -16,7 +16,7 @@ Valida `content/`, `scripts/`, `assets/js/` e `tests/` com ESLint 9 (`no-var`, `
 npm run test:unit
 ```
 Executa testes rápidos e determinísticos da lógica pura em `tests/unit/`:
-- `schema.test.mjs`: integridade dos 15 projetos, paridade PT-BR/EN, detecção de violações de privacidade, travessões e URLs inseguras.
+- `schema.test.mjs`: integridade dos 16 projetos, paridade PT-BR/EN, detecção de violações de privacidade, travessões e URLs inseguras.
 - `filter-engine.test.mjs`: normalização sem acentos, filtros combináveis (categoria, acesso, tecnologia, busca) e serialização/leitura de parâmetros de URL.
 - `search-index.test.mjs`: geração do índice bilíngue e ranqueamento da Command Palette.
 - `related.test.mjs`: seleção determinística de projetos relacionados por categoria e sobreposição de stack.
@@ -25,9 +25,9 @@ Executa testes rápidos e determinísticos da lógica pura em `tests/unit/`:
 Valida o conteúdo gerado em `dist/`:
 - schema centralizado e paridade PT/EN;
 - cabeçalhos CSP estritos sem `unsafe-inline` em `vercel.json`;
-- 30 páginas principais + 12 páginas de acesso + `404.html` + `/style-guide/`;
+- 34 páginas principais + 16 páginas de acesso + `404.html` + `/style-guide/`;
 - links internos, âncoras, `width`/`height` e `alt` em imagens, `rel="noopener noreferrer"` em `target="_blank"`, sintaxe CSS, sintaxe JS e parse de JSON-LD;
-- 14 PNGs Open Graph (`1200x630`), 28 capas (`1200x630`), 4 PDFs, `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt` e `assets/search-index.json`;
+- 16 PNGs Open Graph (`1200x630`), 32 capas (`1200x630`), 4 PDFs, `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt` e `assets/search-index.json`;
 - ausência de fragmentos fonte (`assets/css/`, `assets/js/`) em `dist/`.
 
 ### 4. Testes E2E, acessibilidade e regressão visual (`npm test`)
@@ -37,7 +37,7 @@ Executa Playwright contra `dist/` servido por `scripts/serve-dist.mjs` (com CSP 
 - `tests/portfolio-quality.spec.mjs`: moldura `1200x630` das 15 capas, estrutura dos 30 estudos de caso, validação do `/style-guide/` (`noindex`, `axe-core`, zero overflow), cabeçalhos de segurança/CSP e checagem visual em desktop, tablet e mobile.
 - `tests/efeitos-visuais.spec.mjs`: efeitos nativos `#221`, desligamento em `prefers-reduced-motion: reduce` e navegação responsiva em tablet.
 - `tests/estudos-enriquecidos.spec.mjs`: 15 estudos enriquecidos, equivalência PT/EN, rótulos de acesso e ausência de segredos ou travessões.
-- `tests/acesso.spec.mjs`: 12 páginas compactas `/acesso/` sem scripts, sem recursos externos e com `axe-core` limpo.
+- `tests/acesso.spec.mjs`: 16 páginas compactas `/acesso/` sem scripts, sem recursos externos e com `axe-core` limpo.
 
 ### 5. Desempenho e monitoramento externo
 - Workflow `.github/workflows/lighthouse.yml` mede Lighthouse (Performance, Accessibility, Best Practices e SEO) em Pull Requests.

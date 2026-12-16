@@ -1,8 +1,10 @@
 # Guia de Publicação, SEO e Monitoramento
 
-## Publicação na Vercel
+## Produção no Cloudflare Pages
 
-Produção: https://portfolio-enzo-almeida.pages.dev/
+Endereço oficial: https://portfolio-enzo-almeida.pages.dev/. O GitHub Actions publica `dist/` após o CI da `main` e verifica a versão entregue. Veja o [fluxo de publicação e reversão](publicacao-cloudflare-pages.md).
+
+## Configuração alternativa na Vercel
 
 A configuração em `vercel.json` define:
 - `framework: null` (site estático puro);
@@ -18,13 +20,13 @@ A configuração em `vercel.json` define:
 
 1. Desenvolva em branch dedicada (`feat/...` ou `fix/...`).
 2. Valide localmente: `npm run check:all`, `npm test` e `npm audit --omit=dev --audit-level=high`.
-3. Envie a branch ao GitHub e aguarde o deploy de homologação (Preview) da Vercel e os workflows de CI (`ci.yml`, `codeql.yml`, `lighthouse.yml`).
-4. Inspecione a URL de homologação (rotas `/`, `/en/`, estudos de caso, `/acesso/`, `/404`, `/sitemap.xml`, `/llms.txt` e cabeçalhos HTTP).
+3. Envie a branch ao GitHub e aguarde os workflows de CI (`ci.yml`, `codeql.yml`, `lighthouse.yml`).
+4. Inspecione o build local ou um ambiente de homologação já configurado (rotas `/`, `/en/`, estudos de caso, `/acesso/`, `/404`, `/sitemap.xml`, `/llms.txt` e cabeçalhos HTTP).
 5. Integre à branch `main` e confirme que a produção em https://portfolio-enzo-almeida.pages.dev/ reflete o commit mais recente da `main`.
 
 ## Integração gratuita com mecanismos de busca
 
-O repositório já entrega `sitemap.xml` (com `hreflang`), `robots.txt`, URLs canônicas, dados estruturados JSON-LD, `llms.txt` e `llms-full.txt`. Para ativar o acompanhamento oficial sem custos:
+O build já gera em `dist/` o `sitemap.xml` (com `hreflang`), `robots.txt`, URLs canônicas, dados estruturados JSON-LD, `llms.txt` e `llms-full.txt`. Para ativar o acompanhamento oficial sem custos:
 
 1. **Google Search Console** (gratuito):
    - Adicione a propriedade `https://portfolio-enzo-almeida.pages.dev/` usando verificação por tag HTML (via PR controlado) ou arquivo de verificação na raiz de `dist/`.
