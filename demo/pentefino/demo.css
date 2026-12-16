@@ -1,0 +1,12 @@
+:root{color-scheme:dark;background:#13111c;color:#f4efff;font:100%/1.55 system-ui,sans-serif;--panel:#211c2d;--border:#53476a;--secondary:#d2c8e4;--accent:#d8c3ff}
+*{box-sizing:border-box}body{margin:0}a{color:var(--accent)}a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #e2d8ff;outline-offset:3px}
+.shell{width:min(68rem,100% - 2rem);margin-inline:auto}.top{display:flex;justify-content:space-between;gap:1rem;padding-block:1rem}.top a{display:inline-flex;align-items:center;min-height:44px}
+.intro{padding-block:1rem 1.5rem;max-width:43rem}.eyebrow{font-weight:700;font-size:.84rem;letter-spacing:.045em;color:var(--accent);margin:0 0 .35rem}
+h1,h2,h3,p{margin:0 0 .7rem}h1{font-size:clamp(2.25rem,7vw,3.5rem);line-height:1.05}h2{font-size:1.35rem}h3{font-size:1rem}.intro p:not(.eyebrow),.note,.panel>p:not(.eyebrow){color:var(--secondary)}
+.workspace{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;padding-bottom:2rem;align-items:start}.panel{padding:clamp(.8rem,3vw,1.5rem);background:var(--panel);border:1px solid var(--border);border-radius:1rem}
+.sheet{background:#f3eff8;color:#292139;margin-top:.85rem;padding:.85rem;border-radius:.65rem}.sheet p:last-child{margin-bottom:0}
+details{border:1px solid var(--border);border-radius:.65rem;margin:.7rem 0;background:#181424}
+summary{display:flex;align-items:center;gap:.5rem;justify-content:space-between;cursor:pointer;min-height:48px;padding:.65rem;text-align:left}summary::before{content:"+";color:var(--accent);font-weight:700}details[open]>summary::before{content:"−"}summary span:first-of-type{margin-inline-end:auto}summary small{display:block;color:var(--secondary)}
+.severity{font-size:.84rem;font-weight:700;border-radius:5rem;padding:.13rem .52rem}.high{background:#502542;color:#ffd9ed}.medium{background:#473717;color:#ffe3a1}.detail{padding:.75rem;border-top:1px solid var(--border)}dl{margin:.45rem 0 .75rem}dt{font-weight:700}dd{margin:0 0 .5rem;color:var(--secondary)}
+button{min-height:44px;padding:.5rem .85rem;font:inherit;color:var(--accent);background:transparent;border:1px solid var(--border);border-radius:.5rem;cursor:pointer}.note{font-size:.88rem;margin:.75rem 0 0}
+@media(max-width:45rem){.workspace{grid-template-columns:minmax(0,1fr)}} 

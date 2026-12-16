@@ -47,10 +47,10 @@ for (const lang of ['pt', 'en']) {
     await expect(page.locator('#estudo-taskflow')).toBeVisible();
 
     await page.locator('[data-filter-availability="demo"]').click();
-    for (const id of ['calculadora-python', 'ledgerflow', 'devjourney']) {
+    for (const id of ['calculadora-python', 'ledgerflow', 'devjourney', 'pentefino']) {
       await expect(page.locator(`#estudo-${id}`)).toBeVisible();
     }
-    for (const id of ['autociclo', 'taskflow', 'conferevision', 'cofre', 'tls-lab', 'pentefino']) {
+    for (const id of ['autociclo', 'taskflow', 'conferevision', 'cofre', 'tls-lab']) {
       await expect(page.locator(`#estudo-${id}`)).toBeHidden();
     }
 

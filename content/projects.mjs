@@ -24,8 +24,9 @@ export const projects = [
     "appAccess": false,
     "links": {
       "repo": "https://github.com/oenzoalmeida/pentefino-publico",
-      "live": null,
-      "liveLabel": null
+      "live": "https://portfolio-enzo-almeida.pages.dev/demo/pentefino/",
+      "liveKind": "demo",
+      "liveLabel": { "pt": "Demonstração simulada", "en": "Simulated demo" }
     },
     "cardTags": [
       "Java",
@@ -92,7 +93,7 @@ export const projects = [
       ],
       "evidence": {
         "paragraphs": [
-          "A documentação registra testes de backend com JUnit/MockMvc e de frontend com Vitest, incluindo concorrência, sessões e validação de respostas. Não há demonstração pública autorizada."
+          "A documentação registra testes de backend com JUnit/MockMvc e de frontend com Vitest, incluindo concorrência, sessões e validação de respostas. A demonstração usa resultados preparados de um documento fictício, sem executar IA."
         ]
       },
       "screenshots": [
@@ -105,13 +106,19 @@ export const projects = [
       "asideBlocks": [
         {
           "type": "link",
+          "label": "Abrir demonstração simulada",
+          "href": "/demo/pentefino/",
+          "variant": "main"
+        },
+        {
+          "type": "link",
           "label": "Código no GitHub",
           "href": "https://github.com/oenzoalmeida/pentefino-publico",
           "variant": "main"
         },
         {
           "type": "note",
-          "text": "Cópia revisada para consulta. Sem demonstração pública."
+          "text": "A demonstração é simulada. A aplicação real não está aberta ao público."
         }
       ],
       "hasAsideCover": false,
@@ -160,7 +167,7 @@ export const projects = [
           "Uma fila em banco atende bem um MVP e permite escalar para mais instâncias sem trocar de mecanismo.",
           "Resposta de IA é entrada não confiável: precisa de validação antes de ser gravada."
         ],
-        "status": "MVP funcional de ponta a ponta, em desenvolvimento. Uma cópia revisada do código pode ser consultada no GitHub. Não há demonstração pública. Não processa PDFs sem texto nativo (sem OCR), e o Gemini real ainda precisa de ajuste fino de parsing no uso contínuo.",
+        "status": "MVP funcional de ponta a ponta, em desenvolvimento. Uma cópia revisada do código pode ser consultada no GitHub. A demonstração pública é simulada. A aplicação real não está aberta ao público. Não processa PDFs sem texto nativo (sem OCR), e o Gemini real ainda precisa de ajuste fino de parsing no uso contínuo.",
         "avail": [
           "Cópia pública",
           "Não divulgada",
@@ -222,7 +229,7 @@ export const projects = [
       ],
       "evidence": {
         "paragraphs": [
-          "Documentation records backend tests with JUnit/MockMvc and frontend tests with Vitest, including concurrency, sessions and response validation. There is no authorized public demonstration."
+          "Documentation records backend tests with JUnit/MockMvc and frontend tests with Vitest, including concurrency, sessions and response validation. The demo uses prepared findings from a fictional document and does not run AI."
         ]
       },
       "screenshots": [
@@ -235,13 +242,19 @@ export const projects = [
       "asideBlocks": [
         {
           "type": "link",
+          "label": "Open simulated demo",
+          "href": "/demo/pentefino/en/",
+          "variant": "main"
+        },
+        {
+          "type": "link",
           "label": "Code on GitHub",
           "href": "https://github.com/oenzoalmeida/pentefino-publico",
           "variant": "main"
         },
         {
           "type": "note",
-          "text": "Reviewed copy for reference. No public demo."
+          "text": "The demo is simulated. The real application is not publicly accessible."
         }
       ],
       "hasAsideCover": false,
@@ -290,7 +303,7 @@ export const projects = [
           "A database-backed queue serves an MVP well and scales to more instances without changing the mechanism.",
           "AI output is untrusted input and needs validation before it is stored."
         ],
-        "status": "Working end-to-end MVP, still in development. A reviewed copy of the code is available on GitHub. There is no public demo. It does not process PDFs without native text (no OCR), and the live Gemini integration may still need parsing adjustments.",
+        "status": "Working end-to-end MVP, still in development. A reviewed copy of the code is available on GitHub. The public demo is simulated. The real application is not publicly accessible. It does not process PDFs without native text (no OCR), and the live Gemini integration may still need parsing adjustments.",
         "avail": [
           "Public copy",
           "Not published",

@@ -155,7 +155,7 @@ writeFileSync(
   renderCloudflareHeaders(JSON.parse(readFileSync('vercel.json', 'utf8')))
 );
 
-for (const path of ['acesso', join('en', 'acesso'), 'academico', 'og-image.png', 'og-image-v2.png']) {
+for (const path of ['acesso', join('en', 'acesso'), 'academico', 'demo', 'og-image.png', 'og-image-v2.png']) {
   const destination = join(output, path);
   mkdirSync(dirname(destination), { recursive: true });
   cpSync(path, destination, { recursive: true });
