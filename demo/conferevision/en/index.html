@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ConfereVision | Simulated demo</title>
+<link rel="stylesheet" href="../demo.css">
+</head>
+<body>
+<header class="shell top">
+  <a href="/en/projetos/conferevision/">Back to project</a>
+  <a href="../" lang="pt-BR">Português</a>
+</header>
+<main class="shell">
+  <p class="tag">Simulated demo</p>
+  <h1>ConfereVision</h1>
+  <p>See how a kit check compares observed pieces with the expected list. Results are prepared using geometric shapes. This demo does not read images or run detection.</p>
+  <h2>Choose an example</h2>
+  <details name="cases" open>
+  <summary>Complete kit</summary>
+  <div class="case">
+    <div class="pieces" aria-hidden="true"><span class="piece circle"></span><span class="piece circle"></span><span class="piece square"></span><span class="piece square"></span><span class="piece triangle"></span></div>
+    <p class="verdict">Counts match</p>
+    <table>
+      <caption>Comparison by piece</caption>
+      <thead><tr><th scope="col">Piece</th><th scope="col">Expected</th><th scope="col">Observed</th><th scope="col">Status</th></tr></thead>
+      <tbody><tr><th scope="row">Circles</th><td>2</td><td>2</td><td>Matches</td></tr><tr><th scope="row">Squares</th><td>2</td><td>2</td><td>Matches</td></tr><tr><th scope="row">Triangles</th><td>1</td><td>1</td><td>Matches</td></tr></tbody>
+    </table>
+  </div>
+</details><details name="cases">
+  <summary>Kit with discrepancies</summary>
+  <div class="case">
+    <div class="pieces" aria-hidden="true"><span class="piece circle"></span><span class="piece square"></span><span class="piece square"></span><span class="piece triangle"></span><span class="piece triangle"></span></div>
+    <p class="verdict">Review: 1 circle missing and 1 extra triangle.</p>
+    <table>
+      <caption>Comparison by piece</caption>
+      <thead><tr><th scope="col">Piece</th><th scope="col">Expected</th><th scope="col">Observed</th><th scope="col">Status</th></tr></thead>
+      <tbody><tr><th scope="row">Circles</th><td>2</td><td>1</td><td>Missing: 1</td></tr><tr><th scope="row">Squares</th><td>2</td><td>2</td><td>Matches</td></tr><tr><th scope="row">Triangles</th><td>1</td><td>2</td><td>Extra: 1</td></tr></tbody>
+    </table>
+  </div>
+</details>
+  <p class="note">In the real application, missing or extra items are flagged for human review.</p>
+</main></body></html>
