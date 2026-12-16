@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MounTrack | Simulated demo</title>
+<link rel="stylesheet" href="../demo.css">
+<script type="module" src="../demo.js"></script>
+</head>
+<body>
+<header class="shell nav"><a href="/en/projetos/mountrack/">Back to the case study</a><a href="../" lang="pt-BR">Português</a></header>
+<main class="shell">
+  <p class="eyebrow">Simulated demo</p><h1>MounTrack</h1><p class="intro">Explore how manual entries become a history and a chart. These fictional, unitless numbers do not represent health information.</p>
+  <section aria-labelledby="section-title">
+    <h2 id="section-title">Sample notebook</h2><p>Use the preset entries only. Nothing is sent or retained when you leave the page.</p>
+    <div class="controls" id="controls" hidden>
+      <button type="button" id="add">Add a sample</button><button type="button" id="remove">Remove last entry</button>
+      <button type="button" id="reset">Restore samples</button><button type="button" id="export">Download sample JSON</button>
+    </div>
+    <p role="status" id="status" aria-atomic="true">3 sample entries.</p>
+    <noscript><p>The interactive chart needs JavaScript. The table shows the three initial entries.</p></noscript>
+    <svg id="chart" viewBox="0 0 360 120" aria-hidden="true" hidden></svg>
+    <table><caption>Fictional entries</caption>
+      <thead><tr><th scope="col">Entry</th><th scope="col">Sample value</th></tr></thead>
+      <tbody id="entries"><tr><th scope="row">Entry 1</th><td>36</td></tr><tr><th scope="row">Entry 2</th><td>44</td></tr><tr><th scope="row">Entry 3</th><td>40</td></tr></tbody>
+    </table>
+  </section>
+</main>
+</body>
+</html>

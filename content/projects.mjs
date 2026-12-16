@@ -2049,8 +2049,14 @@ export const projects = [
       ],
       "asideBlocks": [
         {
+          "type": "link",
+          "variant": "main",
+          "label": "Abrir demonstração simulada",
+          "href": "/demo/mountrack/"
+        },
+        {
           "type": "note",
-          "text": "Código-fonte privado. Esta página não disponibiliza demonstração pública."
+          "text": "Código-fonte e aplicação original privados. A demonstração usa apenas registros fictícios, sem login nem envio de dados."
         }
       ],
       "hasAsideCover": true,
@@ -2167,8 +2173,14 @@ export const projects = [
       ],
       "asideBlocks": [
         {
+          "type": "link",
+          "variant": "main",
+          "label": "Open simulated demo",
+          "href": "/demo/mountrack/en/"
+        },
+        {
           "type": "note",
-          "text": "Private source code. No public demonstration is offered on this page."
+          "text": "The source code and original app remain private. The demo uses fictional entries only, with no sign-in or data transfer."
         }
       ],
       "hasAsideCover": true,
