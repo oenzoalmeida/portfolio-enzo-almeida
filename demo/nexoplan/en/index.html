@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>NexoPlan | Planning lab</title>
+<link rel="stylesheet" href="../demo.css">
+<script type="module" src="../demo.js"></script>
+</head><body>
+<header class="shell top">
+<a href="/en/projetos/taskflow/">Back to project</a>
+<a href="../" lang="pt-BR">Português</a>
+</header>
+<main class="shell">
+<p class="tag">Planning lab</p><h1>NexoPlan</h1>
+<p>If one task slips, does the whole project finish later? Change the UI task duration to see when its slack runs out.</p>
+<section aria-labelledby="scenario">
+<h2 id="scenario">Sample project</h2>
+<p>Integration waits for both the API and the UI. Release waits for integration.</p>
+<label for="delay">Extra time for the UI task</label>
+<select id="delay" disabled><option value="0">0 days</option><option value="1">1 day</option><option value="2">2 days</option><option value="3">3 days</option></select>
+<noscript><p>Enable JavaScript to recalculate the scenario. With no delay, the project finishes on day 10.</p></noscript>
+</section>
+<section aria-labelledby="result">
+<h2 id="result">Result</h2>
+<p id="result-status" role="status" aria-atomic="true">Expected finish: day 10. The UI task has 2 days of slack.</p>
+<div id="timeline" hidden>
+<table><caption>Earliest schedule, starting on day zero</caption>
+<thead><tr><th scope="col">Task</th><th scope="col">Start</th><th scope="col">Finish</th><th scope="col">Slack</th></tr></thead><tbody id="schedule"></tbody></table>
+</div>
+<p class="note">Slack is how long one task can slip without moving the finish date. This fictional scenario ignores holidays and is not connected to the app.</p>
+<details><summary>About the calculation</summary><p>The schedule is computed in this browser using the NexoPlan lab’s critical-path module. <a href="../LICENSE.txt">Module license</a></p></details>
+</section></main></body></html>

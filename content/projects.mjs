@@ -2717,11 +2717,11 @@ export const projects = [
     "appAccess": false,
     "links": {
       "repo": "https://github.com/oenzoalmeida/taskflow",
-      "live": "https://taskflow-backend-rosy.vercel.app",
-      "liveKind": "login",
+      "live": "https://portfolio-enzo-almeida.pages.dev/demo/nexoplan/",
+      "liveKind": "demo",
       "liveLabel": {
-        "pt": "Acessar aplicação",
-        "en": "Open application"
+        "pt": "Abrir laboratório de planejamento",
+        "en": "Open planning lab"
       }
     },
     "cardTags": [
@@ -2816,12 +2816,18 @@ export const projects = [
         {
           "type": "link",
           "variant": "main",
+          "href": "/demo/nexoplan/",
+          "label": "Abrir laboratório de planejamento"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
           "href": "https://taskflow-backend-rosy.vercel.app",
-          "label": "Acessar aplicação"
+          "label": "Abrir aplicação (com login)"
         },
         {
           "type": "note",
-          "text": "O endereço da aplicação está documentado. O acesso por conta de demonstração está temporariamente indisponível, conforme a documentação do repositório."
+          "text": "O laboratório calcula um cronograma fictício sem login. A conta de demonstração da aplicação original continua indisponível."
         }
       ],
       "hasAsideCover": true,
@@ -2948,12 +2954,18 @@ export const projects = [
         {
           "type": "link",
           "variant": "main",
+          "href": "/demo/nexoplan/en/",
+          "label": "Open planning lab"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
           "href": "https://taskflow-backend-rosy.vercel.app",
-          "label": "Open application"
+          "label": "Open application (sign-in required)"
         },
         {
           "type": "note",
-          "text": "The application link is documented; demo account access is currently unavailable according to the repository documentation."
+          "text": "The lab calculates a fictional schedule without sign-in. The original application’s demo account remains unavailable."
         }
       ],
       "hasAsideCover": true,
