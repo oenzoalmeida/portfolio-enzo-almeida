@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>EnergyLab | Comparar consumo</title>
+  <link rel="stylesheet" href="demo.css">
+  <script type="module" src="demo.js"></script>
+</head>
+<body>
+  <header class="shell top">
+    <a href="/projetos/consumo-energia/">Voltar ao projeto</a>
+    <a href="en/" lang="en">English</a>
+  </header>
+  <main class="shell">
+    <p class="tag">Projeto acadêmico · Demo interativa</p>
+    <h1>EnergyLab</h1>
+    <p>Compare o consumo estimado de dois aparelhos com o mesmo tempo de uso. Em 30 dias, por exemplo, quanto muda ao trocar um aparelho de 60 W por outro de 9 W?</p>
+    <section aria-labelledby="config">
+      <h2 id="config">Ajuste o cenário</h2>
+      <fieldset id="controls" disabled>
+        <legend>Potência e tempo de uso</legend>
+        <div class="grid"><label for="a">Potência A (W)<input id="a" type="number" value="60" min="0" max="10000" step="0.01" inputmode="decimal" required></label><label for="b">Potência B (W)<input id="b" type="number" value="9" min="0" max="10000" step="0.01" inputmode="decimal" required></label><label for="hours">Horas por dia<input id="hours" type="number" value="4" min="0" max="24" step="0.01" inputmode="decimal" required></label><label for="days">Dias de uso<input id="days" type="number" value="30" min="1" max="366" step="1" inputmode="numeric" required></label></div>
+        <button id="reset" type="button">Restaurar exemplo</button>
+      </fieldset>
+      <noscript><p>Ative o JavaScript para editar os valores. Os resultados abaixo são do exemplo inicial.</p></noscript>
+    </section>
+    <section aria-labelledby="result">
+      <h2 id="result">Consumo estimado</h2>
+      <div role="status" aria-atomic="true">
+        <p id="invalid" hidden>Use de 0 a 10.000 W, de 0 a 24 horas por dia e de 1 a 366 dias inteiros. Preencha todos os campos.</p>
+        <dl id="results">
+          <div><dt>Aparelho A</dt><dd id="result-a">7,2 kWh</dd></div>
+          <div><dt>Aparelho B</dt><dd id="result-b">1,08 kWh</dd></div>
+          <div><dt>Diferença</dt><dd id="difference">6,12 kWh</dd></div>
+        </dl>
+      </div>
+      <p class="note">Cálculo: potência em watts × horas por dia × dias ÷ 1.000. É uma estimativa de consumo, sem tarifa ou valor de fatura. Nenhum dado é enviado.</p>
+    </section>
+  </main>
+</body>
+</html>
