@@ -326,11 +326,11 @@ export const projects = [
     "appAccess": true,
     "links": {
       "repo": "https://github.com/oenzoalmeida/queueflow",
-      "live": "https://queueflow-backend-oe.azurewebsites.net",
-      "liveKind": "login",
+      "live": "https://portfolio-enzo-almeida.pages.dev/demo/queuedesk/",
+      "liveKind": "demo",
       "liveLabel": {
-        "pt": "Acessar aplicação",
-        "en": "Open application"
+        "pt": "Abrir demonstração de atendimento",
+        "en": "Open service desk demo"
       }
     },
     "cardTags": [
@@ -432,8 +432,18 @@ export const projects = [
         {
           "type": "link",
           "variant": "main",
+          "href": "/demo/queuedesk/",
+          "label": "Abrir demonstração de atendimento"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
           "href": "https://queueflow-backend-oe.azurewebsites.net",
-          "label": "Acessar aplicação"
+          "label": "Abrir aplicação (com login)"
+        },
+        {
+          "type": "note",
+          "text": "A demonstração usa senhas fictícias no navegador e não se conecta à aplicação real."
         },
         {
           "type": "link",
@@ -484,7 +494,7 @@ export const projects = [
           "Tempo real pede um desenho de eventos, não só endpoints: definir quais telas ouvem quais eventos simplificou o resto.",
           "Migrações Flyway e E2E tornam a demonstração reproduzível."
         ],
-        "status": "Hospedagem conforme a documentação do repositório: publicada no Azure App Service com PostgreSQL gerenciado (Aiven). Os dados da demonstração podem ser redefinidos.",
+        "status": "Hospedagem conforme a documentação do repositório: publicada no Azure App Service com PostgreSQL gerenciado (Aiven). A demonstração do portfólio roda separadamente, sem conexão com o Azure.",
         "avail": [
           "Público",
           "Acesso com login",
@@ -578,8 +588,18 @@ export const projects = [
         {
           "type": "link",
           "variant": "main",
+          "href": "/demo/queuedesk/en/",
+          "label": "Open service desk demo"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
           "href": "https://queueflow-backend-oe.azurewebsites.net",
-          "label": "Open application"
+          "label": "Open application (sign-in required)"
+        },
+        {
+          "type": "note",
+          "text": "The demo runs in your browser with fictional tickets. It never connects to the live application."
         },
         {
           "type": "link",
@@ -630,7 +650,7 @@ export const projects = [
           "Real time calls for an event design, not just endpoints: deciding which screens listen to which events simplified the rest.",
           "Flyway migrations and E2E tests make the demo reproducible."
         ],
-        "status": "Hosting as documented in the repository: published on Azure App Service with managed PostgreSQL (Aiven). Demo data may be reset.",
+        "status": "Hosting as documented in the repository: published on Azure App Service with managed PostgreSQL (Aiven). The portfolio demo runs separately and does not connect to Azure.",
         "avail": [
           "Public",
           "Sign-in required",
@@ -1621,11 +1641,11 @@ export const projects = [
     "appAccess": true,
     "links": {
       "repo": "https://github.com/oenzoalmeida/autociclo",
-      "live": "https://autociclo.vercel.app",
-      "liveKind": "presentation",
+      "live": "https://portfolio-enzo-almeida.pages.dev/demo/autociclo/",
+      "liveKind": "demo",
       "liveLabel": {
-        "pt": "Ver apresentação",
-        "en": "View presentation"
+        "pt": "Testar demonstração",
+        "en": "Try the demo"
       }
     },
     "cardTags": [
@@ -1720,6 +1740,12 @@ export const projects = [
         {
           "type": "link",
           "variant": "main",
+          "href": "/demo/autociclo/",
+          "label": "Testar demonstração"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
           "href": "https://autociclo.vercel.app",
           "label": "Ver apresentação"
         },
@@ -1862,6 +1888,12 @@ export const projects = [
         {
           "type": "link",
           "variant": "main",
+          "href": "/demo/autociclo/en/",
+          "label": "Try the demo"
+        },
+        {
+          "type": "link",
+          "variant": "secondary",
           "href": "https://autociclo.vercel.app",
           "label": "View presentation"
         },

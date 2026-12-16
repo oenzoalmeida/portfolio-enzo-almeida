@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 for (const [id, src, ptAccess, enAccess] of [
-  ['queueflow', '/assets/projects/queueflow/02-dashboard.png', 'Aplicação com login', 'Sign-in required'],
+  ['queueflow', '/assets/projects/queueflow/02-dashboard.png', 'Demo online', 'Live demo'],
   ['ledgerflow', '/assets/projects/ledgerflow/2-conciliacao-1440.png', 'Demo online', 'Live demo'],
   ['syncflow', '/assets/projects/syncflow/desktop-visao-geral.png', 'Demo online', 'Live demo']
 ]) {

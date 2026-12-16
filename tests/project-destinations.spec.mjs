@@ -38,7 +38,7 @@ for (const { prefix, action, code, direct, close, labels, pix, sandbox } of vers
       await page.keyboard.press('Enter');
       await expect(dialog).toBeVisible();
       const primary = dialog.locator('.destination-choices a');
-      await expect(primary).toHaveText(['Site ' + labels[0], code]);
+      await expect(primary).toHaveText(['Site ' + labels[1], code]);
       await expect(primary.first()).toBeFocused();
       await expect(primary.first()).toHaveAttribute('href', /^https:\/\//);
       await expect(primary.last()).toHaveAttribute('href', 'https://github.com/oenzoalmeida/queueflow');
@@ -68,7 +68,7 @@ for (const { prefix, action, code, direct, close, labels, pix, sandbox } of vers
 
     for (const [id, label] of [
       ['ledgerflow', labels[1]],
-      ['autociclo', labels[2]]
+      ['autociclo', labels[1]]
     ]) {
       await page.locator('#estudo-' + id + ' .project-cover-link').click();
       const openDialog = page.getByRole('dialog');
@@ -92,7 +92,7 @@ for (const { prefix, action, code, direct, close, labels, pix, sandbox } of vers
       const page = await context.newPage();
       await page.goto(prefix + '/');
       const card = page.locator('#estudo-queueflow');
-      await expect(card.getByRole('link', { name: 'Site ' + labels[0] })).toBeVisible();
+      await expect(card.getByRole('link', { name: 'Site ' + labels[1] })).toBeVisible();
       await expect(card.getByRole('link', { name: code })).toBeVisible();
       await expect(card.getByRole('link', { name: direct })).toBeVisible();
       await card.locator('.project-cover-link').click();
@@ -107,7 +107,9 @@ const portfolioDemos = [
   ['pentefino', 'pentefino'],
   ['conferevision', 'conferevision'],
   ['consumo-energia', 'energylab'],
-  ['taskflow', 'nexoplan']
+  ['taskflow', 'nexoplan'],
+  ['autociclo', 'autociclo'],
+  ['queueflow', 'queuedesk']
 ];
 
 for (const en of [false, true]) {
@@ -123,9 +125,9 @@ for (const en of [false, true]) {
       expect(await response.text()).toContain('<html lang="' + (en ? 'en' : 'pt-BR') + '">');
       await page.keyboard.press('Escape');
     }
-    await page.locator('#estudo-queueflow .project-cover-link').click();
+    await page.locator('#estudo-syncflow .project-cover-link').click();
     await expect(page.getByRole('dialog').locator('.destination-choices a').first()).toHaveAttribute(
-      'href', 'https://queueflow-backend-oe.azurewebsites.net'
+      'href', 'https://syncflow-demo-oe-bzgygpc9h0hub0h5.brazilsouth-01.azurewebsites.net'
     );
   });
 }

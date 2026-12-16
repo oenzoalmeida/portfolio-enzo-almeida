@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>QueueDesk | Service desk demo</title>
+<link rel="stylesheet" href="../demo.css"><script type="module" src="../demo.js"></script>
+</head><body>
+<header class="shell top">
+<a href="/en/projetos/queueflow/">Back to the project</a>
+<a href="../" lang="pt-BR">Português</a>
+</header>
+<main class="shell">
+<p class="tag">Interactive demo</p><h1>QueueDesk</h1>
+<p>Take a ticket at the kiosk, call it at the counter and watch the display update.</p>
+<p class="note">Everything runs in this browser with fictional tickets and no sign-in. This example calls tickets in issue order. It does not reproduce the live application’s priority rules.</p>
+<noscript><p>Enable JavaScript to try the service steps.</p></noscript>
+<div class="layout">
+<section aria-labelledby="kiosk">
+<h2 id="kiosk">1. Kiosk</h2>
+<form id="ticket-form">
+<fieldset><legend>Service type</legend>
+<label><input type="radio" name="type" value="normal" checked>Standard service</label>
+<label><input type="radio" name="type" value="priority">Priority service</label>
+</fieldset>
+<button id="issue" type="submit" disabled>Take a ticket</button>
+</form>
+<p class="counts">Last ticket issued: <strong id="last-issued">∅</strong></p>
+<p class="note">Up to five tickets can wait in this demo.</p>
+</section>
+<section aria-labelledby="desk">
+<h2 id="desk">2. Counter 01</h2>
+<div class="actions">
+<button id="call" type="button" disabled>Call next</button>
+<button id="start" type="button" disabled>Start service</button>
+<button id="finish" type="button" disabled>Complete service</button>
+</div>
+<p class="counts">Completed tickets: <strong id="served">0</strong></p>
+</section>
+<section aria-labelledby="display">
+<h2 id="display">3. Queue display</h2>
+<p id="current" class="readout">No ticket called</p>
+<p id="phase"></p>
+<p class="counts">Waiting: <strong id="waiting">0</strong></p>
+<p id="waiting-empty">Nobody is waiting.</p>
+<ol id="waiting-list" aria-label="Waiting tickets"></ol>
+</section>
+</div>
+<p id="activity" role="status" aria-atomic="true"></p>
+<button id="reset" type="button" disabled>Reset demo</button>
+</main></body></html>
