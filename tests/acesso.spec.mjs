@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 // Cobertura especifica das 16 paginas de acesso (8 projetos, PT+EN).
 const dests={
  pentefino:{name:'PenteFino',system:'/demo/pentefino/',github:'https://github.com/oenzoalmeida/pentefino-publico'},
- queueflow:{name:'QueueDesk',system:'https://queueflow-backend-oe.azurewebsites.net',github:'https://github.com/oenzoalmeida/queueflow'},
+ queueflow:{name:'QueueDesk',system:'/demo/queuedesk/',app:'https://queueflow-backend-oe.azurewebsites.net',github:'https://github.com/oenzoalmeida/queueflow'},
  conferevision:{name:'ConfereVision',system:'/demo/conferevision/',app:'https://conferevision.vercel.app',github:'https://github.com/oenzoalmeida/ConfereVision'},
  syncflow:{name:'JobRelay',system:'https://syncflow-demo-oe-bzgygpc9h0hub0h5.brazilsouth-01.azurewebsites.net',github:'https://github.com/oenzoalmeida/syncflow'},
  ledgerflow:{name:'LedgerFlow',system:'https://ledgerflow-demo-oe-ecbweqg6engeg4hx.brazilsouth-01.azurewebsites.net',github:'https://github.com/oenzoalmeida/ledgerflow'},
@@ -24,7 +24,7 @@ for(const [slug,d] of Object.entries(dests)){
    const btns=page.locator('main a.btn');
    const expected=(d.system?1:0)+(d.github?1:0)+(d.app?1:0)+1;
    await expect(btns).toHaveCount(expected);
-   if(d.system){const b=page.locator('main a.btn.primary').first();await expect(b).toHaveAttribute('href',d.system+(['pentefino','conferevision'].includes(slug)&&en?'en/':''));await expect(b).toHaveAttribute('rel',/noopener/);if(slug==='autociclo')await expect(b).toHaveText(en?'View presentation':'Ver apresentação');}
+   if(d.system){const b=page.locator('main a.btn.primary').first();await expect(b).toHaveAttribute('href',d.system+(['pentefino','conferevision','queueflow'].includes(slug)&&en?'en/':''));await expect(b).toHaveAttribute('rel',/noopener/);if(slug==='autociclo')await expect(b).toHaveText(en?'View presentation':'Ver apresentação');}
    if(d.app) await expect(page.locator('main a.btn[href="'+d.app+'"]')).toHaveCount(1);
    if(d.github){await expect(page.locator('main a.btn[href="'+d.github+'"]')).toHaveCount(1);}
    else{await expect(page.locator('main a[href*="github.com"]')).toHaveCount(0);}
