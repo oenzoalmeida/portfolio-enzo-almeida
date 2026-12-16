@@ -58,4 +58,4 @@ Acesse http://127.0.0.1:8000. Para os testes de navegador, instale o Chromium um
 
 O portfólio documenta a atuação profissional atual na Zé Registra, a formação na UNIP e os projetos pessoais e acadêmicos do autor. Em ambos os idiomas, diferencia os projetos pessoais da atuação na empresa e evita linguagem que sinalize busca de emprego ou disponibilidade para contratação.
 
-Projetos privados (`pentefino`, `mountrack`, `dona-joana`, `cofre`, `devjourney`) não apontam para repositórios privados nem ambientes internos. O PenteFino mantém apenas informações técnicas autorizadas. O Passaporte Área 51 permanece fora do portfólio até autorização específica de divulgação.
+Projetos privados (`mountrack`, `dona-joana`, `cofre` e `tls-lab`) não apontam para repositórios privados nem ambientes internos. O PenteFino aponta apenas para uma cópia pública revisada do código, sem link para a instalação original. O Passaporte Área 51 permanece fora do portfólio até autorização específica de divulgação.

@@ -19,7 +19,7 @@ const ids = [
   'calculadora-python',
   'tls-lab'
 ];
-const privateIds = ['pentefino', 'mountrack', 'dona-joana', 'cofre', 'tls-lab'];
+const privateIds = ['mountrack', 'dona-joana', 'cofre', 'tls-lab'];
 
 for (const prefix of ['', '/en']) {
   test('uniform cover frames ' + prefix, async ({ page }) => {
@@ -71,6 +71,14 @@ for (const prefix of ['', '/en']) {
       await expect(
         article.getByRole('heading', { name: prefix ? 'Main features' : 'Principais funcionalidades', exact: true })
       ).toHaveCount(1);
+      if (id === 'pentefino') {
+        const repo = page.locator('main aside').getByRole('link', {
+          name: prefix ? 'Code on GitHub' : 'Código no GitHub',
+          exact: true
+        });
+        await expect(repo).toHaveAttribute('href', 'https://github.com/oenzoalmeida/pentefino-publico');
+        await expect(page.locator('main a[href="https://github.com/oenzoalmeida/pentefino"]')).toHaveCount(0);
+      }
       if (privateIds.includes(id)) {
         await expect(page.locator('main a[href*="github.com/oenzoalmeida/"]')).toHaveCount(0);
       }
@@ -118,7 +126,7 @@ test('segurança CSP estrita (sem unsafe-inline) e feeds públicos (llms.txt, ro
   const llmsText = await llms.text();
   expect(llmsText).toContain('Enzo Almeida');
   expect(llmsText).toContain('Zé Registra');
-  expect(llmsText).not.toContain('github.com/oenzoalmeida/pentefino');
+  expect(llmsText).not.toMatch(/github\.com\/oenzoalmeida\/pentefino(?!-publico)/);
 
   const llmsFull = await page.request.get('/llms-full.txt');
   expect(llmsFull.ok()).toBeTruthy();
