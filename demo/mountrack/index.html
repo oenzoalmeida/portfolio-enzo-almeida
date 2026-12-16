@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MounTrack | Demonstração simulada</title>
+<link rel="stylesheet" href="demo.css">
+<script type="module" src="demo.js"></script>
+</head>
+<body>
+<header class="shell nav"><a href="/projetos/mountrack/">Voltar ao estudo de caso</a><a href="en/" lang="en">English</a></header>
+<main class="shell">
+  <p class="eyebrow">Demonstração simulada</p><h1>MounTrack</h1><p class="intro">Explore como um registro manual vira histórico e gráfico. Os números são fictícios, não têm unidade e não representam informações de saúde.</p>
+  <section aria-labelledby="section-title">
+    <h2 id="section-title">Caderno de exemplos</h2><p>Use somente registros prontos. Nada é enviado ou guardado ao sair da página.</p>
+    <div class="controls" id="controls" hidden>
+      <button type="button" id="add">Adicionar exemplo</button><button type="button" id="remove">Remover último</button>
+      <button type="button" id="reset">Restaurar exemplos</button><button type="button" id="export">Baixar JSON de exemplo</button>
+    </div>
+    <p role="status" id="status" aria-atomic="true">3 registros de exemplo.</p>
+    <noscript><p>O gráfico interativo exige JavaScript. A tabela mostra os três registros iniciais.</p></noscript>
+    <svg id="chart" viewBox="0 0 360 120" aria-hidden="true" hidden></svg>
+    <table><caption>Registros fictícios</caption>
+      <thead><tr><th scope="col">Registro</th><th scope="col">Valor de exemplo</th></tr></thead>
+      <tbody id="entries"><tr><th scope="row">Registro 1</th><td>36</td></tr><tr><th scope="row">Registro 2</th><td>44</td></tr><tr><th scope="row">Registro 3</th><td>40</td></tr></tbody>
+    </table>
+  </section>
+</main>
+</body>
+</html>
