@@ -56,7 +56,7 @@ for (const [id, href, ptLink, enLink, ptAccess, enAccess] of applicationLinks) {
    await page.locator('#estudo-' + id + ' .project-cover-link').click();
    await expect(page.getByRole('dialog').locator('.destination-choices a').first()).toHaveAttribute('href', href);
    await page.goto(prefix + '/projetos/' + id + '/');
-   await expect(page.getByRole('link', {name: label + ' ↗', exact: true})).toHaveAttribute('href', href);
+   await expect(page.getByRole('link', {name: label, exact: true})).toHaveAttribute('href', href);
    const availability = page.locator('dl.availability > div').filter({has: page.getByText(field, {exact: true})});
    await expect(availability.locator('dd')).toHaveText(access);
   }

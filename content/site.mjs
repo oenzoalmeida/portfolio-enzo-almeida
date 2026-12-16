@@ -173,7 +173,7 @@ export const translations = {
       experience: 'Experiência',
       skills: 'Tecnologias',
       resume: 'Currículo profissional',
-      contact: 'Contato ↗'
+      contact: 'Contato'
     },
     homeMeta: {
       title: 'Enzo Almeida | Desenvolvedor Full Stack',
@@ -207,8 +207,8 @@ export const translations = {
       availabilityAria: 'Filtrar por disponibilidade',
       availabilityLabel: 'Acesso',
       clearFilters: 'Limpar filtros',
-      viewProject: 'Ver projeto ↗',
-      sourceCode: 'Código no GitHub ↗',
+      viewProject: 'Ver projeto',
+      sourceCode: 'Código no GitHub',
       emptyTitle: 'Nenhum projeto encontrado',
       emptyDescription: 'Nenhum projeto corresponde à combinação atual de busca e filtros.',
       coverAriaPrefix: 'Ver projeto: '
@@ -314,7 +314,7 @@ export const translations = {
       experience: 'Experience',
       skills: 'Technologies',
       resume: 'Professional Resume',
-      contact: 'Contact ↗'
+      contact: 'Contact'
     },
     homeMeta: {
       title: 'Enzo Almeida | Full Stack Developer',
@@ -348,8 +348,8 @@ export const translations = {
       availabilityAria: 'Filter by availability',
       availabilityLabel: 'Access',
       clearFilters: 'Clear filters',
-      viewProject: 'View project ↗',
-      sourceCode: 'Code on GitHub ↗',
+      viewProject: 'View project',
+      sourceCode: 'Code on GitHub',
       emptyTitle: 'No projects found',
       emptyDescription: 'No projects match the current search and filter combination.',
       coverAriaPrefix: 'View project: '
