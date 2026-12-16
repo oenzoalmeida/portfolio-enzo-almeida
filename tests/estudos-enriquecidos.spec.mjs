@@ -55,7 +55,9 @@ for (const [id, href, ptLink, enLink, ptAccess, enAccess] of applicationLinks) {
    await page.goto(prefix + '/');
    await page.locator('#estudo-' + id + ' .project-cover-link').click();
    const demo = id === 'conferevision';
-   const catalogHref = demo ? 'https://portfolio-enzo-almeida.pages.dev/demo/conferevision/' : href;
+   const catalogHref = demo
+    ? 'https://portfolio-enzo-almeida.pages.dev/demo/conferevision/' + (prefix ? 'en/' : '')
+    : href;
    await expect(page.getByRole('dialog').locator('.destination-choices a').first()).toHaveAttribute('href', catalogHref);
    await page.goto(prefix + '/projetos/' + id + '/');
    await expect(page.getByRole('link', {name: label, exact: true})).toHaveAttribute('href', href);

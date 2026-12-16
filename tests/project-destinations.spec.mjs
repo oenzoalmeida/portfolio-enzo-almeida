@@ -102,3 +102,29 @@ for (const { prefix, action, code, direct, close, labels, pix, sandbox } of vers
     }
   });
 }
+
+const portfolioDemos = [
+  ['pentefino', 'pentefino'],
+  ['conferevision', 'conferevision'],
+  ['consumo-energia', 'energylab']
+];
+
+for (const en of [false, true]) {
+  test('Ver abre demos internas no idioma do catálogo (' + (en ? 'EN' : 'PT') + ')', async ({ page }) => {
+    await page.goto(en ? '/en/' : '/');
+    for (const [id, slug] of portfolioDemos) {
+      await page.locator('#estudo-' + id + ' .project-cover-link').click();
+      const pathname = '/demo/' + slug + '/' + (en ? 'en/' : '');
+      const demo = page.getByRole('dialog').locator('.destination-choices a').first();
+      await expect(demo).toHaveAttribute('href', 'https://portfolio-enzo-almeida.pages.dev' + pathname);
+      const response = await page.request.get(pathname);
+      expect(response.ok()).toBe(true);
+      expect(await response.text()).toContain('<html lang="' + (en ? 'en' : 'pt-BR') + '">');
+      await page.keyboard.press('Escape');
+    }
+    await page.locator('#estudo-queueflow .project-cover-link').click();
+    await expect(page.getByRole('dialog').locator('.destination-choices a').first()).toHaveAttribute(
+      'href', 'https://queueflow-backend-oe.azurewebsites.net'
+    );
+  });
+}

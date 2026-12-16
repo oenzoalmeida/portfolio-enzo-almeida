@@ -1,3 +1,4 @@
+import { siteConfig } from '../../content/site.mjs';
 import { esc, escAttr } from './html.mjs';
 
 export const destinationCopy = {
@@ -40,9 +41,16 @@ export function renderDestinationLinks(project, lang) {
   if (project.isPrivate) return '';
   const copy = destinationCopy[lang];
   const { live, liveKind, repo } = project.links;
+  const portfolioPath = live?.startsWith(siteConfig.baseUrl + '/')
+    ? live.slice(siteConfig.baseUrl.length)
+    : '';
+  const demoHref =
+    lang === 'en' && liveKind === 'demo' && /^\/demo\/[a-z0-9-]+\/$/.test(portfolioPath)
+      ? live + 'en/'
+      : live;
   return [
     live && copy.kinds[liveKind]
-      ? `<a href="${escAttr(live)}" rel="noopener noreferrer" target="_blank" data-project-destination><span>${esc(copy.site)}</span> <small>${esc(copy.kinds[liveKind])}</small></a>`
+      ? `<a href="${escAttr(demoHref)}" rel="noopener noreferrer" target="_blank" data-project-destination><span>${esc(copy.site)}</span> <small>${esc(copy.kinds[liveKind])}</small></a>`
       : '',
     repo
       ? `<a href="${escAttr(repo)}" rel="noopener noreferrer" target="_blank" data-project-destination>${esc(copy.source)}</a>`
