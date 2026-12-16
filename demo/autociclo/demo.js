@@ -44,7 +44,7 @@ form.addEventListener('submit', (event) => {
     : `${serviceNames[entry.service]}: record and ${money.format(entry.cents / 100)} cost added to the history.`;
 });
 
-document.querySelector('#reset').addEventListener('click', () => {
+document.querySelector('#reset-example').addEventListener('click', () => {
   form.reset();
   entries = [...baseline];
   render();

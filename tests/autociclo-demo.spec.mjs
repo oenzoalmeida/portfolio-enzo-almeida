@@ -35,6 +35,7 @@ for (const en of [false, true]) {
     await expect(demo.locator('#mileage')).toContainText(en ? '42,500' : '42.500');
     await demo.getByRole('button', { name: en ? 'Reset example' : 'Reiniciar exemplo' }).click();
     await expect(history).toHaveCount(1);
+    await expect(demo.getByRole('status')).toHaveText(en ? 'Example reset.' : 'Exemplo restaurado.');
     await expect(demo.locator('#spending')).toContainText(en ? '180.00' : '180,00');
     await submit.click();
     await expect(history).toHaveCount(2);
