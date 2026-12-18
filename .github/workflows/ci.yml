@@ -50,7 +50,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node scripts/check-demos.mjs
+      - name: Validar configuração das demos sem rede externa
+        if: github.event_name == 'pull_request'
+        run: node scripts/check-demos.mjs --config-only
+      - name: Verificar disponibilidade das demos publicadas
+        if: github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: node scripts/check-demos.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
