@@ -3154,17 +3154,17 @@ export const projects = [
         {
           "src": "/assets/projects/devjourney/01-home.png",
           "alt": "Página inicial do DevJourney com o botão de começar e os cartões de apresentação",
-          "caption": "Captura real da versão publicada."
+          "caption": "Captura da versão 1.1.4 em ambiente local."
         },
         {
           "src": "/assets/projects/devjourney/03-desafio.png",
           "alt": "Desafio de quiz do DevJourney com enunciado, alternativas e botão de responder",
-          "caption": "Captura real da versão publicada."
+          "caption": "Captura da versão 1.1.4 em ambiente local."
         },
         {
           "src": "/assets/projects/devjourney/04-viz-dijkstra.png",
           "alt": "Visualizador do algoritmo de Dijkstra com um grafo de sete vértices e controles de execução",
-          "caption": "Captura real da versão publicada."
+          "caption": "Captura da versão 1.1.4 em ambiente local."
         }
       ],
       "asideBlocks": [
@@ -3296,17 +3296,17 @@ export const projects = [
         {
           "src": "/assets/projects/devjourney/01-home.png",
           "alt": "DevJourney home page with the start button and introduction cards",
-          "caption": "Real screenshot of the published version."
+          "caption": "Screenshot of version 1.1.4 running locally."
         },
         {
           "src": "/assets/projects/devjourney/03-desafio.png",
           "alt": "DevJourney quiz challenge with prompt, answer choices and a submit button",
-          "caption": "Real screenshot of the published version."
+          "caption": "Screenshot of version 1.1.4 running locally."
         },
         {
           "src": "/assets/projects/devjourney/04-viz-dijkstra.png",
           "alt": "Dijkstra algorithm visualizer with a seven-vertex graph and playback controls",
-          "caption": "Real screenshot of the published version."
+          "caption": "Screenshot of version 1.1.4 running locally."
         }
       ],
       "asideBlocks": [
