@@ -29,8 +29,8 @@ test('Destaques mantém a seleção editorial sem interferir no grupo de finalid
     getFeaturedProjects(projects).map(({ id, group }) => [id, group]),
     [
       ['pentefino', 'authorial'],
-      ['queueflow', 'authorial'],
-      ['syncflow', 'authorial'],
+      ['queuedesk', 'authorial'],
+      ['jobrelay', 'authorial'],
       ['ledgerflow', 'authorial'],
       ['autociclo', 'personal']
     ]

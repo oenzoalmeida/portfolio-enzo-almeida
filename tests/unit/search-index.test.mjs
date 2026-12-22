@@ -12,8 +12,8 @@ test('buildSearchEntries gera indice completo e localizado em PT-BR e EN', () =>
   assert.equal(en.filter((e) => e.type === 'project').length, projects.length);
   assert.ok(pt.some((e) => e.href === '/projetos/tls-lab/'));
   assert.ok(en.some((e) => e.href === '/en/projetos/tls-lab/'));
-  assert.ok(pt.some((e) => e.href === '/projetos/queueflow/'));
-  assert.ok(en.some((e) => e.href === '/en/projetos/queueflow/'));
+  assert.ok(pt.some((e) => e.href === '/projetos/queuedesk/'));
+  assert.ok(en.some((e) => e.href === '/en/projetos/queuedesk/'));
   assert.ok(pt.some((e) => e.type === 'tech' && e.title === 'Spring Boot'));
   assert.ok(pt.some((e) => e.type === 'experience' && e.title.includes('Zé Registra')));
 });

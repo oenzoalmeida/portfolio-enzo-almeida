@@ -97,7 +97,7 @@ const SPACING_TOKENS = [
 ];
 
 export function renderStyleGuidePage(projects) {
-  const sampleProject = projects.find((p) => p.id === 'queueflow') || projects[0];
+  const sampleProject = projects.find((p) => p.id === 'queuedesk') || projects[0];
   const samplePrivate = projects.find((p) => p.id === 'cofre') || projects[1];
 
   const head = renderHead({

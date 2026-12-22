@@ -25,13 +25,13 @@ test('matchesProject aplica filtros combinaveis de categoria, acesso, tecnologia
     tags: ['java', 'spring boot', 'react', 'gemini'],
     haystack: 'pentefino revisao assistida de pdfs java spring boot react gemini'
   };
-  const queueflow = {
+  const queuedesk = {
     category: 'backend',
     hasRepo: true,
     hasDemo: true,
     isPrivate: false,
     tags: ['java', 'spring boot', 'websocket', 'react', 'postgresql'],
-    haystack: 'queueflow atendimento em tempo real java spring boot websocket react postgresql'
+    haystack: 'queuedesk atendimento em tempo real java spring boot websocket react postgresql'
   };
 
   assert.equal(matchesProject(pentefino, createInitialFilterState()), true);
@@ -40,11 +40,11 @@ test('matchesProject aplica filtros combinaveis de categoria, acesso, tecnologia
     true
   );
   assert.equal(
-    matchesProject(queueflow, { query: '', category: 'ia', availability: 'private', tech: 'Spring Boot' }),
+    matchesProject(queuedesk, { query: '', category: 'ia', availability: 'private', tech: 'Spring Boot' }),
     false
   );
   assert.equal(
-    matchesProject(queueflow, {
+    matchesProject(queuedesk, {
       query: 'tempo real',
       category: 'backend',
       availability: 'demo',

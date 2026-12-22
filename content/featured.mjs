@@ -1,6 +1,6 @@
 export const featuredCases = [
   {
-    id: 'queueflow',
+    id: 'queuedesk',
     pt: {
       label: 'Atendimento em tempo real',
       summary: 'A senha emitida no totem é chamada pelo guichê e aparece no painel de atendimento.',
@@ -30,7 +30,7 @@ export const featuredCases = [
     }
   },
   {
-    id: 'syncflow',
+    id: 'jobrelay',
     pt: {
       label: 'Confiabilidade de filas',
       summary:

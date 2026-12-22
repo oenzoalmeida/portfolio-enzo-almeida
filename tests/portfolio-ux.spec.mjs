@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 
 for (const lang of ['pt', 'en']) {
   const home = lang === 'en' ? '/en/' : '/';
-  const caseUrl = lang === 'en' ? '/en/projetos/queueflow/' : '/projetos/queueflow/';
+  const caseUrl = lang === 'en' ? '/en/projetos/queuedesk/' : '/projetos/queuedesk/';
   const cofreUrl = lang === 'en' ? '/en/projetos/cofre/' : '/projetos/cofre/';
 
   test('busca, filtros combináveis, contagem, limpeza e estado vazio (' + lang + ')', async ({ page }) => {
@@ -14,7 +14,7 @@ for (const lang of ['pt', 'en']) {
     // Busca por nome
     const search = page.locator('#project-search');
     await search.fill('QueueDesk');
-    await expect(page.locator('#estudo-queueflow')).toBeVisible();
+    await expect(page.locator('#estudo-queuedesk')).toBeVisible();
     await expect(page.locator('#estudo-ledgerflow')).toBeHidden();
     await expect(count).toContainText('1');
 
@@ -78,7 +78,7 @@ for (const lang of ['pt', 'en']) {
       await springBtn.click();
       await expect(springBtn).toHaveAttribute('aria-pressed', 'true');
       await expect(page.locator('#active-tech-pill')).toContainText('Spring Boot');
-      await expect(page.locator('#estudo-queueflow')).toBeVisible();
+      await expect(page.locator('#estudo-queuedesk')).toBeVisible();
       await expect(page.locator('#estudo-ledgerflow')).toBeVisible();
       await expect(page.locator('#estudo-pentefino')).toBeVisible();
       await expect(page.locator('#estudo-autociclo')).toBeHidden();
@@ -98,7 +98,7 @@ for (const lang of ['pt', 'en']) {
       await page.goto(home);
       await page.locator('[data-filter-category="backend"]').click();
       await expect(page.locator('#results-count')).toContainText('3');
-      await page.locator('#estudo-queueflow .project-cover-link').click();
+      await page.locator('#estudo-queuedesk .project-cover-link').click();
       await page.getByRole('dialog', { name: 'QueueDesk' }).locator('[data-destination-case]').click();
       await expect(page).toHaveURL(new RegExp(caseUrl + '$'));
 
@@ -261,8 +261,8 @@ test('acesso integral aos 16 projetos com JavaScript desativado', async ({ brows
   for (const tile of await page.locator('#projetos .tile').all()) {
     await expect(tile).toBeVisible();
   }
-  await page.locator('.project-cover-link[href="/projetos/queueflow/"]').click();
-  await expect(page).toHaveURL(/\/projetos\/queueflow\/$/);
+  await page.locator('.project-cover-link[href="/projetos/queuedesk/"]').click();
+  await expect(page).toHaveURL(/\/projetos\/queuedesk\/$/);
   await expect(page.locator('nav.breadcrumb')).toBeVisible();
   await expect(page.locator('.case-toc')).toBeVisible();
   await expect(page.locator('.related-projects .related-card')).toHaveCount(3);

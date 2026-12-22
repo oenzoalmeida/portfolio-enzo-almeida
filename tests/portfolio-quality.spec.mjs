@@ -7,9 +7,9 @@ const ids = [
   'dona-joana',
   'cofre',
   'devjourney',
-  'queueflow',
+  'queuedesk',
   'conferevision',
-  'syncflow',
+  'jobrelay',
   'ledgerflow',
   'autociclo',
   'taskflow',
@@ -112,7 +112,7 @@ test('segurança CSP estrita (sem unsafe-inline) e feeds públicos (llms.txt, ro
     }
   });
 
-  for (const route of ['/', '/en/', '/projetos/queueflow/', '/acesso/queueflow/', '/style-guide/']) {
+  for (const route of ['/', '/en/', '/projetos/queuedesk/', '/acesso/queuedesk/', '/style-guide/']) {
     const res = await page.goto(route);
     expect(res.ok()).toBeTruthy();
     const csp = res.headers()['content-security-policy'] || '';

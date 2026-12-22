@@ -1,6 +1,6 @@
 // Os destaques apontam para capturas e evidências já documentadas em cada caso.
 export const caseOpenings = {
-  queueflow: {
+  queuedesk: {
     shot: '/assets/projects/queueflow/02-dashboard.png',
     pt: [
       'Totem, guichê e painel público precisam mostrar a mesma fila sem recarregar a tela.',
@@ -26,7 +26,7 @@ export const caseOpenings = {
       'The screen below shows the matching criteria using synthetic data.'
     ]
   },
-  syncflow: {
+  jobrelay: {
     shot: '/assets/projects/syncflow/desktop-visao-geral.png',
     pt: [
       'Executar tarefas em segundo plano e recuperá-las após falhas, usando o PostgreSQL como única infraestrutura de fila.',

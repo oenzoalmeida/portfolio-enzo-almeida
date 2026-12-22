@@ -314,7 +314,7 @@ export const projects = [
     }
   },
   {
-    "id": "queueflow",
+    "id": "queuedesk",
     "name": "QueueDesk",
     "group": "authorial",
     "category": "backend",
@@ -981,7 +981,7 @@ export const projects = [
     }
   },
   {
-    "id": "syncflow",
+    "id": "jobrelay",
     "name": "JobRelay",
     "group": "authorial",
     "category": "web",
