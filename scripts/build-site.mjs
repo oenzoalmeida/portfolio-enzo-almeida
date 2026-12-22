@@ -155,6 +155,31 @@ writeFileSync(
   renderCloudflareHeaders(JSON.parse(readFileSync('vercel.json', 'utf8')))
 );
 
+// Slugs antigos dos estudos de caso e das páginas de acesso, já divulgados
+// no LinkedIn, redirecionam para os nomes oficiais JobRelay e QueueDesk.
+writeFileSync(
+  join(output, '_redirects'),
+  [
+    '/projetos/syncflow /projetos/jobrelay/ 301',
+    '/projetos/syncflow/ /projetos/jobrelay/ 301',
+    '/en/projetos/syncflow /en/projetos/jobrelay/ 301',
+    '/en/projetos/syncflow/ /en/projetos/jobrelay/ 301',
+    '/projetos/queueflow /projetos/queuedesk/ 301',
+    '/projetos/queueflow/ /projetos/queuedesk/ 301',
+    '/en/projetos/queueflow /en/projetos/queuedesk/ 301',
+    '/en/projetos/queueflow/ /en/projetos/queuedesk/ 301',
+    '/acesso/syncflow /acesso/jobrelay/ 301',
+    '/acesso/syncflow/ /acesso/jobrelay/ 301',
+    '/en/acesso/syncflow /en/acesso/jobrelay/ 301',
+    '/en/acesso/syncflow/ /en/acesso/jobrelay/ 301',
+    '/acesso/queueflow /acesso/queuedesk/ 301',
+    '/acesso/queueflow/ /acesso/queuedesk/ 301',
+    '/en/acesso/queueflow /en/acesso/queuedesk/ 301',
+    '/en/acesso/queueflow/ /en/acesso/queuedesk/ 301',
+    ''
+  ].join('\n')
+);
+
 for (const path of ['acesso', join('en', 'acesso'), 'academico', 'demo', 'og-image.png', 'og-image-v2.png']) {
   const destination = join(output, path);
   mkdirSync(dirname(destination), { recursive: true });
@@ -183,9 +208,9 @@ for (const project of projects) {
   const editorial = readEditorialCover(project, 'pt');
   if (editorial) {
     writeFileSync(join(output, 'assets', 'og', project.id + '.png'), editorial);
-    // Keep the existing LinkedIn access URL and its two destination buttons.
     const accessCover = join(output, 'acesso', project.id, 'capa.png');
-    if (existsSync(accessCover)) writeFileSync(accessCover, editorial);
+    mkdirSync(dirname(accessCover), { recursive: true });
+    writeFileSync(accessCover, editorial);
     continue;
   }
   const customSvgPath = join('assets', 'og', project.id + '.svg');

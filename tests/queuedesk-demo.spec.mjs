@@ -9,7 +9,7 @@ for (const en of [false, true]) {
     context.on('request', (req) => {
       if (new URL(req.url()).origin !== base) other.push(req.url());
     });
-    await page.goto((en ? '/en' : '') + '/projetos/queueflow/');
+    await page.goto((en ? '/en' : '') + '/projetos/queuedesk/');
     const link = page.getByRole('link', { name: en ? 'Open service desk demo' : 'Abrir demonstração de atendimento' });
     await expect(link).toHaveAttribute('href', demoPath);
     const [demo] = await Promise.all([page.waitForEvent('popup'), link.click()]);

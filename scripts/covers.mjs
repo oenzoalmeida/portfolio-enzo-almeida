@@ -204,7 +204,10 @@ export function coverSvg(project, lang, assetsDir = 'assets/projects') {
 
 function editorialCoverPath(project, lang) {
   const suffix = lang === 'en' ? '-en' : '';
-  return join('assets', 'editorial-covers', project.id + suffix + '.png');
+  // Capas editoriais versionadas antes da troca de slugs para os nomes oficiais.
+  const legacyCoverIds = { jobrelay: 'syncflow', queuedesk: 'queueflow' };
+  const coverId = legacyCoverIds[project.id] || project.id;
+  return join('assets', 'editorial-covers', coverId + suffix + '.png');
 }
 
 export function hasEditorialCover(project, lang) {

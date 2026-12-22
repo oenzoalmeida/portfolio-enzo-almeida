@@ -59,5 +59,87 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/projetos/syncflow",
+      "destination": "/projetos/jobrelay/",
+      "permanent": true
+    },
+    {
+      "source": "/projetos/syncflow/",
+      "destination": "/projetos/jobrelay/",
+      "permanent": true
+    },
+    {
+      "source": "/en/projetos/syncflow",
+      "destination": "/en/projetos/jobrelay/",
+      "permanent": true
+    },
+    {
+      "source": "/en/projetos/syncflow/",
+      "destination": "/en/projetos/jobrelay/",
+      "permanent": true
+    },
+    {
+      "source": "/projetos/queueflow",
+      "destination": "/projetos/queuedesk/",
+      "permanent": true
+    },
+    {
+      "source": "/projetos/queueflow/",
+      "destination": "/projetos/queuedesk/",
+      "permanent": true
+    },
+    {
+      "source": "/en/projetos/queueflow",
+      "destination": "/en/projetos/queuedesk/",
+      "permanent": true
+    },
+    {
+      "source": "/en/projetos/queueflow/",
+      "destination": "/en/projetos/queuedesk/",
+      "permanent": true
+    },
+    {
+      "source": "/acesso/syncflow",
+      "destination": "/acesso/jobrelay/",
+      "permanent": true
+    },
+    {
+      "source": "/acesso/syncflow/",
+      "destination": "/acesso/jobrelay/",
+      "permanent": true
+    },
+    {
+      "source": "/en/acesso/syncflow",
+      "destination": "/en/acesso/jobrelay/",
+      "permanent": true
+    },
+    {
+      "source": "/en/acesso/syncflow/",
+      "destination": "/en/acesso/jobrelay/",
+      "permanent": true
+    },
+    {
+      "source": "/acesso/queueflow",
+      "destination": "/acesso/queuedesk/",
+      "permanent": true
+    },
+    {
+      "source": "/acesso/queueflow/",
+      "destination": "/acesso/queuedesk/",
+      "permanent": true
+    },
+    {
+      "source": "/en/acesso/queueflow",
+      "destination": "/en/acesso/queuedesk/",
+      "permanent": true
+    },
+    {
+      "source": "/en/acesso/queueflow/",
+      "destination": "/en/acesso/queuedesk/",
+      "permanent": true
+    }
   ]
 }

@@ -48,7 +48,7 @@ export const projectGroups = [
   }
 ];
 
-export const featuredProjectIds = ['pentefino', 'queueflow', 'syncflow', 'ledgerflow', 'autociclo'];
+export const featuredProjectIds = ['pentefino', 'queuedesk', 'jobrelay', 'ledgerflow', 'autociclo'];
 
 export function getFeaturedProjects(projects) {
   const projectsById = new Map(projects.map((project) => [project.id, project]));

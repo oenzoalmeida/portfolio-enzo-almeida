@@ -59,7 +59,7 @@ jobs:
           for lang in pt en; do
             prefix=""
             if [ "$lang" = en ]; then prefix="en/"; fi
-            for page in home queueflow; do
+            for page in home queuedesk; do
               path="$prefix"
               if [ "$page" != home ]; then path="${prefix}projetos/$page/"; fi
               for device in mobile desktop; do

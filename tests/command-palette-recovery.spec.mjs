@@ -7,7 +7,7 @@ const languages = [
 
 for (const { prefix, contact, unavailable } of languages) {
   for (const fromHome of [true, false]) {
-    const start = prefix + (fromHome ? '/' : '/projetos/queueflow/');
+    const start = prefix + (fromHome ? '/' : '/projetos/queuedesk/');
     test('busca global se recupera sem recarregar a página em ' + start, async ({ page }) => {
       let requests = 0;
       await page.route('**/assets/search-index.json', async (route) => {
@@ -67,7 +67,7 @@ test('busca global reaberta usa a consulta atual enquanto o índice carrega', as
     await route.continue();
   });
 
-  await page.goto('/en/projetos/queueflow/');
+  await page.goto('/en/projetos/queuedesk/');
   const trigger = page.locator('#cmdk-trigger');
   const dialog = page.locator('#cmdk-dialog');
   const input = dialog.getByRole('combobox');

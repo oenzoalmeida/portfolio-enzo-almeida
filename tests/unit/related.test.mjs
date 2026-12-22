@@ -11,7 +11,7 @@ test('getRelatedProjects retorna projetos distintos, deterministicos e relevante
     assert.equal(new Set(related.map((r) => r.id)).size, 3, `${project.id} sem duplicados`);
   }
 
-  const queueflowRelated = getRelatedProjects(projectsById.queueflow, projects, 3).map((p) => p.id);
-  assert.ok(queueflowRelated.includes('ledgerflow'), 'QueueDesk deve relacionar LedgerFlow (backend + Java/Spring Boot)');
-  assert.ok(queueflowRelated.includes('pentefino'), 'QueueDesk deve relacionar PenteFino (Java/Spring Boot/React)');
+  const queuedeskRelated = getRelatedProjects(projectsById.queuedesk, projects, 3).map((p) => p.id);
+  assert.ok(queuedeskRelated.includes('ledgerflow'), 'QueueDesk deve relacionar LedgerFlow (backend + Java/Spring Boot)');
+  assert.ok(queuedeskRelated.includes('pentefino'), 'QueueDesk deve relacionar PenteFino (Java/Spring Boot/React)');
 });

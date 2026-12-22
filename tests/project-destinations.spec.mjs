@@ -27,13 +27,13 @@ const versions = [
 for (const { prefix, action, code, direct, close, labels, pix, sandbox } of versions) {
   test(`Ver: opções, teclado, toque e estudo de caso (${prefix || 'pt'})`, async ({ page }, testInfo) => {
     const dialog = page.getByRole('dialog', { name: 'QueueDesk' });
-    const card = page.locator('#estudo-queueflow');
+    const card = page.locator('#estudo-queuedesk');
     const cover = card.locator('.project-cover-link');
     const button = card.locator('.tilelinks').getByRole('link', { name: action });
     for (const width of [320, 390, 1440]) {
       await page.setViewportSize({ width, height: 844 });
       await page.goto(prefix + '/');
-      await expect(cover).toHaveAttribute('href', prefix + '/projetos/queueflow/');
+      await expect(cover).toHaveAttribute('href', prefix + '/projetos/queuedesk/');
       await cover.focus();
       await page.keyboard.press('Enter');
       await expect(dialog).toBeVisible();
@@ -44,7 +44,7 @@ for (const { prefix, action, code, direct, close, labels, pix, sandbox } of vers
       await expect(primary.last()).toHaveAttribute('href', 'https://github.com/oenzoalmeida/queueflow');
       await expect(dialog.getByRole('link', { name: direct })).toHaveAttribute(
         'href',
-        prefix + '/projetos/queueflow/'
+        prefix + '/projetos/queuedesk/'
       );
       expect(await dialog.evaluate((el) => el.getBoundingClientRect().width < innerWidth)).toBe(true);
       await page.keyboard.press('Tab');
@@ -91,12 +91,12 @@ for (const { prefix, action, code, direct, close, labels, pix, sandbox } of vers
     try {
       const page = await context.newPage();
       await page.goto(prefix + '/');
-      const card = page.locator('#estudo-queueflow');
+      const card = page.locator('#estudo-queuedesk');
       await expect(card.getByRole('link', { name: 'Site ' + labels[1] })).toBeVisible();
       await expect(card.getByRole('link', { name: code })).toBeVisible();
       await expect(card.getByRole('link', { name: direct })).toBeVisible();
       await card.locator('.project-cover-link').click();
-      await expect(page).toHaveURL(new RegExp(prefix + '/projetos/queueflow/$'));
+      await expect(page).toHaveURL(new RegExp(prefix + '/projetos/queuedesk/$'));
     } finally {
       await context.close();
     }
@@ -109,7 +109,7 @@ const portfolioDemos = [
   ['consumo-energia', 'energylab'],
   ['taskflow', 'nexoplan'],
   ['autociclo', 'autociclo'],
-  ['queueflow', 'queuedesk']
+  ['queuedesk', 'queuedesk']
 ];
 
 for (const en of [false, true]) {
@@ -125,7 +125,7 @@ for (const en of [false, true]) {
       expect(await response.text()).toContain('<html lang="' + (en ? 'en' : 'pt-BR') + '">');
       await page.keyboard.press('Escape');
     }
-    await page.locator('#estudo-syncflow .project-cover-link').click();
+    await page.locator('#estudo-jobrelay .project-cover-link').click();
     await expect(page.getByRole('dialog').locator('.destination-choices a').first()).toHaveAttribute(
       'href', 'https://syncflow-demo-oe-bzgygpc9h0hub0h5.brazilsouth-01.azurewebsites.net'
     );

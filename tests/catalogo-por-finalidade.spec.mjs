@@ -1,12 +1,12 @@
 import { expect, test } from '@playwright/test';
 
 const expectedProjects = {
-  authorial: ['pentefino', 'queueflow', 'syncflow', 'ledgerflow', 'taskflow', 'devjourney', 'routelab'],
+  authorial: ['pentefino', 'queuedesk', 'jobrelay', 'ledgerflow', 'taskflow', 'devjourney', 'routelab'],
   personal: ['autociclo', 'mountrack', 'dona-joana', 'cofre'],
   academic: ['conferevision', 'sistema-estoque', 'consumo-energia', 'calculadora-python', 'tls-lab']
 };
-const highlights = ['queueflow', 'ledgerflow', 'syncflow', 'pentefino', 'autociclo'];
-const notFoundLinks = ['pentefino', 'queueflow', 'syncflow', 'ledgerflow', 'autociclo'];
+const highlights = ['queuedesk', 'ledgerflow', 'jobrelay', 'pentefino', 'autociclo'];
+const notFoundLinks = ['pentefino', 'queuedesk', 'jobrelay', 'ledgerflow', 'autociclo'];
 
 for (const spec of [
   {

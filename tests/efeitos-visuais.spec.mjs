@@ -12,13 +12,13 @@ test('efeitos: cursor ilumina cartão, inclina capa e magnetiza botão (ponteiro
     isMobile || !finePointer,
     'ambiente sem ponteiro fino: efeitos de cursor não são registrados por desenho'
   );
-  const tile = page.locator('#estudo-queueflow');
+  const tile = page.locator('#estudo-queuedesk');
   await tile.scrollIntoViewIfNeeded();
   // Espera a capa preguiçosa antes de medir: o layout pode mudar enquanto as imagens chegam.
   await expect.poll(() => tile.locator('img').evaluate((i) => i.complete && i.naturalWidth > 0)).toBe(true);
   const box = await tile.boundingBox();
   const hit = await page.evaluate(
-    ([x, y]) => Boolean(document.elementFromPoint(x, y)?.closest('#estudo-queueflow')),
+    ([x, y]) => Boolean(document.elementFromPoint(x, y)?.closest('#estudo-queuedesk')),
     [box.x + box.width * 0.7, box.y + 80]
   );
   expect(hit).toBe(true);
@@ -64,7 +64,7 @@ test('efeitos: prefers-reduced-motion desliga animações e movimento', async ({
 });
 
 test('efeitos: sem rolagem horizontal e capas continuam carregadas em PT e EN', async ({ page }) => {
-  for (const path of ['/', '/en/', '/projetos/cofre/', '/en/projetos/queueflow/']) {
+  for (const path of ['/', '/en/', '/projetos/cofre/', '/en/projetos/queuedesk/']) {
     await page.goto(path);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }

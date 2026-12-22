@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
 
 for (const [id, src, ptAccess, enAccess] of [
-  ['queueflow', '/assets/projects/queueflow/02-dashboard.png', 'Demo online', 'Live demo'],
+  ['queuedesk', '/assets/projects/queueflow/02-dashboard.png', 'Demo online', 'Live demo'],
   ['ledgerflow', '/assets/projects/ledgerflow/2-conciliacao-1440.png', 'Demo online', 'Live demo'],
-  ['syncflow', '/assets/projects/syncflow/desktop-visao-geral.png', 'Demo online', 'Live demo']
+  ['jobrelay', '/assets/projects/syncflow/desktop-visao-geral.png', 'Demo online', 'Live demo']
 ]) {
   test(`resumo inicial e acesso do ${id}`, async ({ page }) => {
     for (const [prefix, title, access] of [

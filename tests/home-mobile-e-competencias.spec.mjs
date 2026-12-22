@@ -35,7 +35,7 @@ for (const [route, primary, resume, career, navName] of [
     }
     await expect(page.locator('#destaques [data-featured-case-link]')).toHaveCount(5);
     await expect(page.locator('#projetos .project-cover-link')).toHaveCount(16);
-    await expect(page.locator('#estudo-queueflow .project-cover-link')).toHaveAccessibleName(
+    await expect(page.locator('#estudo-queuedesk .project-cover-link')).toHaveAccessibleName(
       route === '/' ? 'Ver projeto: QueueDesk' : 'View project: QueueDesk'
     );
     await expect(page.locator('#contato a[href="https://github.com/oenzoalmeida"]')).toBeVisible();
@@ -47,7 +47,7 @@ for (const [route, primary, resume, career, navName] of [
     await page.locator('#project-search').fill('conferevision');
     await expect(page.locator('#results-count strong').first()).toHaveText('1');
     await expect(page.locator('#estudo-conferevision')).toBeVisible();
-    await expect(page.locator('#estudo-queueflow')).toBeHidden();
+    await expect(page.locator('#estudo-queuedesk')).toBeHidden();
     await expect(page.locator('#destaques [data-featured-case-link]')).toHaveCount(5);
   });
 
@@ -64,7 +64,7 @@ for (const [route, primary, resume, career, navName] of [
       const evidence = page.locator('#skill-evidence-panel .skill-evidence-list a strong');
       const listed = await evidence.allTextContents();
       expect(listed.sort()).toEqual(candidates.sort());
-      await expect(page.locator('#estudo-queueflow')).toBeVisible();
+      await expect(page.locator('#estudo-queuedesk')).toBeVisible();
       await expect(page.locator('#estudo-ledgerflow')).toBeVisible();
       await expect(page.locator('#estudo-devjourney')).toBeHidden();
     }
